@@ -68,6 +68,8 @@ main{padding:36px 0 56px}
 #durum{margin-top:12px;min-height:26px;color:var(--dim)}
 .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:8px;max-width:440px}.bar i{display:block;height:100%;background:var(--blue);transition:width .2s}
 .uyari{color:var(--red);font-weight:600}
+#formdan{display:grid;gap:8px;margin-bottom:16px}
+#kayitBilgi:empty{display:none}
 
 /* özet */
 #sonuc{border-top:1px solid var(--line);margin-top:34px;padding-top:30px}
@@ -100,6 +102,7 @@ th.n,td.n{text-align:center}
 .k.sifir{background:var(--red-bg);color:var(--red);border-color:#f3b8b1}
 .k.hata{background:var(--red);color:#fff}
 .k.bos,.k.yok{border:1px dashed var(--line2);color:var(--dim);font-weight:400}
+.k.elle{box-shadow:inset 0 -4px 0 var(--mor)}
 .etiket{display:inline-block;font-size:14px;border-radius:4px;padding:1px 8px;margin:2px 4px 2px 0;white-space:nowrap;background:var(--red-bg);color:var(--red)}
 .etiket.sakin{background:var(--soft);color:var(--dim)}
 .lejant{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;color:var(--dim);margin-top:12px}.lejant>span{display:inline-flex;gap:6px;align-items:center}.lejant .k{min-width:2.6em;height:24px}
@@ -120,6 +123,11 @@ td.bos-durum{padding:28px 8px;color:var(--dim);cursor:default}
 .kontroller li .i{font-weight:700;color:var(--blue)}.kontroller li.x,.kontroller li.x .i{color:var(--red)}
 .kontroller small{display:block;color:var(--dim);font-size:15px;overflow-wrap:anywhere}
 .not{font-size:15px;color:var(--dim);margin:4px 0}
+.alis h3 .degistir{margin-left:auto;min-height:36px;padding:0 12px;font-size:15px}
+.elle-not{font-size:15px;color:var(--mor);margin:0 0 10px;border-left:3px solid var(--mor);padding-left:10px}
+.duzelt{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:12px;margin:0 0 12px}
+.duzelt input{font:16px "Source Sans 3",sans-serif;color:var(--ink);min-height:42px;border:1px solid var(--line2);border-radius:6px;padding:0 10px;background:#fff}
+.duzelt input[type=number]{width:6.5em}.duzelt .uzun{flex:1 1 220px}.duzelt .hata-m{color:var(--red);font-weight:600;width:100%}.duzelt .hata-m:empty{display:none}
 pre{font:14px/1.5 "Source Code Pro",ui-monospace,monospace;font-variant-ligatures:none;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin:8px 0;overflow-x:auto;white-space:pre;color:var(--ink)}
 details summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:15px;min-height:36px;display:flex;align-items:center}
 .kosu{font-size:14px;color:var(--dim);margin-top:8px}
@@ -162,7 +170,8 @@ footer .imza{font-size:15px;color:var(--ink)}
   <div class="kap">
     <div class="giris">
       <h1>Ödev değerlendirme</h1>
-      <p class="dim">Google Form'a yüklenen Colab defterleri (.ipynb) seçilen ödevin testleriyle otomatik puanlanır. Dosyalar bu tarayıcıda işlenir, hiçbir sunucuya yüklenmez. Sayfa kapanınca sonuçlar silinir.</p>
+      <p class="dim">Google Form'a yüklenen Colab defterleri (.ipynb) seçilen ödevin testleriyle bu tarayıcıda otomatik puanlanır. Her alıştırmanın puanını gerekçesiyle elle değiştirebilirsiniz.</p>
+      <p class="dim" id="kayitBilgi"></p>
     </div>
 
     <div class="adim">
@@ -173,10 +182,14 @@ footer .imza{font-size:15px;color:var(--ink)}
     <div class="adim">
       <span class="no">2</span>
       <div>
-        <h2>Defterleri yükleyin</h2>
+        <h2>Defterleri getirin</h2>
+        <div id="formdan" hidden>
+          <div class="satir"><button type="button" class="ana" id="getir">Formdaki defterleri getir</button><span id="baglanti" class="dim kucuk"></span></div>
+          <p class="dim kucuk">Yeni teslimler geldikçe yeniden basın; önceden puanlananlar tekrar indirilmez.</p>
+        </div>
         <div id="birak">
           <div>
-            <p><b>Drive'dan indirilen .zip dosyasını ya da .ipynb dosyalarını buraya sürükleyin.</b></p>
+            <p><b id="birakBaslik">Drive'dan indirilen .zip dosyasını ya da .ipynb dosyalarını buraya sürükleyin.</b></p>
             <ol>
               <li>Drive'da formun yükleme klasörünü açın.</li>
               <li>Klasöre sağ tıklayıp <b>İndir</b>'i seçin; Drive bir .zip verir.</li>
@@ -211,6 +224,7 @@ footer .imza{font-size:15px;color:var(--ink)}
         <span><span class="k tam">10</span> tam puan</span><span><span class="k kismi">5</span> kısmi puan</span>
         <span><span class="k sifir">0</span> çalışmadı ya da yanlış</span><span><span class="k bos">boş</span> cevap yok</span>
         <span><span class="k hata">!</span> puanlanamadı, elle bakın</span>
+        <span><span class="k kismi elle">8</span> elle değiştirildi (mor çizgi)</span>
       </div>
     </section>
   </div>
@@ -618,22 +632,26 @@ def ozet():
     return json.dumps(dict(odev=ODEV_ADI, alistirmalar=[
         dict(no=a["no"], baslik=a["baslik"], puan=a["puan"]) for a in ALISTIRMALAR]), ensure_ascii=False)
 </script>
-<script type="application/json" id="sifreli">{"tuz": "23WR6amwy1q60S/s49ZLnA==", "iv": "dk5Xdq4vFBHCSjBl", "tur": 250000, "veri": "yYx4CDQDtOAFGTdXPhEB/Gn5i17kuHlvuWjSxnngTQbWaPthRrVrTsD5Qekynn+Numb359QRebva+SMLTKqmznNSvz5v3fhqPUPLWrJFiVZDIowhYMFeC0pk91JCebcgrfCYt6dvEEt3/0bEctyI7+OgPdcfwGRzxMrQZXUESMFjX6dQkOi+9cpD7bNci+S7+5G11DOlo2BGi1GgxtoxFv/Dxyvf41cS0sz7bVjBVsVuSrx2Gxawz44QVO31elx8Y12HHlkpOLgKnaHQA0XyIm6o+UdgPOp8LJK3F23wlFpCkhbSW3vSA9E36eFy0Bc+5r6cpYLWiviQtxeG1ZzTOC79bUNhbBtAp3wOrzEC1xnYi5N86meryc79a/e5qkOc8MnGt5uOeZqEb4iVyF8LsVjCVWwXyn4Lk8rLsyjAw/3fYG1hpcZHWW6MSDK3ebY78RPsHA25ddqncjvDgyM/sBd2MwvpWuxme9QdCEo1j8bMJhEH0jYE3vpmGLMA4I+n4LdfeffFQEW85J3dZxZSda5xo25eNJhj+18u6/Y+wMpP+iN/a4bqzIovz/f2aiTSSlhZLxGjr645gfRWw0kCf+88t+Ks+gWt1lVmPAlSF9yF+9MHMPvHTl5jdbTK0xeaSLXymA5ksCbjRX6Xua2M4500jUPS3OWTWmgD9sOYCUKLbq+sZQsT7OpVLUjwLwKZLVSEIA26YeNm+S94JQLR/IvMJSNVvll5Uy8qMG4S7oD6iF1vrni0sANxsI4NEbpkLTLzb3vJymrInsqKvJ5jjuBs6aKVtrJA3S6gkSi/P6GBF56R0BaPXVB3a4VIBBe+eodZ5EyRmuBQ+eK2gvNoEF8ejtSbAyWFvxO1u++HxzS4l5ydtzXsrW7CSOajyE6wusnfRsEi0cJS3JruZeAXZDJUstZRRl1VU1QJeU+AXmZwW+jVq3fFTZIdRaJrAs4xDvLdF4dLV+wYhoSZYjX6LfnR6es97RHEaeCf5DD/ilN8vKd57LutwU2c5HaTMnC3+VZUweTP8YCaBjVXUPnFDOLG4WE69XQkt9Q+FLRqWVpi5BDbmevSF33cnoGxcLD5tYkP/MT8/dDniJUqcaDfc3dnQHgufViGOJb+Zc4d0N3y1VxkNfqWIt4pbGPPTE7U2mTsOGtk6Tkxokp8cfSJOndZt8DmC3XypO3ztrDh48P/gXgOaeJ3RgdilvsEq/K5dDV8s7xNbgGw/zdvlwlKCqFN1yUR9y5RYAH+l8e87GDcg/guQ3JTXoPEIQ8J5dQFGf4O73FhYzJnhCUgcK9iI8499tcFs31mtWgBw+VnhO5AIjIDgluz0rrQX2W8tjneF8XBhfyg7HkpEyIS9BiOW/SeAbqmXkI1pNh3YzM/4VWLqRGaL2fv9o3aD5ppmuKzQFsZ2DXLGL2oxFa4S6sBkjMIFP8Gv7OCWKXnzPVY4T1vecl0hhdBYS6dDNd+J2q1Sml/vJiiHRZhqQY6WBzNRNJt5954bdC43sDGw8Ngz8N4avxDJmdSkBNZQjgOVrmDYjw917umlSEmhyMqdUEMbHlEB9++0JlBSUE9A7h4pONnl7IGKHLFSHjdZyqMjqw428jh0E3Di8gN2FKoAo0fAcGUylBfYhtBhliz25asU/tZIAe4ECSRuKq33ZazNuiQ0O5QvFyxFRgLKkLoTZseTqGdRe6Y7DT/t74tbFlEPhC6VFz621/dqqZr45NFwC1wQxy1KpDyBDxxHwglLGYUI+HxHPNdjuHbWKDjg8Y6qSwyYTk+MmEM9O1jnFyHpXbuZ5ot4LAPVbgzH1nF5BgXyNis1jTsFJdK83uHVoOMNv631AvmODz3ZzY2BGkrjEOpPirJEPJo9qRm1SPr8hIEQvB/cArkz17ZwF8vtv88LtvVtV8+fbrHjRULAjCgOl6zhvN2GGW9GBxrZDbiRRZLs227rSjNHXght9FyxMObkgQ41IQntQu/kocdDDLsTBbqMV1oCWCIHgcnlIzbsoa5oIX6p1UNl053UZc8zxfr6JDnC9gd0cPF/aHN5TbEn3tPNIqFEUVf3716L258kLSwrP5K9Ht6ufK17nq/XTjggXlLPKfF7WvS4Fu/dyd60GH+T4lkIvwbA0I/1nyx+HVytaakMZapxJEDZg097Lys8b4+WDc85nHoMgyBrz3Hh82h8FIIkIazh5MzWP3bK5IvqBZJS1Cd4NcItM1gElv/akE4cXsDH57lEYPsFFrhhZsVGjgqtgzecugs8XzwHLGcpkOcZQ9TnXEVR4fUvErkxuD5P9cjhifzCaUffaC+/mIB97LAcJBWMpkF0vkgaI/sPRIXsYkZNjdtVHS7bXMZnzlFYKI+gQwt2VoqjPkXI4pDkR06awIdc5V02IKs5eLlpe9GvbWIxTTrjpZr1E0byG+tLEi/qlInX5aIVpmb04E3+oe1CYjGNBOml2yVVQxdqjlHUArdCLnlvbofvXCoMSUm7q86e+EZpfY/idEdznW3xRRPKoLxJA+/jsjjaSSClhMCisCmdGHbVqWgP9hPyjaQJPu4n5hz3VnMndefgu6Uc2lBN/mhdCRDsjEXNQavoQPF3OXzd0EFXQ5h/OAP9d+uUfWZ9AU65KFSi7gi2XTmOnU3saXD1eR1uZfBMyiTIHciwMeQgt7v41To/wnG8QUaO+WGtT82QhwdVcAyn2Xpu7tKC+LaP0z2kl+peaF1OvQvvY0+a3Kvcr1L/vrj8P6tTWVGcp0jxUVq50xkhSu1emoRAtbfdK3hNIKaJRdMljRTIhr42l7jFeJSo50tPv1J6on3SiHmaS35O/XxzpWCROFxb/7nmXDkGwuHdXkE+bh5rdtEt/A5hFphZVWx69Tl5rM4YLXGzSC5cUaa3ndBlSTS5uG2/A6lhpwnGm0Q1VOCUMZVGE3eWGcQPfZj6SDQoTc75kD1ub+3bDBYgqS/hLFuB9uEz1B4dOJFSNArLRp/zcI9wXzrDAsjbl4YYCg1UPyzr67OVgpEAvb8Rpr0OgVkBqi6b0/uM7cqwHFL+smA6bBu3ecaQM/KlrnTjaX8JfZcUbMqOiti/ms2PgNmWVN3l+rWCdrawqZwrayAvNfgwow1ZCVAe1gH4A48y9Fjt61f+pGKDgXhc3Fwr+lkgkYpaEI+cVd1y116LaM+kdpgcAyd4SHBSKrnrI9+tpet2eCVVXhqPtX4/6aaXUwEKTPes6JZETeIcIDtpBhtxYD5JHVEld3/R8dY4ADBkYTcsI8ico9j5oZXZ3vlOORyRmHwvV2caXzDLlRQ9WcBz3fqIn4NmgvJuMwQcOoPoVyrh0clbsVOIpBWRyBWtRksJ4Hd2WKaUBI3UkNeyGOClJejhfWu9UN5Kql1PmzX0dlpx+PItdBo6dF3TJVzRhABRXzB7I7HChpUU9DAZjvFz4Ci3za8My4Fnl86kmjJioL9glVXck14ToYGnXgdkATgooSrkp9vss2elDii8k15wCbRERDSTvEgKyLUL/K0JgnJvqbtOxAWVqTzb76nxtP/wBHyTjxPUC/IrRcaOFrCsKqa0poCZJ7w9rrk9pT+yo2wCuJMc5lfux968jB1cNjnr449GEfHqLRC6ut7BK5KCA6a9acLcPPxKGOZWcMlcLEuPPWQnW8pNJ6Vx3eMSf+PpWQTghuq2Xnm2yPidm3rnlvkML+HoHfYsD+c079enZ9w3LzDCj/uZgoHH4xyzM9hc0Yu/h+5p4sQtDVK9NCwT4HBnyoBZcbUFA2cDeZg+mzLMgTH6ZgWBVPCeWDwVYCZb51/N1gAAngO5AoPfUKf1W2SZOoThKIH+soNf8YQhAXXY2GTCp8YIAJiGolVBBG18EBxSaamlnLIPFqP7ob+9I1+uX3vre/FERRvnEFu04bXppt2thTW8A8MSit2KFN7udNEUKBJpcm6EjYUB2IgIRqy6+yRgFsym45J/U1LLpFZhtEm4D7CrXIH1/VE57oTOBFtO5zg9Vumc4N5oqmAifWPVOspvWPsAzbnxQaXfYT/epPKRwwVkcLuop9nIlzx+3LVCBC/2Y9bFsYbh8IUpXYTtcFy7SuUcr++7Z3izla0fI38Y0cgcDgF9/YBg+rE5wJegPZu5gbtAi1xQsRGn7wNSOe9kRAkYSyXsFlUasTGzB/zKgP4+kum0AyEIzdzyJegbqJZHXKcCrED6UQy8EYQE5cjIJfXUNJEMje90tVbyRsTdTrnH3gXi4oycuzb7bINfm45j3tah3lPAwKeWgsElkJrcIpMmgDcorBM1XauMHriLsXuGokyc2rnaKIbFcbQgNdLr332yrQ7T3SK1FKh6cIyjFCfep6mV+h6RL9IueZKW7KWYyOqZW6TK4ECdoIs/z9tMcYA9jOH7jYSmMRIvR4PtDYNF50fDFvoW6Y8r67NgvusiwBUhbhoeHkuz/iuyj3YXsIaDr05k2sO2eNvbJYZFATOpR3o/0YrkaoFIg05dVz9zsk4UNmVx/NQWhcWRQZayrqEu2iXWtPw71YF5wnCcLSket4i8jtiPU4qx4rK/smkgSmO9nWGsraMjPGJIS/+lL/PERGuc8J5S8Olxo1AM9npqHdUeoVpnMVD+L3bub/h0nniL2iR5rSGkhyg4kg6VfoFU6YWmfDLfCGpbtT5UBB7iNjtljoQt+iJghMk+WJ3S90i9vXtcZZWU7lp9NYyBYtXynq6Wg8IrBKsvVhTFx4fr3/lgRax2Wbm6F616ZGs1aK++STE49/K9BZYh/AURrnXxNq5hyYXMDVVpDIFSdv+kjVp3I+M4CDxWqSXE/6FPM/LM/Gs77R5trKcDG+NMIvJ4azT4LPI4wvBNIf2IAGJ2zZnE3LhaVJZX2YboqgIIL268XiaFYmAluWj4FOkITNBsqTc+V2EFiy8wmNf3qr/4Xu27Zz77coYO+lcqZlsaJNkPCUzkWqfMAqVoh0usTImSDupV7UaB6q/KyIYwBDm27DqGo+DaY48BtwcqYQFoI8U8znZetOOS/YNKSRZ+v2Hy+vIYTyhFibnzX+kDunE0F9kRU6W9+DK796cy4HTATqGqrLkUHJ7b5ekcoC3BkjLtahLvfrvbpKq91xC8WvBAkrVuHvzmooEFqEgFmXpUIxZAKFyt4gYl+mll1Yp0Mnc1lY6d+sKj9Z3SdVyYYXb43ceII0teKWnreRvSjBNtfTbkhoiAI+8lx6uAt59B1rrTkkmQLBUkNlCr4pPZVsNUQPMQKvv8orkA97bcgD5r6U4HHuW1GtWdJm5uJZ3Tr4nfxvPIJ9S4fnacRRHdQXjUg2+10m2M2nauizEzGIYp5TkhfZ1UvU+TmFGHTH0R7ULGwVSzLA6cmivIOlvOkZgxXVFL2LQb52FILBeSRwaflxpGWj89CMG+NaJU7XVjHsz2TMJSSs1LKeBCCyLhGr31V27jt2AaMJxTA2M5mCJ3OZ8XNTDDdQQQ2VKWMBWBYTu/5y4ZN2fGi4tj+3rfbZ3bGxDFkhGNWXCVopH7nXyRwFPTNSVNmRDWUi1yviPOXnA/OXXYE/JST9NLp+4ATB2eri8amTonasOMCDtNz5YGco157gLQnjYVVafBvUdgt3yBgYDubEKcFDHNF+PuJS0aiKvtHWTY+ndgM6bgaMe41aHgoQAXRYSkTf74vFdwM0UDXJ8FUKkdwrMqqhAAoSUNnnWKNI3BbWbKoVH1QYkBwxkJWueFKmpeiQuTssfoMaBRm1MOxXoT+cqL5gml/WFjU7YyJh3y+TEc1WaqvHes7wX4svqNJ7SjC3nx+b4Euycibj5as0sNxGyPqpgMVE95eDEbErvZMiNZNButmXnTbBpWUCui+2x+jc+Z+tZpQJzO5+MZSLe9IFLTePdXM+C05prMjVWwB3DFuQYJU5AnfOFI7t1gVyhpZsTzqNbV33+JTORTfRnIb3kUY3Kota/kSlIzQ/e2PYTKA2chi7+S9rM2e/307XzIiNVoeUbkEvnFC/ztxcOZv8TJkqSJEuKXU8ZRdirrjhSHLeOu9JjpLi3Bpzv5nB8XGYEovPikCLZV/pRQENw+mU8XsctapnPuoSOCxaUX+Pv4yL9smqvkjs4PqaU/khQiSBtlM8uDppxzWJsi/lMHsyKD7uHE/5CSOkADerYHEQGc+IvdxdmmPDg6hHEaRHm0JKScXTZaaUp5lR7CSVB8Q7z96KogXMl4jlHwNDrIyef22LiwZzN3fitMF4wJN71LanE4zXanvr3DsjidOOUWnNpguj19qoVSknMPcW1LOb/8ImLBu0vcfvdMJwFPtpHN/I1cyYbFI4NlJN4dDavxWKQURcr/eEwu+yqc8V/+l2YrsvGCjXLplog11jRPEh+XYBv94f3V43ke9j1T7sbp9LqtwnQxtCuYQS6yoXc4bYqT/EXCKpEwF2i4guBlw96nNsG678m412FvZz1lZwKdHqqc2nym/EeDVhiFi6JUxjW4yz2/arxkCmYbNA/f4civOuU/qOl1VYUoeOKTfs8Y1h6ZU4pZpq6RgjhKYyRtI0Fc4O9S/ZTlww7Os99KpQvyAcrn6XKIE7Ryz6r+FtRuJkMPVLx6F3KY0Vx5NUbZTftJaaIM0lMVK7enOwNps+k5s4PXy3MexUvNC0qDyfEYw6kD835cVAyemgUX4H9AuXnTeaaM/uL/QYFEAqxb+i0QCsHEUNyAq0IU2uj45N3XZOX8kyu2Pp8C0RsiJOK6AsI7iNoyKfphNYx84LH3wN4sOLL2kfx3zHjjoMKdJUCJ1cftweE8IWNASfsfWtnkcvU9dHPtUuSXA8wF7TdAu3iFvPP5R0sRH40QS9k5JT2baFUesDUYRbunY82siATC7EZcIgeNwdR4DxNhbvTDRIRGvGwF1/7HxNzm4q5fRwyv66SIxewQu1IYEozIB8ixKqmvK+psq4B/K4e8LMjL6q30wP27Wxh3+ZIfKzeMdlskTVA0/tYtN0hKzRnBze/bC/MBrF3SBCtZzfDrPGBOvsXdLAB86r3NQ7ERj20R678SlKFjk4h5Ll0aIbiamc84lm6mkaoU/OnHukR+/L2h088f6tAW2qBrXnndZ5vSEnnhAwjeoI/0l2N8gRvB4pwQRoeO8zNVrUvo+JbKtlMd7VlXFTrLM78w1ZGcNTh+uw96Zz8OogkJfSCT5DCK64DHxsKnVOlzYO5j7u5l2RdVBb5nrYhLChfbjNOwtRYQIGNu0EJEpjDLT1N6YjB3Pbgz0cnDC87r0fJlYS5POCeIjB+9pcn1fKa4SuamHqHlFH1OxDOqnhV2NCC4hckTXVG15n/jmblT1wtgWVUfoplohzq3mgDzZKpxekaTVvXZhp26oOPBSdN4AOriC8Ly0N+83+14Gk2+B1JLbNBy0jFaZ4+BVqI4AMX0oEi0F9Ax+HZT3TZTw2+2CNJ/h3U+cMF/N0SdtUa6Mgy2y8yOQDn/Awg/zcIWtl2HwNzFQyUhIIQLI6s2daLtj4s5JHYl7KX318CwuOQyzS7yo6BzHCy9oVKTdvVgyTrhIAAF6MCkyiFdnkX4pBNpYyPITw6eK6Cc8Ykc4AXai4MBais5+/tptVnF1qzrnyPVojdo3FhIwsa+8OafhlWC00LzVDQTqxkdR0EsgPLf/Pfm/yWGkZAxzyam86O/7BiMsZMhMrg0H0jYOlNY8QWCoMaq+Lbar6JOlZtY4QD8ocWxs4Rdbzwnn1gvZbgYsqEtMV0Y67Xf/7TY1gJsGCEo10myn3EO7xZmnaxYaXYewyn/Psb4eC5OzfoGIAH1bZgpok9h9Oa7kuIliV6c2HaepFDrheG44Hx78BlonSyDgOGj3IADjZV3U2zFDYcqyBUt02uzek9D721oDvglr6USLgTcO1K3YEw64rX+eyPandAJBS3IEonUAFfHZryg+kfERJeke/Ot/qj9zDGHfqkkQYqfNBzaGJ/2iiSwHNzzKn/ufjANhzZu9aLsuZxbnOaaeIUpPr4uI7Xce7ht0vFbblzIQV8de0Jo81ZVvevTfcXpk7bRTLQVifdQI2a3e0nHB8WtRbRBbcIKz5ZLkpsnahNVDD+FMeLG0dKujq6YGNpPIgV07m86wLiU1PhGbn1F4eE1ANnCwM8Jsoy0ea5UJXch1SkBYT3uTE2MXowD5DxTRl7sY7sqwkKlOd3++krr7KTY9WGgTTAI5VADGuJ/rjSGHDydVNl7zfmBqR3KEw1o/0+GOi5W4to/1svu74madCXYc+ryFxiAuJiMMwaOSG396v6L4FSOxcSfoAHYGnh6X4FStXuNJWDgCrxEPGeYYYI6iUYyn0sWOPaXa9QsD7AZnVf18o21lnolrdXydXWXkPPoqSN52D7awbDkJ9wD4a4TbAlblxVP2qyfpoGNTVJOd7YcZnjUzmfb5MygjYm/uZHa7eNMCxf8BBAipihxNxdN17Tooe+/WYbeixuHGNSSfzPhp4R9mQvJqPZHJhtIqQ4mcH9aHStsQdzwmUMjwj7LB7sc/Z8L4tE7YuFa2+5X2iovcUuySyqRY3/3++e373JvDCgWwDTmcpONDxZjlEEEYwCoZ2nRQJbAabE+osW0zu82OV60U7ewtYnmAdlWihZwpsNCcqKF1ryG8Ydc3EvZA+PwnFzeQ7spYRR0j1S4VUjv9B6icSvu8PojO8VGNpeM5bqlAavUDPQpTDcKihNc1hCir4pgUqmTejWlrFes9+eN9lO7whId2SQEoAA+t7cmdootC9POa+AJz56S0Ijx0qk86y9H7DM4XrQJL4kHyInO44AcKKDAwb6Z8SSX1CTkiNtLpShIYTuXXPils0KQjexVjb285Flo4Fz8mEpfn/DJX3CN5IzL3RGQkJ/anl6RjQnF4SjtNCZuHkn0UO0n9rh9v7E3Qik/98haS2pKCpV+hJGM4BL7TTPQ17BzsREsIbyM7kungALFUXknkFa/r4uWwxQEJYBTcyovrRU+CdOCXUksO3/XICCi5yHBGxM0llJiapKTpDc2smGhkQ/y72uzOvnJxqY/ASw/xCTu88mNvj5pN+4XwoZEDklfOTrqL4nequJOqtbgjcBdi25f4Yx5jwdeHIpl+0jyu+UobKv/Qh8nfZ9cwFRLQvtS3ksaxHICNOD0IfNWd1FFRFgCy7s5+IsJ/J9PgyxgHwNzYQaJcnHXX8RLy0k/ynV7ALr/AsUxhpkM9GTwlkmFyCq5H2himjWq36hQvWM7CHOzMOr4EhK04/aARUXOzzWwyloDsE6zCiJyhYuil5FTA2to+DaWufXuFSJsNeEhxBHmWr0HvFAwLWlzFAEo0Me5BRXg50EmOJMTWqVOtZwUjYlkbE3L+op2BCvbkbMB62yqEosWoSddQf/Kui6waMcFYLx+oVB2a501a+TdvFt855+sXZOYuLToC9cQynfET9hsrgfsB5e1sdUPcSivKxzP1fbpr3oYkEQ+wQshZ5IR8VmWb8ovYJgQsqMxPi8WJthaW8C2UynsnquJMl1jlAaVjkal4hn1YnNRQ5eX4q738mkcAAjsVFvie+L+Nz9YKlEVCjiWLe9/E0Qwu1Eh6yHkwgI4+UtoUsPZjo5bYYrJ9URLK/aDGhbRqUf7XV/yYMGfK7utMgQNlCtlpiV+2r3JQg6jVLPOdtlhUTxJiRWnLuHqx2RVn3GQQtX/nxEDpESyVXr0m/M/REAYNiazkPRBfNdXDeKVgTLvi35qz0lsq2rX5IJ8Vgt6Q00iymCUSzz8PDdmu8ZkxoU1Ao6LecE1grzWHsGkIbgibODNSuAS+c015u7mV89atjQgGQ9QWWyLpme+mV+QjY2nt1wmOV+mthNup079hMCrM8bAGB+pz2rfiqv5XpsJm88xkvm/lN84RYpNKz7bg/82Lg92jQZycutffw9GgHBQg2MQW8Qo86iF13kL26G9APPZ51J7rrFTGWdeHkAbhy3KvUIEhAKu/qnBmdTTQRxspqIfsX+bHI9A42oNl7QljlQjXdXqbtqf3Av9lVDeXtcKrqkIbls8MGo0Z5GtUT6MVvxG7c2Bq00JC/X/hN4GkyWDjrJ3uca/N5VpRz/b1c2YPJuPT9yfLYiuFvk2jXeIZQikbo2pX+mHKDPBsd/zcu+k69/4gIbEgVeJJe2BOj7wkfh9tpcJ6AHnttgWckAF5lMC/SnuK9EqOVQvS7kbS0LEwRujKeAoq9pmVebZCI4Qxgusqh+uHdkaoNIRHJTzX68UfX/eZKFaCMMMOVqXu91PkoDErSST3Hej8bHs31Ntrdu7uscWkzWPo3FCu0DCTPPnTxh6ToUpvY+0v0s0tqAA7ojhIoNZvz5PWpB1wdpLQi5D2XTnNmY/cmZiPkxNI7xUd2ewZ3/LS92Y/WAD4swQ0F4eaO7Pkpp6a5cGvzKhV4dpnXl/IViGE+r3TV3lRzWlyk4TyS/zZHKItKtNx2GRABEtQ3L8VAuNi5qRO1jiVGuzoYNU0T2Ae013EOLtTvlAL6vAH6hw1cvY6/LAkjmkdt/HbsHLojK1YXenf7toW2uGpjeQ+iM8SRT0pRTOivmvgGxlOfn8uAtXuyP6SLKFmGmPH85tiZDO1HUzniq77NJXKCtbJ+G8ioAg5kL5o5CqCrLGrgtU1H2DgmVtuJ5MNhWtqbVvU9d+m5vLkL4huZDMKVwAw=="}</script>
+<script type="application/json" id="sifreli">{"tuz": "BD5VrzzypqHhhu+7fsNuAw==", "iv": "NS5/3Dzny1Yk+CQt", "tur": 250000, "veri": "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"}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = n => (Math.round((n || 0) * 10) / 10).toLocaleString('tr-TR');
-const DURUM = {tam:'tam puan', kismi:'kısmi puan', sifir:'puan yok', bos:'boş', yok:'başlık bulunamadı', hata:'elle bakın'};
+const tarih = z => { const d = new Date(z); return isNaN(d) ? '' : d.toLocaleString('tr-TR', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}); };
+const DURUM = {tam: 'tam puan', kismi: 'kısmi puan', sifir: 'puan yok', bos: 'boş', yok: 'başlık bulunamadı', hata: 'elle bakın'};
+const SORUNLU = ['kismi', 'sifir', 'hata', 'yok'];
 const PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v0.28.3/full/';
 const ANAHTAR = 'odev-degerlendirme';
 const depo = {al(k) { try { return localStorage.getItem(ANAHTAR + ':' + k); } catch { return null; } },
   koy(k, v) { try { v == null ? localStorage.removeItem(ANAHTAR + ':' + k) : localStorage.setItem(ANAHTAR + ':' + k, v); } catch {} }};
 
-let odevler = [], secili = null, ozet = null;
+let PAROLA = '', SUNUCU = '', odevler = [], secili = null, ozet = null;
 let worker = null, hazir = null, calisiyor = false, nesil = 0;
 let dosyalar = [], sonuclar = [], gorunen = [], acik = -1, sirala = {alan: 'isim', yon: 1};
+let duz = {};            // "anahtar|no" → {puan, otomatik, aciklama, kim, zaman}
+let kayitZamani = null;
 const bekleyen = new Map(); let sayac = 0;
 
 // ---------- parola ve şifre çözme ----------
@@ -648,20 +666,104 @@ async function coz(parola) {
 }
 
 async function giris(parola, sessiz) {
-  try {
-    odevler = (await coz(parola)).odevler;
-  } catch {
+  let veri;
+  try { veri = await coz(parola); }
+  catch {
     if (!sessiz) { $('#kapiHata').textContent = 'Parola yanlış.'; $('#parola').select(); }
     depo.koy('parola', null);
     return;
   }
+  PAROLA = parola; SUNUCU = veri.sunucu || ''; odevler = veri.odevler;
   if (sessiz || $('#hatirla').checked) depo.koy('parola', parola);
   $('#kapi').hidden = true; $('#uygulama').hidden = false;
+  $('#formdan').hidden = !SUNUCU;
+  $('#birak').classList.toggle('kucuk', !!SUNUCU);
+  $('#birakBaslik').textContent = SUNUCU ? 'Form dışından gelen dosyalar için .ipynb ya da .zip sürükleyin.' : "Drive'dan indirilen .zip dosyasını ya da .ipynb dosyalarını buraya sürükleyin.";
+  $('#kayitBilgi').textContent = SUNUCU
+    ? 'Puanlar ve elle yapılan değişiklikler ekibin ortak Google E-Tablosuna kaydedilir; herkes aynı sonuçları görür.'
+    : 'Elle yapılan değişiklikler yalnızca bu tarayıcıda saklanır.';
   odevSec(odevler.find(o => o.id === depo.al('odev'))?.id || odevler[odevler.length - 1].id, true);
   hazirla();
+  duzeltmeleriYukle();
 }
 
 $('#kapiForm').addEventListener('submit', e => { e.preventDefault(); $('#kapiHata').textContent = ''; giris($('#parola').value); });
+
+// ---------- ortak tablo (Apps Script) ----------
+async function api(islem, veri = {}) {
+  const r = await fetch(SUNUCU, {method: 'POST', body: JSON.stringify({islem, parola: PAROLA, odev: secili.id, ...veri})});
+  if (!r.ok) throw new Error('sunucu yanıtı ' + r.status);
+  const j = await r.json();
+  if (j.hata) throw new Error(j.hata === 'parola' ? 'E-Tablodaki ekip parolası bu sayfanınkiyle aynı değil (Ayarlar sekmesi, B1)' : j.hata);
+  return j;
+}
+
+function baglanti(html) { $('#baglanti').innerHTML = html; }
+
+function duzeltmeleriAyarla(liste) {
+  duz = {};
+  for (const d of liste) duz[d.anahtar + '|' + d.no] = d;
+}
+
+async function duzeltmeleriYukle() {
+  const id = secili.id;
+  if (!SUNUCU) {
+    try { duz = JSON.parse(depo.al('duz:' + id) || '{}'); } catch { duz = {}; }
+    ciz(); return;
+  }
+  try {
+    baglanti('Ortak tabloya bağlanılıyor…');
+    const j = await api('kayitlar');
+    if (secili.id !== id) return;
+    duzeltmeleriAyarla(j.duzeltmeler);
+    baglanti(kayitZamani ? `Ortak tabloya kaydedildi · ${tarih(kayitZamani)}` : 'Ortak tablo bağlı.');
+    ciz(); if (acik >= 0) panelAc(acik, true);
+  } catch (e) { baglanti(`<span class="uyari">Ortak tabloya ulaşılamadı: ${esc(e.message)}</span>`); }
+}
+
+let kayitZamanlayici = null;
+function kaydetPlanla() {
+  if (!SUNUCU) return;
+  clearTimeout(kayitZamanlayici);
+  kayitZamanlayici = setTimeout(sonuclariKaydet, 1200);
+}
+
+async function sonuclariKaydet() {
+  if (!SUNUCU || !sonuclar.length || calisiyor) return;
+  const n = nesil;
+  try {
+    baglanti('Ortak tabloya kaydediliyor…');
+    await api('kaydet', {odevAdi: secili.kisa, alistirmalar: ozet.alistirmalar.map(({no, puan}) => ({no, puan})),
+      sonuclar: sonuclar.map(s => ({anahtar: s.anahtar, isim: s.isim, dosya: s.dosya,
+        otomatik: Object.fromEntries(ozet.alistirmalar.map(a => [a.no, alisBul(s, a.no)?.alinan || 0])),
+        notlar: notMetni(s)}))});
+    if (n !== nesil) return;
+    kayitZamani = new Date();
+    baglanti(`Ortak tabloya kaydedildi · ${tarih(kayitZamani)}`);
+  } catch (e) { baglanti(`<span class="uyari">Kaydedilemedi: ${esc(e.message)}</span> <button type="button" id="tekrarKaydet">Tekrar dene</button>`); $('#tekrarKaydet').onclick = sonuclariKaydet; }
+}
+
+async function formdanGetir() {
+  const btn = $('#getir'); btn.disabled = true;
+  try {
+    await duzeltmeleriYukle();
+    durum('Form klasörü okunuyor…');
+    const n = nesil;
+    const liste = (await api('liste')).dosyalar;
+    const yeni = liste.filter(f => !dosyalar.some(d => d.id === f.id));
+    if (!liste.length) { durum('<span class="uyari">Form klasöründe .ipynb dosyası yok.</span>'); return; }
+    if (!yeni.length) { durum(`Yeni teslim yok. Klasörde ${liste.length} defter var, hepsi puanlandı.`); return; }
+    for (let i = 0; i < yeni.length; i += 10) {
+      if (n !== nesil) return;
+      if (!calisiyor) durum(`Defterler indiriliyor… ${i}/${yeni.length}`, i / yeni.length);
+      const parca = (await api('dosyalar', {idler: yeni.slice(i, i + 10).map(f => f.id)})).dosyalar;
+      if (n !== nesil) return;
+      for (const p of parca) if (!p.hata) dosyaEkle(p.ad, p.metin, p.id);
+      calistir();
+    }
+  } catch (e) { durum(`<span class="uyari">Defterler alınamadı: ${esc(e.message)}</span>`); }
+  finally { btn.disabled = false; }
+}
 
 // ---------- Python (Pyodide) çalışanı ----------
 function durum(html, oran) {
@@ -726,10 +828,13 @@ async function odevSec(id, ilk) {
   if (secili?.id === id) return;
   secili = odevler.find(o => o.id === id); depo.koy('odev', id); odevCiz();
   if (ilk) return;
-  nesil++; sonuclar = [];
+  nesil++; sonuclar = []; duz = {}; kayitZamani = null;
+  if (SUNUCU) dosyalar = [];   // her ödevin defterleri kendi klasöründen gelir
   try { await hazir; } catch { return; }
   await testleriYukle();
-  if (dosyalar.length) calistir(); else durum('Hazır.');
+  duzeltmeleriYukle();
+  if (dosyalar.length) calistir();
+  else { $('#sonuc').hidden = true; durum('Hazır.'); }
 }
 $('#odevler').addEventListener('click', e => { const b = e.target.closest('.odev'); if (b) odevSec(b.dataset.id); });
 
@@ -741,7 +846,8 @@ function hataSonuc(ad, mesaj) {
 
 async function calistir() {
   if (calisiyor) return;
-  calisiyor = true; $('#sonuc').hidden = false; $('#birak').classList.add('kucuk');
+  calisiyor = true; $('#sonuc').hidden = false;
+  if (!SUNUCU) $('#birak').classList.add('kucuk');
   try {
     try { await hazir; } catch { return; }
     while (sonuclar.length < dosyalar.length) {
@@ -754,17 +860,19 @@ async function calistir() {
         if (e.message === 'zaman') { try { await hazirla(); } catch { return; } }
       }
       if (n !== nesil) continue;
+      s.anahtar = d.anahtar;
       sonuclar.push(s);
       if (sonuclar.length % 5 === 0 || sonuclar.length === dosyalar.length) { benzerlik(); ciz(); }
       await new Promise(r => setTimeout(r));
     }
-    durum(`${sonuclar.length} defter puanlandı (${esc(secili.kisa)}).`);
+    if (sonuclar.length) durum(`${sonuclar.length} defter puanlandı (${esc(secili.kisa)}).`);
   } finally { calisiyor = false; }
+  kaydetPlanla();
 }
 
-function dosyaEkle(ad, metin) {
-  if (dosyalar.some(d => d.ad === ad && d.metin.length === metin.length)) return;
-  dosyalar.push({ad, metin});
+function dosyaEkle(ad, metin, id) {
+  if (id ? dosyalar.some(d => d.id === id) : dosyalar.some(d => !d.id && d.ad === ad && d.metin.length === metin.length)) return;
+  dosyalar.push({ad, metin, id, anahtar: id || 'ad:' + ad});
 }
 
 async function girdiOku(entry, liste) {
@@ -808,30 +916,43 @@ function benzerlik() {
   }
 }
 
-const sorunlu = s => s.hata || s.benzer?.length || s.tekrar > 1 || s.alistirmalar.some(a => ['kismi', 'sifir', 'hata', 'yok'].includes(a.durum));
+// ---------- puan hesapları (elle değişiklikler dahil) ----------
 const alisBul = (s, no) => s.alistirmalar.find(a => a.no === no);
+const elle = (s, a) => duz[s.anahtar + '|' + a.no];
+const otoPuan = (s, a) => alisBul(s, a.no)?.alinan || 0;
+const sonPuan = (s, a) => elle(s, a)?.puan ?? otoPuan(s, a);
+const toplam = s => ozet.alistirmalar.reduce((t, a) => t + sonPuan(s, a), 0);
+const enfazla = () => ozet.alistirmalar.reduce((t, a) => t + a.puan, 0);
+function otoDurum(s, a) { const x = alisBul(s, a.no); return s.hata ? 'hata' : x ? x.durum : 'yok'; }
+function durumu(s, a) {
+  const d = elle(s, a);
+  if (!d) return otoDurum(s, a);
+  return d.puan >= a.puan - 1e-9 ? 'tam' : d.puan > 0 ? 'kismi' : 'sifir';
+}
+const sorunlu = s => s.benzer?.length || s.tekrar > 1 || ozet.alistirmalar.some(a => !elle(s, a) && SORUNLU.includes(otoDurum(s, a)));
+const notMetni = s => [s.hata, ...(s.uyarilar || []), s.benzer?.length ? 'aynı kod: ' + s.benzer.map(b => b.isim).join(', ') : ''].filter(Boolean).join('; ');
 
 // ---------- çizim ----------
 function ozetCiz() {
-  const okunan = sonuclar.filter(s => !s.hata), n = okunan.length, enf = ozet.alistirmalar.reduce((t, a) => t + a.puan, 0);
-  const ort = n ? okunan.reduce((t, s) => t + s.toplam, 0) / n : 0;
+  const okunan = sonuclar.filter(s => !s.hata || ozet.alistirmalar.some(a => elle(s, a))), n = okunan.length;
+  const ort = n ? okunan.reduce((t, s) => t + toplam(s), 0) / n : 0;
   const sor = sonuclar.filter(sorunlu).length;
   $('#ozet').innerHTML = `<div><h2>${esc(secili.kisa)} sonuçları</h2><div class="rakamlar">
     <div class="rakam"><b>${sonuclar.length}</b><span>defter</span></div>
-    <div class="rakam"><b>${fmt(ort)}</b><span>ortalama / ${fmt(enf)}</span></div>
+    <div class="rakam"><b>${fmt(ort)}</b><span>ortalama / ${fmt(enfazla())}</span></div>
     <div class="rakam${sor ? ' sorun' : ''}"><b>${sor}</b><span>elle bakılacak</span></div></div>
-    <p class="dim kucuk" style="margin-top:12px">Ortalamaya yalnızca açılabilen defterler girer. Kısmi ya da sıfır puanlı alıştırması, açılamayan dosyası, birebir aynı kodu ya da birden fazla teslimi olanlar elle bakılacaklar arasında sayılır.</p></div>
+    <p class="dim kucuk" style="margin-top:12px">Ortalamaya açılamayan defterler girmez. Kısmi ya da sıfır puanlı alıştırması (elle değiştirilmemişse), açılamayan dosyası, birebir aynı kodu ya da birden fazla teslimi olanlar elle bakılacaklar arasında sayılır.</p></div>
     <div><h2>Alıştırma başına ortalama</h2><div class="cubuklar">${ozet.alistirmalar.map(a => {
-      const p = n ? okunan.reduce((t, s) => t + (alisBul(s, a.no)?.alinan || 0), 0) / (n * a.puan) : 0;
+      const p = n ? okunan.reduce((t, s) => t + sonPuan(s, a), 0) / (n * a.puan) : 0;
       return `<div class="cubuk"><b>A${esc(a.no)}</b><span class="bas" title="${esc(a.baslik)}">${esc(a.baslik)}</span><div class="yol"><i style="width:${(p * 100).toFixed(1)}%"></i></div><span class="y">%${Math.round(p * 100)}</span></div>`;
     }).join('')}</div></div>`;
 }
 
 function ciz() {
-  if (!ozet) return;
+  if (!ozet || !sonuclar.length) return;
   ozetCiz();
   const ara = normAd($('#ara').value), sadece = $('#sorunlu').checked;
-  const deger = s => sirala.alan === 'isim' ? s.isim : sirala.alan === 'toplam' ? s.toplam : (alisBul(s, sirala.alan)?.alinan ?? -1);
+  const deger = s => sirala.alan === 'isim' ? s.isim : sirala.alan === 'toplam' ? toplam(s) : sonPuan(s, ozet.alistirmalar.find(a => a.no === sirala.alan) || {no: ''});
   gorunen = sonuclar.map((s, i) => i)
     .filter(i => (!ara || normAd(sonuclar[i].isim + ' ' + sonuclar[i].dosya).includes(ara)) && (!sadece || sorunlu(sonuclar[i])))
     .sort((a, b) => { const x = deger(sonuclar[a]), y = deger(sonuclar[b]);
@@ -842,15 +963,16 @@ function ciz() {
   const govde = gorunen.map(i => {
     const s = sonuclar[i];
     const kutular = ozet.alistirmalar.map(a => {
-      const x = alisBul(s, a.no), d = s.hata ? 'hata' : x ? x.durum : 'yok';
-      const yazi = d === 'bos' ? 'boş' : d === 'yok' ? '–' : d === 'hata' ? '!' : fmt(x.alinan);
-      return `<td class="n"><span class="k ${d}" title="A${esc(a.no)}: ${DURUM[d]}">${yazi}</span></td>`;
+      const d = durumu(s, a), e = elle(s, a);
+      const yazi = e ? fmt(e.puan) : d === 'bos' ? 'boş' : d === 'yok' ? '–' : d === 'hata' ? '!' : fmt(otoPuan(s, a));
+      const baslik = e ? `A${a.no}: elle ${fmt(e.puan)} (otomatik ${fmt(otoPuan(s, a))})${e.kim ? ', ' + e.kim : ''}` : `A${a.no}: ${DURUM[d]}`;
+      return `<td class="n"><span class="k ${d}${e ? ' elle' : ''}" title="${esc(baslik)}">${yazi}</span></td>`;
     }).join('');
     const notlar = [s.hata && `<span class="etiket">${esc(s.hata)}</span>`,
       s.tekrar > 1 && `<span class="etiket">${s.tekrar} teslim</span>`,
       s.benzer?.length && `<span class="etiket">aynı kod: ${s.benzer.length} kişi</span>`,
       ...(s.uyarilar || []).map(u => `<span class="etiket sakin">${esc(u)}</span>`)].filter(Boolean).join('');
-    return `<tr tabindex="0" data-i="${i}"><td class="isim">${esc(s.isim)}<small>${esc(s.dosya)}</small></td><td class="puan">${fmt(s.toplam)}</td>${kutular}<td>${notlar}</td></tr>`;
+    return `<tr tabindex="0" data-i="${i}"><td class="isim">${esc(s.isim)}<small>${esc(s.dosya)}</small></td><td class="puan">${fmt(toplam(s))}</td>${kutular}<td>${notlar}</td></tr>`;
   }).join('');
   $('#tablo').innerHTML = bas + `<tbody>${govde || `<tr><td colspan="${ozet.alistirmalar.length + 3}" class="bos-durum">Eşleşen öğrenci yok.</td></tr>`}</tbody>`;
 }
@@ -859,17 +981,36 @@ function transkript(t) {
   return t.map(([tur, m]) => tur === 'out' ? esc(m) : `<span class="${{prompt: 'p', in: 'g', err: 'e'}[tur]}">${esc(m)}</span>`).join('') || '<span class="p">(çıktı yok)</span>';
 }
 
-function panelAc(i) {
+function duzeltFormu(s, a) {
+  const e = elle(s, a), kim = depo.al('kim') || '';
+  return `<form class="duzelt" data-no="${esc(a.no)}" hidden>
+    <label>Yeni puan <input type="number" name="puan" min="0" max="${a.puan}" step="0.5" value="${e ? e.puan : otoPuan(s, a)}" required></label><span>/ ${fmt(a.puan)}</span>
+    <input class="uzun" name="aciklama" placeholder="Gerekçe" value="${esc(e?.aciklama || '')}" aria-label="Gerekçe">
+    <input name="kim" placeholder="Adınız" value="${esc(kim)}" required aria-label="Adınız" style="width:10em">
+    <button class="ana" type="submit">Kaydet</button><button type="button" data-vazgec>Vazgeç</button>
+    ${e ? '<button type="button" data-geri>Otomatik puana dön</button>' : ''}
+    <p class="hata-m" role="alert"></p></form>`;
+}
+
+function panelAc(i, yerindeKal) {
   acik = i; const s = sonuclar[i], sira = gorunen.indexOf(i);
+  const kutu = $('#panel .kutu'), kaydir = yerindeKal ? kutu.scrollTop : 0;
   const h = [`<div class="bas"><div><h2 id="pBaslik">${esc(s.isim)}</h2><p class="dim kucuk" style="overflow-wrap:anywhere">${esc(s.dosya)}</p></div>
-    <div style="display:grid;gap:8px;justify-items:end"><div class="toplam">${fmt(s.toplam)}<span class="dim" style="font-size:20px;font-weight:400"> / ${fmt(s.enfazla)}</span></div>
+    <div style="display:grid;gap:8px;justify-items:end"><div class="toplam">${fmt(toplam(s))}<span class="dim" style="font-size:20px;font-weight:400"> / ${fmt(enfazla())}</span></div>
     <div class="satir"><button type="button" data-git="-1" ${sira <= 0 ? 'disabled' : ''}>← Önceki</button><button type="button" data-git="1" ${sira < 0 || sira >= gorunen.length - 1 ? 'disabled' : ''}>Sonraki →</button><button type="button" id="kapat">Kapat</button></div></div></div><div class="ic">`];
   const notlar = [s.hata, ...(s.uyarilar || []), s.tekrar > 1 && `Bu isimle ${s.tekrar} teslim var.`,
     ...(s.benzer || []).map(b => `${b.isim} ile ${b.ayni} alıştırmanın kodu birebir aynı.`)].filter(Boolean);
   if (notlar.length) h.push(`<div class="notlar">${notlar.map(n => `<p>${esc(n)}</p>`).join('')}</div>`);
-  for (const a of s.alistirmalar) {
-    h.push(`<div class="alis"><h3>A${esc(a.no)} · ${esc(a.baslik)} <span class="k ${a.durum}">${a.durum === 'bos' ? 'boş' : a.durum === 'yok' ? '–' : fmt(a.alinan) + ' / ' + fmt(a.puan)}</span>
-      ${a.durum !== 'bos' && a.durum !== 'yok' && !a.cikti_kayitli ? '<span class="etiket sakin">çıktısı kayıtlı değil</span>' : ''}</h3>`);
+  if (s.hata && !s.alistirmalar.length) h.push('<p class="not" style="padding-top:12px">Bu dosya açılamadı. Öğrenciden yeniden yüklemesini isteyin ya da puanları aşağıdan elle girin.</p>');
+  for (const oa of ozet.alistirmalar) {
+    const a = alisBul(s, oa.no) || {no: oa.no, baslik: oa.baslik, puan: oa.puan, alinan: 0, kontroller: [], bilgiler: [], kosular: [], kod: ''};
+    const d = durumu(s, oa), e = elle(s, oa);
+    const etiket = e ? fmt(e.puan) + ' / ' + fmt(oa.puan) : d === 'bos' ? 'boş' : d === 'yok' ? '–' : d === 'hata' ? '!' : fmt(a.alinan) + ' / ' + fmt(oa.puan);
+    h.push(`<div class="alis"><h3>A${esc(oa.no)} · ${esc(oa.baslik)} <span class="k ${d}${e ? ' elle' : ''}">${etiket}</span>
+      ${!s.hata && d !== 'bos' && d !== 'yok' && !a.cikti_kayitli ? '<span class="etiket sakin">çıktısı kayıtlı değil</span>' : ''}
+      <button type="button" class="degistir" data-degistir="${esc(oa.no)}">Puanı değiştir</button></h3>`);
+    if (e) h.push(`<p class="elle-not">Elle değiştirildi: ${fmt(e.puan)} / ${fmt(oa.puan)} (otomatik ${fmt(otoPuan(s, oa))})${e.kim ? ' · ' + esc(e.kim) : ''}${e.zaman ? ' · ' + esc(tarih(e.zaman)) : ''}${e.aciklama ? ' · “' + esc(e.aciklama) + '”' : ''}</p>`);
+    h.push(duzeltFormu(s, oa));
     if (a.durum === 'bos') h.push('<p class="not">Cevap yazılmamış.</p>');
     if (a.kontroller.length) h.push(`<ul class="kontroller">${a.kontroller.map(c => `<li class="${c.ok ? '' : 'x'}"><span class="i" aria-label="${c.ok ? 'geçti' : 'kaldı'}">${c.ok ? '✓' : '✗'}</span><span>${esc(c.aciklama)}${c.ipucu ? `<small>${esc(c.ipucu)}</small>` : ''}</span></li>`).join('')}</ul>`);
     h.push(a.bilgiler.map(b => `<p class="not">${esc(b)}</p>`).join(''));
@@ -877,11 +1018,38 @@ function panelAc(i) {
     if (a.kosular.length) h.push(`<details><summary>Çalıştırma çıktıları (${a.kosular.length})</summary>${a.kosular.map(k => `<p class="kosu">${esc(k.etiket)}</p><pre class="tr">${transkript(k.transkript)}</pre>`).join('')}</details>`);
     h.push('</div>');
   }
-  if (s.hata && !s.alistirmalar.length) h.push('<p class="not">Bu dosya açılamadı. Öğrenciden dosyayı yeniden yüklemesini isteyin.</p>');
   h.push('</div>');
-  const kutu = $('#panel .kutu');
-  kutu.innerHTML = h.join(''); kutu.scrollTop = 0;
-  $('#panel').classList.add('acik'); $('#panel').setAttribute('aria-hidden', 'false'); kutu.focus();
+  kutu.innerHTML = h.join(''); kutu.scrollTop = kaydir;
+  $('#panel').classList.add('acik'); $('#panel').setAttribute('aria-hidden', 'false');
+  if (!yerindeKal) kutu.focus();
+}
+
+async function duzeltKaydet(form, geriAl) {
+  const s = sonuclar[acik], no = form.dataset.no, a = ozet.alistirmalar.find(x => x.no === no);
+  const hata = form.querySelector('.hata-m'); hata.textContent = '';
+  const puan = geriAl ? null : Number(form.puan.value);
+  if (!geriAl && !(puan >= 0 && puan <= a.puan)) { hata.textContent = `Puan 0 ile ${fmt(a.puan)} arasında olmalı.`; return; }
+  const kim = form.kim.value.trim();
+  if (!kim) { hata.textContent = 'Adınızı yazın; değişiklik kaydında görünecek.'; form.kim.focus(); return; }
+  depo.koy('kim', kim);
+  const kayit = {anahtar: s.anahtar, no, puan, otomatik: otoPuan(s, a), aciklama: form.aciklama.value.trim(), kim, zaman: new Date().toISOString()};
+  for (const b of form.querySelectorAll('button')) b.disabled = true;
+  try {
+    if (SUNUCU) {
+      const j = await api('duzelt', {anahtar: s.anahtar, isim: s.isim, no, puan: geriAl ? '' : puan, enfazla: a.puan,
+        otomatik: kayit.otomatik, aciklama: kayit.aciklama, kim, odevAdi: secili.kisa,
+        alistirmalar: ozet.alistirmalar.map(({no, puan}) => ({no, puan}))});
+      duzeltmeleriAyarla(j.duzeltmeler);
+      kayitZamani = new Date(); baglanti(`Ortak tabloya kaydedildi · ${tarih(kayitZamani)}`);
+    } else {
+      if (geriAl) delete duz[s.anahtar + '|' + no]; else duz[s.anahtar + '|' + no] = kayit;
+      depo.koy('duz:' + secili.id, JSON.stringify(duz));
+    }
+    ciz(); panelAc(acik, true);
+  } catch (e) {
+    hata.textContent = 'Kaydedilemedi: ' + e.message;
+    for (const b of form.querySelectorAll('button')) b.disabled = false;
+  }
 }
 
 function panelKapat() {
@@ -891,16 +1059,17 @@ function panelKapat() {
 function git(adim) { const j = gorunen.indexOf(acik) + adim; if (j >= 0 && j < gorunen.length) panelAc(gorunen[j]); }
 
 function temizle() {
-  nesil++; dosyalar = []; sonuclar = []; $('#sonuc').hidden = true; $('#birak').classList.remove('kucuk');
+  nesil++; dosyalar = []; sonuclar = []; $('#sonuc').hidden = true;
+  $('#birak').classList.toggle('kucuk', !!SUNUCU);
   $('#ara').value = ''; $('#sorunlu').checked = false; durum('Hazır.');
 }
 
 function tabloSatirlari() {
-  const r = [['Öğrenci', 'Dosya', 'Puan', ...ozet.alistirmalar.map(a => 'A' + a.no), 'Notlar']];
+  const r = [['Öğrenci', 'Dosya', 'Puan', ...ozet.alistirmalar.map(a => 'A' + a.no), 'Elle değiştirilen', 'Notlar']];
   for (const i of gorunen) {
     const s = sonuclar[i];
-    r.push([s.isim, s.dosya, fmt(s.toplam), ...ozet.alistirmalar.map(a => { const x = alisBul(s, a.no); return x ? fmt(x.alinan) : ''; }),
-      [s.hata, ...(s.uyarilar || []), s.benzer?.length ? 'aynı kod: ' + s.benzer.map(b => b.isim).join(', ') : ''].filter(Boolean).join('; ')]);
+    r.push([s.isim, s.dosya, fmt(toplam(s)), ...ozet.alistirmalar.map(a => fmt(sonPuan(s, a))),
+      ozet.alistirmalar.filter(a => elle(s, a)).map(a => 'A' + a.no).join(', '), notMetni(s)]);
   }
   return r;
 }
@@ -918,6 +1087,7 @@ document.addEventListener('drop', async e => {
 });
 $('#dosyaSec').onchange = e => { ekle([...e.target.files]); e.target.value = ''; };
 $('#klasorSec').onchange = e => { ekle([...e.target.files]); e.target.value = ''; };
+$('#getir').onclick = formdanGetir;
 $('#ara').oninput = ciz; $('#sorunlu').onchange = ciz; $('#temizle').onclick = temizle;
 $('#tablo').addEventListener('click', e => {
   const b = e.target.closest('th button');
@@ -926,11 +1096,16 @@ $('#tablo').addEventListener('click', e => {
 });
 $('#tablo').addEventListener('keydown', e => { const tr = e.target.closest('tr[data-i]'); if (tr && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); panelAc(+tr.dataset.i); } });
 $('#panel').addEventListener('click', e => {
-  if (e.target.classList.contains('perde') || e.target.id === 'kapat') panelKapat();
-  const g = e.target.closest('[data-git]'); if (g) git(+g.dataset.git);
+  if (e.target.classList.contains('perde') || e.target.id === 'kapat') return panelKapat();
+  const g = e.target.closest('[data-git]'); if (g) return git(+g.dataset.git);
+  const d = e.target.closest('[data-degistir]');
+  if (d) { const f = d.closest('.alis').querySelector('form.duzelt'); f.hidden = !f.hidden; if (!f.hidden) f.puan.focus(); return; }
+  if (e.target.closest('[data-vazgec]')) { e.target.closest('form').hidden = true; return; }
+  if (e.target.closest('[data-geri]')) duzeltKaydet(e.target.closest('form'), true);
 });
+$('#panel').addEventListener('submit', e => { e.preventDefault(); duzeltKaydet(e.target, false); });
 document.addEventListener('keydown', e => {
-  if (acik < 0) return;
+  if (acik < 0 || e.target.closest('input, textarea')) return;
   if (e.key === 'Escape') panelKapat(); else if (e.key === 'ArrowLeft') git(-1); else if (e.key === 'ArrowRight') git(1);
 });
 $('#kopyala').onclick = async e => {
@@ -950,6 +1125,7 @@ $('#csv').onclick = () => {
 const kayitli = depo.al('parola');
 if (kayitli) giris(kayitli, true);
 }
+
 </script>
 </body>
 </html>
