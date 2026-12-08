@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ödev Değerlendirme · Biyoinformatik Uygulamaları Eğitimi</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff;--soft:#f4f6f9;--line:#dbe1e8;--line2:#c3ccd6;--ink:#17212b;--dim:#56616e;
+  --blue:#00629b;--blue-dk:#004b77;--blue-bg:#e6f0f6;--mor:#5b2c83;--tur:#e8842c;
+  --red:#b42318;--red-bg:#fdecea;--amb:#8a4a00;--amb-bg:#fff0dc;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+.kap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+h1{font-size:clamp(28px,3.4vw,36px);line-height:1.15;margin:0 0 8px;font-weight:700}
+h2{font-size:21px;line-height:1.25;margin:0 0 12px;font-weight:700}
+p{margin:0}.dim{color:var(--dim)}.kucuk{font-size:15px}
+a{color:var(--blue)}
+
+/* üst bant */
+.ust{border-bottom:1px solid var(--line)}
+.ust .kap{display:flex;align-items:center;gap:14px;min-height:76px;padding-block:10px}
+.ust img{width:54px;height:54px}
+.ust .ad{display:grid;line-height:1.25}.ust .ad b{font-size:18px}.ust .ad span{font-size:15px;color:var(--dim)}
+.ust .rol{margin-left:auto;font-size:15px;font-weight:600;color:var(--blue);white-space:nowrap}
+.serit{height:4px;background:linear-gradient(90deg,var(--mor) 0 50%,var(--tur) 50% 100%)}
+
+/* düğmeler ve girdiler */
+button,.btn{font:600 16px "Source Sans 3",sans-serif;color:var(--blue);background:#fff;border:1px solid var(--line2);border-radius:6px;min-height:44px;padding:0 16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;position:relative;white-space:nowrap}
+button:hover,.btn:hover{border-color:var(--blue);background:var(--blue-bg)}
+.ana{background:var(--blue);color:#fff;border-color:var(--blue)}.ana:hover{background:var(--blue-dk);border-color:var(--blue-dk)}
+button:disabled{opacity:.45;cursor:default}
+.btn input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+:focus-visible{outline:3px solid #7fb6d6;outline-offset:2px}
+input[type=search],input[type=password]{font:17px "Source Sans 3",sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line2);border-radius:6px;min-height:46px;padding:0 14px;width:100%}
+.secim{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}.secim input{width:18px;height:18px;accent-color:var(--blue)}
+.satir{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* parola */
+#kapi{min-height:calc(100vh - 81px);display:grid;place-items:center;padding:40px 16px;background:var(--soft)}
+#kapi form{background:#fff;border:1px solid var(--line);border-radius:10px;padding:32px;width:min(420px,100%);display:grid;gap:14px;justify-items:center;text-align:center}
+#kapi form>*{width:100%}#kapi img{width:132px;height:132px}
+#kapiHata{color:var(--red);font-weight:600;min-height:1.5em}
+
+/* ana alan */
+main{padding:36px 0 56px}
+.giris{display:grid;gap:6px;margin-bottom:28px;max-width:72ch}
+.adim{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:14px;margin-top:26px}
+.adim>.no{width:2em;height:2em;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;margin-top:-2px}
+#odevler{display:flex;flex-wrap:wrap;gap:10px}
+.odev{display:grid;gap:2px;text-align:left;border:1px solid var(--line2);border-radius:8px;padding:12px 16px;min-width:230px;max-width:340px;cursor:pointer;background:#fff;font:inherit;color:var(--ink);white-space:normal;align-content:start;justify-content:stretch}
+.odev:hover{border-color:var(--blue);background:#fff}
+.odev[aria-pressed=true]{border:2px solid var(--blue);padding:11px 15px;background:var(--blue-bg)}
+.odev b{font-size:17px}.odev span{font-size:15px;color:var(--dim)}
+#birak{border:2px dashed var(--line2);border-radius:10px;padding:22px 24px;display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:20px;align-items:center;transition:border-color .15s,background .15s}
+#birak.ust{border-color:var(--blue);background:var(--blue-bg)}
+#birak ol{margin:8px 0 16px;padding-left:1.3em;color:var(--dim)}#birak li{margin:2px 0}
+#birak img{width:190px}
+#birak.kucuk{grid-template-columns:minmax(0,1fr);padding:14px 18px}#birak.kucuk ol,#birak.kucuk img{display:none}
+#durum{margin-top:12px;min-height:26px;color:var(--dim)}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:8px;max-width:440px}.bar i{display:block;height:100%;background:var(--blue);transition:width .2s}
+.uyari{color:var(--red);font-weight:600}
+
+/* özet */
+#sonuc{border-top:1px solid var(--line);margin-top:34px;padding-top:30px}
+#ozet{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:start;margin-bottom:34px}
+.rakamlar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:8px}
+.rakam{padding:14px 16px}.rakam+.rakam{border-left:1px solid var(--line)}
+.rakam b{display:block;font-size:clamp(28px,3.4vw,38px);line-height:1.1;font-variant-numeric:tabular-nums}.rakam span{font-size:15px;color:var(--dim)}
+.rakam.sorun b{color:var(--red)}
+.cubuklar{display:grid;gap:6px}
+.cubuk{display:grid;grid-template-columns:2.4em minmax(0,13em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:15px}
+.cubuk .yol{height:12px;background:var(--soft);border:1px solid var(--line);border-radius:2px;overflow:hidden}.cubuk .yol i{display:block;height:100%;background:var(--blue)}
+.cubuk .bas{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cubuk .y{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+
+/* tablo */
+.arac{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.arac .ara{width:min(320px,100%)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th{font-size:14px;font-weight:600;color:var(--dim);text-align:left;padding:10px 8px;background:var(--soft);border-bottom:1px solid var(--line);white-space:nowrap}
+th button{all:unset;cursor:pointer;color:inherit}th button:hover{color:var(--blue)}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+tbody tr{cursor:pointer}tbody tr:hover{background:#f7fafc}
+td.isim{font-weight:600;min-width:12em}td.isim small{display:block;font-weight:400;color:var(--dim);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:24em}
+td.puan{font-size:19px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th.n,td.n{text-align:center}
+.k{display:inline-grid;place-items:center;min-width:3.1em;height:28px;padding:0 6px;border-radius:4px;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;border:1px solid transparent}
+.k.tam{background:var(--blue);color:#fff}
+.k.kismi{background:var(--amb-bg);color:var(--amb);border-color:#f2c88f}
+.k.sifir{background:var(--red-bg);color:var(--red);border-color:#f3b8b1}
+.k.hata{background:var(--red);color:#fff}
+.k.bos,.k.yok{border:1px dashed var(--line2);color:var(--dim);font-weight:400}
+.etiket{display:inline-block;font-size:14px;border-radius:4px;padding:1px 8px;margin:2px 4px 2px 0;white-space:nowrap;background:var(--red-bg);color:var(--red)}
+.etiket.sakin{background:var(--soft);color:var(--dim)}
+.lejant{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;color:var(--dim);margin-top:12px}.lejant>span{display:inline-flex;gap:6px;align-items:center}.lejant .k{min-width:2.6em;height:24px}
+td.bos-durum{padding:28px 8px;color:var(--dim);cursor:default}
+
+/* detay paneli */
+#panel{position:fixed;inset:0;display:none;z-index:10}#panel.acik{display:block}
+#panel .perde{position:absolute;inset:0;background:#17212b80}
+#panel .kutu{position:absolute;top:0;right:0;bottom:0;width:min(860px,100%);background:#fff;overflow-y:auto;box-shadow:-8px 0 24px #0002}
+.kutu .bas{position:sticky;top:0;background:#fff;z-index:1;border-bottom:1px solid var(--line);padding:16px clamp(16px,3vw,28px);display:flex;justify-content:space-between;gap:14px;align-items:start;flex-wrap:wrap}
+.kutu .bas h2{margin:0;font-size:24px}.kutu .toplam{font-size:34px;font-weight:700;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kutu .ic{padding:4px clamp(16px,3vw,28px) 60px}
+.notlar{padding:14px 0 4px}.notlar p{color:var(--red);font-weight:600;margin:2px 0}
+.alis{border-top:1px solid var(--line);padding:18px 0}.notlar+.alis,.ic>.alis:first-child{border-top:0}
+.alis h3{font-size:18px;margin:0 0 10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.kontroller{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:5px}
+.kontroller li{display:grid;grid-template-columns:1.5em minmax(0,1fr);gap:4px}
+.kontroller li .i{font-weight:700;color:var(--blue)}.kontroller li.x,.kontroller li.x .i{color:var(--red)}
+.kontroller small{display:block;color:var(--dim);font-size:15px;overflow-wrap:anywhere}
+.not{font-size:15px;color:var(--dim);margin:4px 0}
+pre{font:14px/1.5 "Source Code Pro",ui-monospace,monospace;font-variant-ligatures:none;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin:8px 0;overflow-x:auto;white-space:pre;color:var(--ink)}
+details summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:15px;min-height:36px;display:flex;align-items:center}
+.kosu{font-size:14px;color:var(--dim);margin-top:8px}
+pre.tr{background:#fff;white-space:pre-wrap;overflow-wrap:anywhere}pre.tr .p{color:var(--dim)}pre.tr .g{color:var(--blue);font-weight:500}pre.tr .e{color:var(--red)}
+
+/* alt bant */
+footer{border-top:1px solid var(--line);padding:24px 0 34px}
+footer .kap{display:grid;gap:12px;justify-items:start}footer img{width:min(560px,100%)}
+footer p{font-size:14px;color:var(--dim)}
+
+@media(max-width:760px){#ozet{grid-template-columns:minmax(0,1fr)}#birak{grid-template-columns:minmax(0,1fr)}#birak img{display:none}.ust .rol{display:none}}
+@media(max-width:600px){body{font-size:16px}table{font-size:14px}.cubuk{grid-template-columns:2.4em minmax(0,1fr) 3em}.cubuk .bas{display:none}.rakam{padding:10px}.odev{min-width:0;width:100%;max-width:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="ust">
+  <div class="kap">
+    <img src="img/logo.webp" alt="Biyoinformatik Uygulamaları Eğitimi Sertifika Programı logosu" width="54" height="54">
+    <div class="ad"><b>Biyoinformatik Uygulamaları Eğitimi</b><span>Sertifika Programı 2026–2027 · IEEE Ege Üniversitesi Öğrenci Kolu</span></div>
+    <span class="rol">Değerlendirme paneli</span>
+  </div>
+</header>
+<div class="serit" aria-hidden="true"></div>
+
+<section id="kapi">
+  <form id="kapiForm" autocomplete="on">
+    <img src="img/logo.webp" alt="" width="132" height="132">
+    <div><h1 style="font-size:26px">Değerlendirme paneli</h1><p class="dim">Bu sayfa değerlendirme ekibi içindir. Devam etmek için ekip parolasını girin.</p></div>
+    <input type="text" name="username" value="degerlendirme" autocomplete="username" hidden>
+    <input type="password" id="parola" autocomplete="current-password" aria-label="Ekip parolası" placeholder="Ekip parolası" required>
+    <label class="secim" style="justify-content:center"><input type="checkbox" id="hatirla" checked> Bu tarayıcıda hatırla</label>
+    <button class="ana" type="submit">Giriş</button>
+    <p id="kapiHata" role="alert"></p>
+  </form>
+</section>
+
+<main id="uygulama" hidden>
+  <div class="kap">
+    <div class="giris">
+      <h1>Ödev değerlendirme</h1>
+      <p class="dim">Google Form'a yüklenen Colab defterleri (.ipynb) seçilen ödevin testleriyle otomatik puanlanır. Dosyalar bu tarayıcıda işlenir, hiçbir sunucuya yüklenmez. Sayfa kapanınca sonuçlar silinir.</p>
+    </div>
+
+    <div class="adim">
+      <span class="no">1</span>
+      <div><h2>Ödevi seçin</h2><div id="odevler" role="group" aria-label="Ödevler"></div></div>
+    </div>
+
+    <div class="adim">
+      <span class="no">2</span>
+      <div>
+        <h2>Defterleri yükleyin</h2>
+        <div id="birak">
+          <div>
+            <p><b>Drive'dan indirilen .zip dosyasını ya da .ipynb dosyalarını buraya sürükleyin.</b></p>
+            <ol>
+              <li>Drive'da formun yükleme klasörünü açın.</li>
+              <li>Klasöre sağ tıklayıp <b>İndir</b>'i seçin; Drive bir .zip verir.</li>
+              <li>O dosyayı buraya bırakın ya da aşağıdan seçin.</li>
+            </ol>
+            <div class="satir">
+              <label class="btn ana">Dosya seç<input type="file" id="dosyaSec" multiple accept=".ipynb,.zip"></label>
+              <label class="btn">Klasör seç<input type="file" id="klasorSec" webkitdirectory multiple></label>
+            </div>
+          </div>
+          <img src="img/maskot.webp" alt="" width="190" height="190">
+        </div>
+        <div id="durum" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <section id="sonuc" hidden>
+      <div id="ozet"></div>
+      <div class="arac">
+        <div class="satir" style="flex:1 1 320px">
+          <input type="search" id="ara" class="ara" placeholder="Öğrenci ara" aria-label="Öğrenci ara">
+          <label class="secim"><input type="checkbox" id="sorunlu"> Yalnızca elle bakılacaklar</label>
+        </div>
+        <div class="satir">
+          <button type="button" id="csv">Excel için indir (.csv)</button>
+          <button type="button" id="kopyala">Tabloyu kopyala</button>
+          <button type="button" id="temizle">Temizle</button>
+        </div>
+      </div>
+      <div class="scroll"><table id="tablo"></table></div>
+      <div class="lejant">
+        <span><span class="k tam">10</span> tam puan</span><span><span class="k kismi">5</span> kısmi puan</span>
+        <span><span class="k sifir">0</span> çalışmadı ya da yanlış</span><span><span class="k bos">boş</span> cevap yok</span>
+        <span><span class="k hata">!</span> puanlanamadı, elle bakın</span>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="kap">
+    <img src="img/banner.webp" alt="IEEE, Ege University IEEE Student Branch, IEEE EMBS ve IEEE Computer Society" width="1200" height="302" loading="lazy">
+    <p>IEEE Ege Üniversitesi Öğrenci Kolu · EMBS ve Computer Society ortak eğitimi</p>
+  </div>
+</footer>
+
+<div id="panel" aria-hidden="true">
+  <div class="perde"></div>
+  <div class="kutu" role="dialog" aria-modal="true" aria-labelledby="pBaslik" tabindex="-1"></div>
+</div>
+
+<script type="text/plain" id="py-grader"># Ödev puanlayıcı çekirdeği. Tarayıcıda (Pyodide) ve normal Python'da aynı şekilde çalışır.
+# Bir ödevin testleri ayrı bir dosyada @alistirma(...) ile tanımlanır (bkz. odevler/).
+import ast
+import builtins
+import io
+import json
+import re
+import sys
+import time
+import traceback
+import unicodedata
+
+ODEV_ADI = "Ödev"
+BASLIK_DESENI = r"^\s*#{1,6}.*?al[ıi][şs]?t[ıi]rma\s*(\d+)"
+ISIM_DESENI = r"[İIiı]sim\s*Soy[İIiı]?s[İIiı]?m\w*\s*[:=]?(.*)"
+ALISTIRMALAR = []
+
+SATIR_SINIRI = 300_000     # bir koşuda öğrenci kodunun çalıştırabileceği en fazla satır
+SURE_SINIRI = 3.0          # saniye
+CIKTI_SINIRI = 20_000      # karakter
+OGRENCI_DOSYASI = "<öğrenci>"
+
+
+def alistirma(no, baslik, puan, verilen=()):
+    """Test fonksiyonunu bir alıştırmaya bağlar. verilen: şablonda hazır gelen kod satırları."""
+    def kaydet(f):
+        ALISTIRMALAR.append(dict(no=str(no), baslik=baslik, puan=puan,
+                                 verilen=[_sade(s) for s in verilen], f=f))
+        return f
+    return kaydet
+
+
+def sifirla():
+    ALISTIRMALAR.clear()
+
+
+def testleri_yukle(kaynak):
+    """Bir ödevin test dosyasını yükler; ödevin adını ve alıştırma listesini döndürür."""
+    global ODEV_ADI, BASLIK_DESENI
+    yedek = list(ALISTIRMALAR)
+    sifirla()
+    ns = {"__name__": "odev_testleri"}
+    try:
+        exec(compile(kaynak, "<testler>", "exec"), ns)
+        if not ALISTIRMALAR:
+            raise ValueError("Test dosyasında @alistirma ile tanımlanmış alıştırma yok")
+    except BaseException:
+        ALISTIRMALAR[:] = yedek
+        raise
+    ODEV_ADI = ns.get("ODEV_ADI", "Ödev")
+    BASLIK_DESENI = ns.get("BASLIK_DESENI", r"^\s*#{1,6}.*?al[ıi][şs]?t[ıi]rma\s*(\d+)")
+    return ozet()
+
+
+# ---------- metin yardımcıları ----------
+_TR = str.maketrans("ıçğöşüâîû", "icgosuaiu")
+
+
+def norm(s):
+    """Büyük/küçük harf, Türkçe karakter ve boşluk farklarını yok sayar."""
+    s = unicodedata.normalize("NFC", str(s)).replace("İ", "i").replace("I", "ı").lower()
+    s = unicodedata.normalize("NFD", s.translate(_TR))
+    s = "".join(ch for ch in s if not unicodedata.combining(ch))
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def sayilar(metin):
+    return [float(x) for x in re.findall(r"-?\d+(?:[.,]\d+)?", str(metin).replace(",", "."))]
+
+
+def _sade(satir):
+    return re.sub(r"\s+", "", satir)
+
+
+# ---------- çalıştırma ----------
+class ZamanAsimi(Exception):
+    pass
+
+
+class GirdiBitti(Exception):
+    pass
+
+
+class _Yazici(io.TextIOBase):
+    def __init__(self, kosu):
+        self.kosu = kosu
+
+    def writable(self):
+        return True
+
+    def write(self, s):
+        self.kosu._yaz("out", s)
+        return len(s)
+
+
+class Kosu:
+    """Öğrenci kodunun bir kez çalıştırılması: çıktı, değişkenler, hata."""
+
+    def __init__(self, etiket, girdiler):
+        self.etiket = etiket
+        self.girdiler = [g if isinstance(g, tuple) else ((), g) for g in girdiler]
+        self.kullanilan = [False] * len(self.girdiler)
+        self.transkript = []      # [tür, metin]: out | prompt | in | err
+        self.cikti = ""           # yalnızca print / görüntülenen değerler (input soruları hariç)
+        self.ns = {}
+        self.hata = None
+        self.girdi_sayisi = 0
+        self._boyut = 0
+
+    def _yaz(self, tur, s):
+        if not s:
+            return
+        self._boyut += len(s)
+        if self._boyut > CIKTI_SINIRI:
+            raise ZamanAsimi("Çıktı çok uzun (sonsuz döngü olabilir)")
+        if tur == "out":
+            self.cikti += s
+        if self.transkript and self.transkript[-1][0] == tur:
+            self.transkript[-1][1] += s
+        else:
+            self.transkript.append([tur, s])
+
+    def _input(self, soru=""):
+        soru = str(soru)
+        self._yaz("prompt", soru)
+        ns = norm(soru)
+        secilen = None
+        for i, (anahtarlar, _) in enumerate(self.girdiler):
+            if not self.kullanilan[i] and any(norm(a) in ns for a in anahtarlar):
+                secilen = i
+                break
+        if secilen is None:
+            secilen = next((i for i, k in enumerate(self.kullanilan) if not k), None)
+        if secilen is None:
+            raise GirdiBitti("Kod beklenenden fazla input() istedi")
+        self.kullanilan[secilen] = True
+        self.girdi_sayisi += 1
+        deger = str(self.girdiler[secilen][1])
+        self._yaz("in", deger + "\n")
+        return deger
+
+    def sozluk(self):
+        return dict(etiket=self.etiket,
+                    girdiler=[d for _, d in self.girdiler],
+                    transkript=self.transkript, hata=self.hata)
+
+
+def _hazirla(kod):
+    """Colab'a özgü satırları (!pip, %magic) etkisizleştirir."""
+    satirlar = []
+    for s in kod.splitlines():
+        if re.match(r"^\s*[!%]", s):
+            s = re.sub(r"^(\s*)", r"\1pass  # ", s, count=1)
+        satirlar.append(s)
+    return "\n".join(satirlar)
+
+
+def _calistir(kod, kosu):
+    kod = _hazirla(kod)
+    agac = ast.parse(kod, OGRENCI_DOSYASI)
+    son = None
+    if agac.body and isinstance(agac.body[-1], ast.Expr):   # Colab hücrenin son ifadesini gösterir
+        son = ast.Expression(agac.body.pop().value)
+    bloklar = [compile(agac, OGRENCI_DOSYASI, "exec")]
+    if son is not None:
+        bloklar.append(compile(son, OGRENCI_DOSYASI, "eval"))
+
+    gomulu = dict(builtins.__dict__)
+    gomulu["input"] = kosu._input
+    gomulu["exit"] = gomulu["quit"] = lambda *a: (_ for _ in ()).throw(SystemExit())
+    gomulu["display"] = lambda *a, **k: print(*a)
+    kosu.ns = {"__builtins__": gomulu, "__name__": "__main__"}
+
+    sayac = [0]
+    bitis = time.perf_counter() + SURE_SINIRI
+
+    def izci(cerceve, olay, arg):
+        if cerceve.f_code.co_filename != OGRENCI_DOSYASI:
+            return None
+        if olay == "line":
+            sayac[0] += 1
+            if sayac[0] > SATIR_SINIRI or (sayac[0] % 1000 == 0 and time.perf_counter() > bitis):
+                raise ZamanAsimi("Zaman aşımı (sonsuz döngü olabilir)")
+        return izci
+
+    eski = (sys.stdout, sys.stderr, time.sleep)
+    yazici = _Yazici(kosu)
+    sys.stdout = sys.stderr = yazici
+    time.sleep = lambda *a: None
+    sys.settrace(izci)
+    try:
+        for i, blok in enumerate(bloklar):
+            deger = eval(blok, kosu.ns) if i == 1 else exec(blok, kosu.ns)
+            if i == 1 and deger is not None:
+                kosu._yaz("out", repr(deger) + "\n")
+    finally:
+        sys.settrace(None)
+        sys.stdout, sys.stderr, time.sleep = eski
+
+
+def _hata_metni(e):
+    if isinstance(e, (ZamanAsimi, GirdiBitti)):
+        return str(e)
+    if isinstance(e, SystemExit):
+        return "Kod exit() ile durdu"
+    satir = None
+    tb = e.__traceback__
+    while tb is not None:
+        if tb.tb_frame.f_code.co_filename == OGRENCI_DOSYASI:
+            satir = tb.tb_lineno
+        tb = tb.tb_next
+    if isinstance(e, SyntaxError):
+        satir = e.lineno
+    metin = "".join(traceback.format_exception_only(type(e), e)).strip().splitlines()[-1]
+    return f"{metin} ({satir}. satır)" if satir else metin
+
+
+# ---------- bir alıştırmanın kontrolü ----------
+class Kontrol:
+    def __init__(self, kod):
+        self.kod = kod
+        self.kontroller = []
+        self.bilgiler = []
+        self.kosular = []
+        try:
+            self.agac = ast.parse(_hazirla(kod))
+            self.sozdizimi_hatasi = None
+        except SyntaxError as e:
+            self.agac = None
+            self.sozdizimi_hatasi = _hata_metni(e)
+
+    def calistir(self, girdiler=(), etiket=None):
+        """girdiler: sırayla verilecek değerler; ("anahtar", ...) ile soru metnine göre de eşlenebilir:
+        [(("yaş",), "30"), (("kilo",), "70")]"""
+        kosu = Kosu(etiket or ("Girdi: " + ", ".join(
+            str(g[1] if isinstance(g, tuple) else g) for g in girdiler) if girdiler else "Çalıştırma"),
+            girdiler)
+        try:
+            _calistir(self.kod, kosu)
+        except BaseException as e:   # öğrencinin her türlü hatası yakalanır
+            kosu.hata = _hata_metni(e)
+            kosu._boyut = 0
+            kosu._yaz("err", kosu.hata)
+        self.kosular.append(kosu)
+        return kosu
+
+    def kontrol(self, kosul, aciklama, agirlik=1, ipucu=None):
+        ok = bool(kosul)
+        self.kontroller.append(dict(ok=ok, aciklama=aciklama, agirlik=agirlik,
+                                    ipucu=None if ok else ipucu))
+        return ok
+
+    def bilgi(self, metin):
+        self.bilgiler.append(metin)
+
+    # sık kullanılan sorular
+    def dugumler(self, tur):
+        return [d for d in ast.walk(self.agac) if isinstance(d, tur)] if self.agac else []
+
+    def cagri_sayisi(self, ad):
+        return sum(1 for d in self.dugumler(ast.Call)
+                   if isinstance(d.func, ast.Name) and d.func.id == ad)
+
+    def kullaniyor(self, tur):
+        return bool(self.dugumler(tur))
+
+
+def _durum(alinan, puan):
+    if alinan >= puan - 1e-9:
+        return "tam"
+    return "kismi" if alinan > 0 else "sifir"
+
+
+def _bos_mu(kod, verilen):
+    for s in kod.splitlines():
+        s2 = s.strip()
+        if s2 and not s2.startswith("#") and _sade(s2) not in verilen:
+            return False
+    return True
+
+
+# ---------- defteri okuma ----------
+def _kaynak(hucre):
+    k = hucre.get("source", "")
+    return "".join(k) if isinstance(k, list) else str(k)
+
+
+def _isim_bul(hucreler):
+    for kod in hucreler:
+        for satir in kod.splitlines():
+            m = re.search(ISIM_DESENI, satir, re.I)
+            if m:
+                ad = m.group(1).strip().strip("#").strip().strip("\"'").strip()
+                if ad:
+                    return ad
+        for satir in kod.splitlines():       # isim = "Ali Veli" ya da # Ali Veli
+            m = re.search(r"[\"']([^\"']{3,})[\"']", satir) or re.match(r"^\s*#\s*(.{3,})$", satir)
+            if m and not re.search(ISIM_DESENI, satir, re.I):
+                return m.group(1).strip()
+    return ""
+
+
+def _dosyadan_isim(dosya):
+    ad = re.sub(r"\.ipynb$", "", dosya.split("/")[-1], flags=re.I)
+    return ad.rsplit(" - ", 1)[1].strip() if " - " in ad else ""
+
+
+def puanla(dosya, metin):
+    sonuc = dict(dosya=dosya, isim="", alistirmalar=[], toplam=0, enfazla=0, uyarilar=[], hata=None)
+    try:
+        nb = json.loads(metin)
+        hucreler = nb["cells"]
+    except Exception:
+        sonuc["hata"] = "Dosya okunamadı: geçerli bir .ipynb değil"
+        sonuc["isim"] = _dosyadan_isim(dosya) or dosya
+        sonuc["enfazla"] = sum(a["puan"] for a in ALISTIRMALAR)
+        return json.dumps(sonuc, ensure_ascii=False)
+
+    gruplar, on_kod, simdiki = {}, [], None
+    for h in hucreler:
+        kaynak = _kaynak(h)
+        if h.get("cell_type") == "markdown":
+            m = re.search(BASLIK_DESENI, kaynak, re.I | re.M)
+            if m:
+                simdiki = m.group(1)
+                gruplar.setdefault(simdiki, [])
+        elif h.get("cell_type") == "code":
+            (gruplar[simdiki] if simdiki else on_kod).append(h)
+
+    defter_ismi = _isim_bul([_kaynak(h) for h in on_kod])
+    dosya_ismi = _dosyadan_isim(dosya)
+    sonuc["isim"] = defter_ismi or dosya_ismi or dosya
+    sonuc["dosya_ismi"] = dosya_ismi
+    if not defter_ismi:
+        sonuc["uyarilar"].append("Defterde isim yazılmamış")
+
+    calistirilmamis = 0
+    for a in ALISTIRMALAR:
+        hucre = gruplar.get(a["no"])
+        kayit = dict(no=a["no"], baslik=a["baslik"], puan=a["puan"], alinan=0,
+                     kod="", kontroller=[], bilgiler=[], kosular=[], cikti_kayitli=False)
+        sonuc["enfazla"] += a["puan"]
+        if hucre is None:
+            kayit["durum"] = "yok"
+            kayit["bilgiler"].append("Bu alıştırmanın başlığı defterde bulunamadı")
+            sonuc["alistirmalar"].append(kayit)
+            continue
+        kod = "\n\n".join(_kaynak(h) for h in hucre)
+        kayit["kod"] = kod
+        kayit["cikti_kayitli"] = any(h.get("outputs") for h in hucre)
+        if _bos_mu(kod, a["verilen"]):
+            kayit["durum"] = "bos"
+            sonuc["alistirmalar"].append(kayit)
+            continue
+        if not kayit["cikti_kayitli"]:
+            calistirilmamis += 1
+
+        k = Kontrol(kod)
+        if k.sozdizimi_hatasi:
+            k.kontrol(False, "Kod çalışabiliyor", ipucu="Sözdizimi hatası: " + k.sozdizimi_hatasi)
+        else:
+            try:
+                a["f"](k)
+            except Exception as e:
+                kayit["durum"] = "hata"
+                k.bilgi("Puanlayıcı bu cevabı değerlendiremedi, elle bakın: " + _hata_metni(e))
+        toplam_agirlik = sum(c["agirlik"] for c in k.kontroller) or 1
+        gecen = sum(c["agirlik"] for c in k.kontroller if c["ok"])
+        kayit["alinan"] = round(a["puan"] * gecen / toplam_agirlik, 1)
+        kayit["durum"] = kayit.get("durum") or _durum(kayit["alinan"], a["puan"])
+        kayit["kontroller"] = k.kontroller
+        kayit["bilgiler"] += k.bilgiler
+        kayit["kosular"] = [x.sozluk() for x in k.kosular]
+        sonuc["toplam"] += kayit["alinan"]
+        sonuc["alistirmalar"].append(kayit)
+
+    yok = sum(1 for a in sonuc["alistirmalar"] if a["durum"] == "yok")
+    if ALISTIRMALAR and yok * 2 >= len(ALISTIRMALAR):
+        sonuc["uyarilar"].insert(0, "Defter seçili ödevle eşleşmiyor olabilir (alıştırma başlıkları bulunamadı)")
+    if calistirilmamis:
+        sonuc["uyarilar"].append(f"{calistirilmamis} cevabın çıktısı kayıtlı değil (çalıştırılmadan kaydedilmiş)")
+    sonuc["toplam"] = round(sonuc["toplam"], 1)
+    return json.dumps(sonuc, ensure_ascii=False)
+
+
+def ozet():
+    return json.dumps(dict(odev=ODEV_ADI, alistirmalar=[
+        dict(no=a["no"], baslik=a["baslik"], puan=a["puan"]) for a in ALISTIRMALAR]), ensure_ascii=False)
+</script>
+<script type="application/json" id="sifreli">{"tuz": "sUWHhnnfKIoRBvuuXdZbTg==", "iv": "Lmv5pa1anCNyoBbO", "tur": 250000, "veri": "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"}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => (Math.round((n || 0) * 10) / 10).toLocaleString('tr-TR');
+const DURUM = {tam:'tam puan', kismi:'kısmi puan', sifir:'puan yok', bos:'boş', yok:'başlık bulunamadı', hata:'elle bakın'};
+const PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v0.28.3/full/';
+const ANAHTAR = 'odev-degerlendirme';
+const depo = {al(k) { try { return localStorage.getItem(ANAHTAR + ':' + k); } catch { return null; } },
+  koy(k, v) { try { v == null ? localStorage.removeItem(ANAHTAR + ':' + k) : localStorage.setItem(ANAHTAR + ':' + k, v); } catch {} }};
+
+let odevler = [], secili = null, ozet = null;
+let worker = null, hazir = null, calisiyor = false, nesil = 0;
+let dosyalar = [], sonuclar = [], gorunen = [], acik = -1, sirala = {alan: 'isim', yon: 1};
+const bekleyen = new Map(); let sayac = 0;
+
+// ---------- parola ve şifre çözme ----------
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function coz(parola) {
+  const p = JSON.parse($('#sifreli').textContent);
+  const ham = await crypto.subtle.importKey('raw', new TextEncoder().encode(parola), 'PBKDF2', false, ['deriveKey']);
+  const anahtar = await crypto.subtle.deriveKey({name: 'PBKDF2', salt: b64(p.tuz), iterations: p.tur, hash: 'SHA-256'},
+    ham, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
+  const duz = await crypto.subtle.decrypt({name: 'AES-GCM', iv: b64(p.iv)}, anahtar, b64(p.veri));
+  return JSON.parse(new TextDecoder().decode(duz));
+}
+
+async function giris(parola, sessiz) {
+  try {
+    odevler = (await coz(parola)).odevler;
+  } catch {
+    if (!sessiz) { $('#kapiHata').textContent = 'Parola yanlış.'; $('#parola').select(); }
+    depo.koy('parola', null);
+    return;
+  }
+  if (sessiz || $('#hatirla').checked) depo.koy('parola', parola);
+  $('#kapi').hidden = true; $('#uygulama').hidden = false;
+  odevSec(odevler.find(o => o.id === depo.al('odev'))?.id || odevler[odevler.length - 1].id, true);
+  hazirla();
+}
+
+$('#kapiForm').addEventListener('submit', e => { e.preventDefault(); $('#kapiHata').textContent = ''; giris($('#parola').value); });
+
+// ---------- Python (Pyodide) çalışanı ----------
+function durum(html, oran) {
+  $('#durum').innerHTML = html + (oran == null ? '' : `<div class="bar"><i style="width:${Math.round(oran * 100)}%"></i></div>`);
+}
+
+const WORKER = `importScripts('${PYODIDE}pyodide.js');
+let g = null;
+onmessage = async e => { const m = e.data; try {
+  if (m.tur === 'baslat') { const py = await loadPyodide({indexURL: '${PYODIDE}'});
+    py.FS.writeFile('/home/pyodide/grader.py', m.grader);
+    py.runPython('import sys\\nsys.path.insert(0, "/home/pyodide")'); g = py.pyimport('grader');
+    postMessage({id: m.id}); }
+  else if (m.tur === 'testler') postMessage({id: m.id, ozet: g.testleri_yukle(m.kaynak)});
+  else if (m.tur === 'puanla') postMessage({id: m.id, json: g.puanla(m.ad, m.metin)});
+} catch (err) { postMessage({id: m.id, hata: String(err && err.message || err)}); } };`;
+
+function cagir(m, sure) {
+  return new Promise((ok, red) => {
+    const id = ++sayac;
+    const t = sure ? setTimeout(() => { bekleyen.delete(id); red(new Error('zaman')); }, sure) : null;
+    bekleyen.set(id, {ok, red, t});
+    worker.postMessage({...m, id});
+  });
+}
+
+function baslat() {
+  if (worker) worker.terminate();
+  for (const b of bekleyen.values()) { clearTimeout(b.t); b.red(new Error('yeniden başlatıldı')); }
+  bekleyen.clear();
+  worker = new Worker(URL.createObjectURL(new Blob([WORKER], {type: 'text/javascript'})));
+  worker.onmessage = e => {
+    const m = e.data, b = bekleyen.get(m.id);
+    if (!b) return;
+    bekleyen.delete(m.id); clearTimeout(b.t);
+    m.hata ? b.red(new Error(m.hata)) : b.ok(m);
+  };
+  worker.onerror = e => { for (const b of bekleyen.values()) { clearTimeout(b.t); b.red(new Error(e.message || 'Python yüklenemedi')); } bekleyen.clear(); };
+  return cagir({tur: 'baslat', grader: $('#py-grader').textContent}, 180000).then(testleriYukle);
+}
+
+async function testleriYukle() {
+  const r = await cagir({tur: 'testler', kaynak: secili.kaynak}, 30000);
+  ozet = JSON.parse(r.ozet);
+}
+
+function hazirla() {
+  durum('Python hazırlanıyor… İlk açılışta 10–20 saniye sürebilir.');
+  hazir = baslat().then(() => { if (!calisiyor) durum(sonuclar.length ? '' : 'Hazır.'); })
+    .catch(e => { durum(`<span class="uyari">Python yüklenemedi: ${esc(e.message)}.</span> <button type="button" id="tekrar">Tekrar dene</button>`); $('#tekrar').onclick = hazirla; throw e; });
+  hazir.catch(() => {});
+  return hazir;
+}
+
+// ---------- ödev seçimi ----------
+function odevCiz() {
+  $('#odevler').innerHTML = odevler.map(o => `<button type="button" class="odev" data-id="${esc(o.id)}" aria-pressed="${secili?.id === o.id}">
+    <b>${esc(o.kisa)} · ${esc(o.ad)}</b><span>${esc(o.aciklama)}</span><span>${o.alistirma} alıştırma · ${fmt(o.puan)} puan</span></button>`).join('');
+}
+
+async function odevSec(id, ilk) {
+  if (secili?.id === id) return;
+  secili = odevler.find(o => o.id === id); depo.koy('odev', id); odevCiz();
+  if (ilk) return;
+  nesil++; sonuclar = [];
+  try { await hazir; } catch { return; }
+  await testleriYukle();
+  if (dosyalar.length) calistir(); else durum('Hazır.');
+}
+$('#odevler').addEventListener('click', e => { const b = e.target.closest('.odev'); if (b) odevSec(b.dataset.id); });
+
+// ---------- puanlama ----------
+function hataSonuc(ad, mesaj) {
+  return {dosya: ad, isim: (ad.replace(/\.ipynb$/i, '').split(' - ')[1] || ad).trim(), toplam: 0,
+    enfazla: ozet ? ozet.alistirmalar.reduce((t, a) => t + a.puan, 0) : 0, alistirmalar: [], uyarilar: [], hata: mesaj};
+}
+
+async function calistir() {
+  if (calisiyor) return;
+  calisiyor = true; $('#sonuc').hidden = false; $('#birak').classList.add('kucuk');
+  try {
+    try { await hazir; } catch { return; }
+    while (sonuclar.length < dosyalar.length) {
+      const d = dosyalar[sonuclar.length], n = nesil;
+      durum(`Puanlanıyor: ${esc(d.ad)} (${sonuclar.length + 1}/${dosyalar.length})`, sonuclar.length / dosyalar.length);
+      let s;
+      try { s = JSON.parse((await cagir({tur: 'puanla', ad: d.ad, metin: d.metin}, 60000)).json); }
+      catch (e) {
+        s = hataSonuc(d.ad, e.message === 'zaman' ? 'Defter 60 saniyede puanlanamadı, elle bakın' : 'Puanlayıcı hatası: ' + e.message);
+        if (e.message === 'zaman') { try { await hazirla(); } catch { return; } }
+      }
+      if (n !== nesil) continue;
+      sonuclar.push(s);
+      if (sonuclar.length % 5 === 0 || sonuclar.length === dosyalar.length) { benzerlik(); ciz(); }
+      await new Promise(r => setTimeout(r));
+    }
+    durum(`${sonuclar.length} defter puanlandı (${esc(secili.kisa)}).`);
+  } finally { calisiyor = false; }
+}
+
+function dosyaEkle(ad, metin) {
+  if (dosyalar.some(d => d.ad === ad && d.metin.length === metin.length)) return;
+  dosyalar.push({ad, metin});
+}
+
+async function girdiOku(entry, liste) {
+  if (entry.isFile) { liste.push(await new Promise((ok, red) => entry.file(ok, red))); return; }
+  if (!entry.isDirectory) return;
+  const okuyucu = entry.createReader();
+  for (;;) {
+    const parca = await new Promise((ok, red) => okuyucu.readEntries(ok, red));
+    if (!parca.length) break;
+    for (const e of parca) await girdiOku(e, liste);
+  }
+}
+
+async function ekle(liste) {
+  let sayi = 0;
+  for (const f of liste) {
+    try {
+      if (/\.zip$/i.test(f.name)) {
+        const zip = await JSZip.loadAsync(f);
+        for (const [yol, g] of Object.entries(zip.files)) {
+          if (g.dir || !/\.ipynb$/i.test(yol) || /(^|\/)(__MACOSX|\.)/.test(yol)) continue;
+          dosyaEkle(yol.split('/').pop(), await g.async('string')); sayi++;
+        }
+      } else if (/\.ipynb$/i.test(f.name)) { dosyaEkle(f.name, await f.text()); sayi++; }
+    } catch (e) { durum(`<span class="uyari">${esc(f.name)} açılamadı: ${esc(e.message)}</span>`); }
+  }
+  if (!sayi) { durum('<span class="uyari">Seçilenler arasında .ipynb dosyası bulunamadı.</span>'); return; }
+  calistir();
+}
+
+function normKod(k) { return (k || '').split('\n').map(s => s.trim()).filter(s => s && !s.startsWith('#')).join('\n'); }
+const normAd = s => (s || '').toLocaleLowerCase('tr').replace(/\s+/g, ' ').trim();
+
+function benzerlik() {
+  const kodlar = sonuclar.map(s => (s.alistirmalar || []).map(a => { const k = normKod(a.kod); return k.length >= 80 ? k : null; }));
+  sonuclar.forEach(s => { s.benzer = []; s.tekrar = sonuclar.filter(t => normAd(t.isim) === normAd(s.isim)).length; });
+  for (let i = 0; i < sonuclar.length; i++) for (let j = i + 1; j < sonuclar.length; j++) {
+    let ayni = 0;
+    kodlar[i].forEach((k, x) => { if (k && k === kodlar[j][x]) ayni++; });
+    if (ayni >= 4) { sonuclar[i].benzer.push({isim: sonuclar[j].isim, ayni}); sonuclar[j].benzer.push({isim: sonuclar[i].isim, ayni}); }
+  }
+}
+
+const sorunlu = s => s.hata || s.benzer?.length || s.tekrar > 1 || s.alistirmalar.some(a => ['kismi', 'sifir', 'hata', 'yok'].includes(a.durum));
+const alisBul = (s, no) => s.alistirmalar.find(a => a.no === no);
+
+// ---------- çizim ----------
+function ozetCiz() {
+  const okunan = sonuclar.filter(s => !s.hata), n = okunan.length, enf = ozet.alistirmalar.reduce((t, a) => t + a.puan, 0);
+  const ort = n ? okunan.reduce((t, s) => t + s.toplam, 0) / n : 0;
+  const sor = sonuclar.filter(sorunlu).length;
+  $('#ozet').innerHTML = `<div><h2>${esc(secili.kisa)} sonuçları</h2><div class="rakamlar">
+    <div class="rakam"><b>${sonuclar.length}</b><span>defter</span></div>
+    <div class="rakam"><b>${fmt(ort)}</b><span>ortalama / ${fmt(enf)}</span></div>
+    <div class="rakam${sor ? ' sorun' : ''}"><b>${sor}</b><span>elle bakılacak</span></div></div>
+    <p class="dim kucuk" style="margin-top:12px">Ortalamaya yalnızca açılabilen defterler girer. Kısmi ya da sıfır puanlı alıştırması, açılamayan dosyası, birebir aynı kodu ya da birden fazla teslimi olanlar elle bakılacaklar arasında sayılır.</p></div>
+    <div><h2>Alıştırma başına ortalama</h2><div class="cubuklar">${ozet.alistirmalar.map(a => {
+      const p = n ? okunan.reduce((t, s) => t + (alisBul(s, a.no)?.alinan || 0), 0) / (n * a.puan) : 0;
+      return `<div class="cubuk"><b>A${esc(a.no)}</b><span class="bas" title="${esc(a.baslik)}">${esc(a.baslik)}</span><div class="yol"><i style="width:${(p * 100).toFixed(1)}%"></i></div><span class="y">%${Math.round(p * 100)}</span></div>`;
+    }).join('')}</div></div>`;
+}
+
+function ciz() {
+  if (!ozet) return;
+  ozetCiz();
+  const ara = normAd($('#ara').value), sadece = $('#sorunlu').checked;
+  const deger = s => sirala.alan === 'isim' ? s.isim : sirala.alan === 'toplam' ? s.toplam : (alisBul(s, sirala.alan)?.alinan ?? -1);
+  gorunen = sonuclar.map((s, i) => i)
+    .filter(i => (!ara || normAd(sonuclar[i].isim + ' ' + sonuclar[i].dosya).includes(ara)) && (!sadece || sorunlu(sonuclar[i])))
+    .sort((a, b) => { const x = deger(sonuclar[a]), y = deger(sonuclar[b]);
+      return (typeof x === 'string' ? x.localeCompare(y, 'tr') : x - y) * sirala.yon; });
+  const ok = alan => sirala.alan === alan ? (sirala.yon > 0 ? ' ▲' : ' ▼') : '';
+  const bas = `<thead><tr><th><button data-s="isim">Öğrenci${ok('isim')}</button></th><th style="text-align:right"><button data-s="toplam">Puan${ok('toplam')}</button></th>${
+    ozet.alistirmalar.map(a => `<th class="n" title="${esc(a.baslik)} (${fmt(a.puan)} puan)"><button data-s="${esc(a.no)}">A${esc(a.no)}${ok(a.no)}</button></th>`).join('')}<th>Notlar</th></tr></thead>`;
+  const govde = gorunen.map(i => {
+    const s = sonuclar[i];
+    const kutular = ozet.alistirmalar.map(a => {
+      const x = alisBul(s, a.no), d = s.hata ? 'hata' : x ? x.durum : 'yok';
+      const yazi = d === 'bos' ? 'boş' : d === 'yok' ? '–' : d === 'hata' ? '!' : fmt(x.alinan);
+      return `<td class="n"><span class="k ${d}" title="A${esc(a.no)}: ${DURUM[d]}">${yazi}</span></td>`;
+    }).join('');
+    const notlar = [s.hata && `<span class="etiket">${esc(s.hata)}</span>`,
+      s.tekrar > 1 && `<span class="etiket">${s.tekrar} teslim</span>`,
+      s.benzer?.length && `<span class="etiket">aynı kod: ${s.benzer.length} kişi</span>`,
+      ...(s.uyarilar || []).map(u => `<span class="etiket sakin">${esc(u)}</span>`)].filter(Boolean).join('');
+    return `<tr tabindex="0" data-i="${i}"><td class="isim">${esc(s.isim)}<small>${esc(s.dosya)}</small></td><td class="puan">${fmt(s.toplam)}</td>${kutular}<td>${notlar}</td></tr>`;
+  }).join('');
+  $('#tablo').innerHTML = bas + `<tbody>${govde || `<tr><td colspan="${ozet.alistirmalar.length + 3}" class="bos-durum">Eşleşen öğrenci yok.</td></tr>`}</tbody>`;
+}
+
+function transkript(t) {
+  return t.map(([tur, m]) => tur === 'out' ? esc(m) : `<span class="${{prompt: 'p', in: 'g', err: 'e'}[tur]}">${esc(m)}</span>`).join('') || '<span class="p">(çıktı yok)</span>';
+}
+
+function panelAc(i) {
+  acik = i; const s = sonuclar[i], sira = gorunen.indexOf(i);
+  const h = [`<div class="bas"><div><h2 id="pBaslik">${esc(s.isim)}</h2><p class="dim kucuk" style="overflow-wrap:anywhere">${esc(s.dosya)}</p></div>
+    <div style="display:grid;gap:8px;justify-items:end"><div class="toplam">${fmt(s.toplam)}<span class="dim" style="font-size:20px;font-weight:400"> / ${fmt(s.enfazla)}</span></div>
+    <div class="satir"><button type="button" data-git="-1" ${sira <= 0 ? 'disabled' : ''}>← Önceki</button><button type="button" data-git="1" ${sira < 0 || sira >= gorunen.length - 1 ? 'disabled' : ''}>Sonraki →</button><button type="button" id="kapat">Kapat</button></div></div></div><div class="ic">`];
+  const notlar = [s.hata, ...(s.uyarilar || []), s.tekrar > 1 && `Bu isimle ${s.tekrar} teslim var.`,
+    ...(s.benzer || []).map(b => `${b.isim} ile ${b.ayni} alıştırmanın kodu birebir aynı.`)].filter(Boolean);
+  if (notlar.length) h.push(`<div class="notlar">${notlar.map(n => `<p>${esc(n)}</p>`).join('')}</div>`);
+  for (const a of s.alistirmalar) {
+    h.push(`<div class="alis"><h3>A${esc(a.no)} · ${esc(a.baslik)} <span class="k ${a.durum}">${a.durum === 'bos' ? 'boş' : a.durum === 'yok' ? '–' : fmt(a.alinan) + ' / ' + fmt(a.puan)}</span>
+      ${a.durum !== 'bos' && a.durum !== 'yok' && !a.cikti_kayitli ? '<span class="etiket sakin">çıktısı kayıtlı değil</span>' : ''}</h3>`);
+    if (a.durum === 'bos') h.push('<p class="not">Cevap yazılmamış.</p>');
+    if (a.kontroller.length) h.push(`<ul class="kontroller">${a.kontroller.map(c => `<li class="${c.ok ? '' : 'x'}"><span class="i" aria-label="${c.ok ? 'geçti' : 'kaldı'}">${c.ok ? '✓' : '✗'}</span><span>${esc(c.aciklama)}${c.ipucu ? `<small>${esc(c.ipucu)}</small>` : ''}</span></li>`).join('')}</ul>`);
+    h.push(a.bilgiler.map(b => `<p class="not">${esc(b)}</p>`).join(''));
+    if (a.kod) h.push(`<pre>${esc(a.kod)}</pre>`);
+    if (a.kosular.length) h.push(`<details><summary>Çalıştırma çıktıları (${a.kosular.length})</summary>${a.kosular.map(k => `<p class="kosu">${esc(k.etiket)}</p><pre class="tr">${transkript(k.transkript)}</pre>`).join('')}</details>`);
+    h.push('</div>');
+  }
+  if (s.hata && !s.alistirmalar.length) h.push('<p class="not">Bu dosya açılamadı. Öğrenciden dosyayı yeniden yüklemesini isteyin.</p>');
+  h.push('</div>');
+  const kutu = $('#panel .kutu');
+  kutu.innerHTML = h.join(''); kutu.scrollTop = 0;
+  $('#panel').classList.add('acik'); $('#panel').setAttribute('aria-hidden', 'false'); kutu.focus();
+}
+
+function panelKapat() {
+  $('#panel').classList.remove('acik'); $('#panel').setAttribute('aria-hidden', 'true');
+  document.querySelector(`tr[data-i="${acik}"]`)?.focus(); acik = -1;
+}
+function git(adim) { const j = gorunen.indexOf(acik) + adim; if (j >= 0 && j < gorunen.length) panelAc(gorunen[j]); }
+
+function temizle() {
+  nesil++; dosyalar = []; sonuclar = []; $('#sonuc').hidden = true; $('#birak').classList.remove('kucuk');
+  $('#ara').value = ''; $('#sorunlu').checked = false; durum('Hazır.');
+}
+
+function tabloSatirlari() {
+  const r = [['Öğrenci', 'Dosya', 'Puan', ...ozet.alistirmalar.map(a => 'A' + a.no), 'Notlar']];
+  for (const i of gorunen) {
+    const s = sonuclar[i];
+    r.push([s.isim, s.dosya, fmt(s.toplam), ...ozet.alistirmalar.map(a => { const x = alisBul(s, a.no); return x ? fmt(x.alinan) : ''; }),
+      [s.hata, ...(s.uyarilar || []), s.benzer?.length ? 'aynı kod: ' + s.benzer.map(b => b.isim).join(', ') : ''].filter(Boolean).join('; ')]);
+  }
+  return r;
+}
+
+// ---------- olaylar ----------
+const birak = $('#birak');
+document.addEventListener('dragover', e => { e.preventDefault(); if (!$('#uygulama').hidden) birak.classList.add('ust'); });
+document.addEventListener('dragleave', e => { if (!e.relatedTarget) birak.classList.remove('ust'); });
+document.addEventListener('drop', async e => {
+  e.preventDefault(); birak.classList.remove('ust');
+  if ($('#uygulama').hidden) return;
+  const girdiler = [...(e.dataTransfer.items || [])].map(it => it.webkitGetAsEntry && it.webkitGetAsEntry()).filter(Boolean);
+  if (girdiler.length) { const liste = []; for (const g of girdiler) await girdiOku(g, liste); ekle(liste); }
+  else ekle([...e.dataTransfer.files]);
+});
+$('#dosyaSec').onchange = e => { ekle([...e.target.files]); e.target.value = ''; };
+$('#klasorSec').onchange = e => { ekle([...e.target.files]); e.target.value = ''; };
+$('#ara').oninput = ciz; $('#sorunlu').onchange = ciz; $('#temizle').onclick = temizle;
+$('#tablo').addEventListener('click', e => {
+  const b = e.target.closest('th button');
+  if (b) { const a = b.dataset.s; sirala = sirala.alan === a ? {alan: a, yon: -sirala.yon} : {alan: a, yon: a === 'isim' ? 1 : -1}; ciz(); return; }
+  const tr = e.target.closest('tr[data-i]'); if (tr) panelAc(+tr.dataset.i);
+});
+$('#tablo').addEventListener('keydown', e => { const tr = e.target.closest('tr[data-i]'); if (tr && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); panelAc(+tr.dataset.i); } });
+$('#panel').addEventListener('click', e => {
+  if (e.target.classList.contains('perde') || e.target.id === 'kapat') panelKapat();
+  const g = e.target.closest('[data-git]'); if (g) git(+g.dataset.git);
+});
+document.addEventListener('keydown', e => {
+  if (acik < 0) return;
+  if (e.key === 'Escape') panelKapat(); else if (e.key === 'ArrowLeft') git(-1); else if (e.key === 'ArrowRight') git(1);
+});
+$('#kopyala').onclick = async e => {
+  const btn = e.currentTarget, eski = btn.textContent;
+  try { await navigator.clipboard.writeText(tabloSatirlari().map(r => r.map(h => String(h).replace(/[\t\n]/g, ' ')).join('\t')).join('\n')); btn.textContent = 'Kopyalandı'; }
+  catch { btn.textContent = 'Kopyalanamadı'; }
+  setTimeout(() => { btn.textContent = eski; }, 1800);
+};
+$('#csv').onclick = () => {
+  const csv = tabloSatirlari().map(r => r.map(h => '"' + String(h).replace(/"/g, '""') + '"').join(';')).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['﻿' + csv], {type: 'text/csv;charset=utf-8'}));
+  a.download = `${secili.kisa.replace(/\s+/g, '_')}_sonuclar.csv`; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+
+const kayitli = depo.al('parola');
+if (kayitli) giris(kayitli, true);
+}
+</script>
+</body>
+</html>
