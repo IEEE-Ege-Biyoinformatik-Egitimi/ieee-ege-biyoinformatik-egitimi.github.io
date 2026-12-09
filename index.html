@@ -8,14 +8,14 @@
 <title>Ödev Teslimi · Biyoinformatik Uygulamaları Eğitimi</title>
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
 /* Ortak görünüm: sakin, okunaklı, koyu; not defterinden esinli (kod blokları, hücre etiketi [A3]) */
 :root{
   --bg:#141517;--yuzey:#1b1c1f;--yuzey2:#232428;--kod:#0f1012;
   --cizgi:#2b2d31;--cizgi2:#3b3e43;
-  --ink:#ececec;--ink2:#bcc0c6;--dim:#91969d;
-  --mavi:#8ab4f8;--mavi-ink:#0c1a2e;--mavi-ust:#a5c6fa;--mavi-bg:#8ab4f81a;
+  --ink:#eceef0;--ink2:#c9cdd2;--dim:#a4a9b0;
+  --ana:#00629b;--ana-ust:#0a72b3;--mavi:#5aa9dc;--mavi-bg:#00629b2e;
   --ok:#7fd1a0;--ok-bg:#7fd1a014;--ok-cizgi:#7fd1a047;
   --red:#f4a3a0;--red-bg:#f4a3a014;--red-cizgi:#f4a3a047;
   --amb:#f2c76e;--amb-bg:#f2c76e14;--amb-cizgi:#f2c76e47;
@@ -25,15 +25,15 @@
 }
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;min-height:100vh}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Roboto,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;min-height:100vh}
 img{display:block;max-width:100%;height:auto}
-h1{font-size:32px;line-height:1.2;margin:0 0 8px;font-weight:600}
-h2{font-size:20px;line-height:1.3;margin:0;font-weight:600}
-h3{font-size:17px;line-height:1.4;margin:0;font-weight:600}
-p{margin:0}b,strong{font-weight:600}
+h1{font-size:32px;line-height:1.2;margin:0 0 8px;font-weight:500}
+h2{font-size:20px;line-height:1.3;margin:0;font-weight:500}
+h3{font-size:17px;line-height:1.4;margin:0;font-weight:500}
+p{margin:0}b,strong{font-weight:500}
 a{color:var(--mavi);text-underline-offset:3px}
 .dim{color:var(--dim)}.kucuk{font-size:14px}
-code,.mono,pre{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-ligatures:none}
+code,.mono,pre{font-family:"Roboto Mono",ui-monospace,monospace;font-variant-ligatures:none}
 p code,li code{font-size:.9em;background:var(--yuzey2);border-radius:4px;padding:1px 6px;color:var(--ink)}
 :focus-visible{outline:2px solid var(--mavi);outline-offset:2px}
 .ik{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
@@ -43,9 +43,9 @@ p code,li code{font-size:.9em;background:var(--yuzey2);border-radius:4px;padding
 .ust .kap{display:flex;align-items:center;gap:16px;min-height:64px}
 .marka{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;margin-right:auto}
 .marka img{width:40px;height:40px;border-radius:8px;background:#fff}
-.marka .ad{display:grid;line-height:1.3}.marka .ad b{font-size:16px;font-weight:600}.marka .ad span{font-size:13px;color:var(--dim)}
+.marka .ad{display:grid;line-height:1.3}.marka .ad b{font-size:16px;font-weight:500}.marka .ad span{font-size:13px;color:var(--dim)}
 .gez{display:flex;align-items:center;gap:4px;flex:none}.gez .kisa{display:none}
-.gez a,.gez button{font:500 15px "IBM Plex Sans",sans-serif;color:var(--ink2);background:none;border:0;border-radius:8px;min-height:40px;padding:0 12px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .15s var(--egri),color .15s var(--egri)}
+.gez a,.gez button{font:500 15px Roboto,sans-serif;color:var(--ink2);background:none;border:0;border-radius:8px;min-height:40px;padding:0 12px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .15s var(--egri),color .15s var(--egri)}
 .gez a:hover,.gez button:hover{background:var(--yuzey2);color:var(--ink)}
 
 /* yerleşim */
@@ -55,13 +55,13 @@ main{flex:1;padding:40px 0 64px}
 .panel{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:16px;padding:24px}
 
 /* düğmeler ve girdiler */
-button,.btn{font:500 15px "IBM Plex Sans",sans-serif;color:var(--ink);background:var(--yuzey2);border:1px solid var(--cizgi2);border-radius:8px;min-height:40px;padding:0 16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;position:relative;white-space:nowrap;text-decoration:none;transition:background-color .15s var(--egri),border-color .15s var(--egri),color .15s var(--egri)}
+button,.btn{font:500 15px Roboto,sans-serif;color:var(--ink);background:var(--yuzey2);border:1px solid var(--cizgi2);border-radius:8px;min-height:40px;padding:0 16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;position:relative;white-space:nowrap;text-decoration:none;transition:background-color .15s var(--egri),border-color .15s var(--egri),color .15s var(--egri)}
 button:hover,.btn:hover{border-color:var(--dim)}
 button:active:not(:disabled),.btn:active{transform:scale(.98)}
-.ana{background:var(--mavi);color:var(--mavi-ink);border-color:var(--mavi);font-weight:600}.ana:hover{background:var(--mavi-ust);border-color:var(--mavi-ust)}
+.ana{background:var(--ana);color:#fff;border-color:var(--ana);font-weight:500}.ana:hover{background:var(--ana-ust);border-color:var(--ana-ust)}
 button:disabled{opacity:.5;cursor:default}
 .btn input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-input[type=text],input[type=search],input[type=password]{font:16px "IBM Plex Sans",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--cizgi2);border-radius:8px;min-height:48px;padding:0 16px;width:100%;transition:border-color .15s var(--egri)}
+input[type=text],input[type=search],input[type=password]{font:16px Roboto,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--cizgi2);border-radius:8px;min-height:48px;padding:0 16px;width:100%;transition:border-color .15s var(--egri)}
 input[type=text]:hover,input[type=search]:hover,input[type=password]:hover{border-color:var(--dim)}
 input[type=text]:focus,input[type=search]:focus,input[type=password]:focus{border-color:var(--mavi);outline:none}
 input::placeholder{color:var(--dim)}
@@ -70,7 +70,7 @@ input::placeholder{color:var(--dim)}
 .uyari{color:var(--red)}
 
 /* hücre etiketi, durum rozeti, kontrol listesi, kod */
-.et{font:500 13px/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--dim);white-space:nowrap}
+.et{font:500 14px/1 Roboto,sans-serif;color:var(--dim);white-space:nowrap;font-variant-numeric:tabular-nums}
 .d{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:6px;font-size:14px;font-weight:500;white-space:nowrap;border:1px solid transparent;flex:none}
 .d .ik{width:16px;height:16px;stroke-width:2}
 .d.tam{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-cizgi)}.d.kismi{background:var(--amb-bg);color:var(--amb);border-color:var(--amb-cizgi)}
@@ -87,12 +87,13 @@ pre .yorum{color:var(--yorum)}
 .kod{background:var(--kod);border:1px solid var(--cizgi);border-radius:8px;padding:12px 16px}
 pre.tr{white-space:pre-wrap;overflow-wrap:anywhere}pre.tr .p{color:var(--dim)}pre.tr .g{color:var(--mavi)}pre.tr .e{color:var(--red)}
 
-/* alt bilgi */
-footer{border-top:1px solid var(--cizgi);padding:24px 0 32px}
+/* alt bilgi ve durum çubuğu */
+footer{border-top:1px solid var(--cizgi);padding:24px 0}
 footer .kap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
 footer img{width:min(280px,100%);border-radius:8px}
-footer .yazi{display:grid;gap:4px;font-size:14px;color:var(--dim)}
-footer .imza a{color:var(--ink2);text-decoration:none}footer .imza a:hover{color:var(--ink);text-decoration:underline}
+footer p{font-size:14px;color:var(--dim)}
+.alt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;min-height:36px;padding:4px 20px;background:var(--yuzey);border-top:1px solid var(--cizgi);font-size:13px;color:var(--ink2)}
+.alt a{color:var(--ink2);text-decoration:none}.alt a:hover{color:var(--ink);text-decoration:underline}
 .nokta{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--dim);margin-right:8px;vertical-align:1px}
 .nokta.hazir{background:var(--ok)}.nokta.hata{background:var(--red)}
 
@@ -111,19 +112,19 @@ footer .imza a{color:var(--ink2);text-decoration:none}footer .imza a:hover{color
 .giris .lead{color:var(--ink2);max-width:60ch}
 .giris .maskot{width:136px;border-radius:16px;background:#fff}
 .adimlar{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:4px;font-size:15px;color:var(--ink2)}
-.adimlar li{display:flex;gap:12px;align-items:baseline}.adimlar .et{color:var(--mavi)}
+.adimlar li{display:flex;gap:12px;align-items:baseline}.adimlar .et{color:var(--mavi);width:12px}
 .teslim{display:grid;gap:20px}
 .alan{display:grid;gap:8px}.alan>.etk{font-size:14px;font-weight:500;color:var(--ink2)}
 #odevler{display:grid;gap:8px}
 .odev{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:4px 12px;align-items:center;text-align:left;width:100%;border:1px solid var(--cizgi2);border-radius:8px;padding:12px 16px;cursor:pointer;background:var(--bg);font:inherit;color:var(--ink);white-space:normal;min-height:0;justify-content:stretch}
 .odev::before{content:"";width:16px;height:16px;border-radius:50%;border:1.5px solid var(--dim);box-sizing:border-box;grid-row:1/3}
 .odev[aria-pressed=true]{border-color:var(--mavi);background:var(--mavi-bg)}.odev[aria-pressed=true]::before{border:5px solid var(--mavi)}
-.odev b{font-weight:600}.odev .ac{grid-column:2;font-size:14px;color:var(--dim)}.odev .sayi{grid-row:1/3;grid-column:3;font-size:13px;color:var(--dim)}
+.odev b{font-weight:500}.odev .ac{grid-column:2;font-size:14px;color:var(--dim)}.odev .sayi{grid-row:1/3;grid-column:3;font-size:13px;color:var(--dim)}
 #dosyaKutu{border:1.5px dashed var(--cizgi2);border-radius:12px;padding:24px;display:grid;justify-items:center;gap:8px;text-align:center;transition:border-color .15s var(--egri),background-color .15s var(--egri)}
 #dosyaKutu .ik{color:var(--dim)}
 #dosyaKutu.ust{border-color:var(--mavi);background:var(--mavi-bg)}
 #dosyaKutu.dolu{border-style:solid;border-color:var(--ok-cizgi);background:var(--ok-bg)}#dosyaKutu.dolu .ik{color:var(--ok)}
-#dosyaAd{color:var(--ink2)}#dosyaAd.secili{color:var(--ink);font-family:"IBM Plex Mono",monospace;font-size:15px;overflow-wrap:anywhere}
+#dosyaAd{color:var(--ink2)}#dosyaAd.secili{color:var(--ink);font-weight:500;overflow-wrap:anywhere}
 .gonder-satir{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}
 .gonder-satir .ana{min-height:48px;padding:0 24px;font-size:16px}
 .gizlilik{font-size:13px;color:var(--dim);flex:1 1 240px}
@@ -134,7 +135,7 @@ footer .imza a{color:var(--ink2);text-decoration:none}footer .imza a:hover{color
 .skor{font-size:48px;font-weight:500;line-height:1.05;font-variant-numeric:tabular-nums}.skor small{font-size:20px;color:var(--ink2);font-weight:400;margin-left:8px}
 .serit-a{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:6px}
 .serit-a a{display:grid;gap:8px;justify-items:center;padding:12px 4px;border-radius:8px;border:1px solid var(--cizgi2);color:var(--dim);text-decoration:none;transition:border-color .15s var(--egri)}
-.serit-a a .ik{width:20px;height:20px;stroke-width:2}.serit-a a .y{font:13px/20px "IBM Plex Mono",monospace}.serit-a a .et{color:inherit}
+.serit-a a .ik{width:20px;height:20px;stroke-width:2}.serit-a a .y{font-size:13px;line-height:20px}.serit-a a .et{color:inherit}
 .serit-a a.tam{background:var(--ok-bg);border-color:var(--ok-cizgi);color:var(--ok)}
 .serit-a a.kismi{background:var(--amb-bg);border-color:var(--amb-cizgi);color:var(--amb)}
 .serit-a a.sifir,.serit-a a.hata{background:var(--red-bg);border-color:var(--red-cizgi);color:var(--red)}
@@ -210,14 +211,14 @@ details.calisma .kosu{font-size:13px;color:var(--dim);margin:8px 0 4px}
 
 <footer>
   <div class="kap">
-    <div class="yazi">
-      <p>IEEE Ege Üniversitesi Öğrenci Kolu · EMBS ve Computer Society ortak eğitimi</p>
-      <p id="pyDurum"><i class="nokta"></i>Python hazırlanıyor</p>
-      <p class="imza"><a href="https://github.com/melihcimen" target="_blank" rel="noopener">Made with <span role="img" aria-label="sevgi">❤️</span> in Izmir</a></p>
-    </div>
+    <p>IEEE Ege Üniversitesi Öğrenci Kolu · EMBS ve Computer Society ortak eğitimi</p>
     <img src="img/banner.webp" alt="IEEE, Ege University IEEE Student Branch, IEEE EMBS ve IEEE Computer Society" width="1200" height="302" loading="lazy">
   </div>
 </footer>
+<div class="alt">
+  <span id="pyDurum"><i class="nokta"></i>Python hazırlanıyor</span>
+  <a href="https://github.com/melihcimen" target="_blank" rel="noopener">Made with <span role="img" aria-label="sevgi">❤️</span> in Izmir</a>
+</div>
 
 <script type="text/plain" id="py-grader"># Ödev puanlayıcı çekirdeği. Tarayıcıda (Pyodide) ve normal Python'da aynı şekilde çalışır.
 # Bir ödevin testleri ayrı bir dosyada @alistirma(...) ile tanımlanır (bkz. odevler/).
