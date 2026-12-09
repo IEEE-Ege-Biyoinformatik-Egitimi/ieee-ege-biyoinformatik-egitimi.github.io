@@ -167,6 +167,8 @@ td.bos-durum{padding:24px 8px;color:var(--dim);cursor:default}
 .blok{margin-top:24px}.blok>h2{margin-bottom:16px}
 .k.yok{border:0}
 </style>
+<script>try { if (localStorage.getItem('odev-panel:parola')) document.documentElement.classList.add('kayitli'); } catch (e) {}</script>
+<style>.kayitli #kapi{display:none}</style>
 </head>
 <body class="genis">
 <header class="ust">
@@ -264,30 +266,34 @@ let PAROLA = '', secili = odevler.find(o => o.id === depo.al('odev')) || odevler
 let satirlar = [], gorunen = [], acik = -1, sirala = {alan: 'isim', yon: 1};
 
 async function api(islem, veri = {}) {
-  const r = await fetch(SUNUCU, {method: 'POST', body: JSON.stringify({islem, parola: PAROLA, ...veri})});
-  const j = await r.json();
+  let j;
+  try { j = await (await fetch(SUNUCU, {method: 'POST', body: JSON.stringify({islem, parola: PAROLA, ...veri})})).json(); }
+  catch (e) { throw new Error('sunucuya ulaşılamadı, internet bağlantını kontrol et'); }
   if (j.hata) throw new Error(j.hata === 'parola' ? 'parola' : j.hata);
   return j;
 }
 
-async function giris(parola, sessiz) {
+// Kayıtlı parolayla panel beklemeden açılır; parola, teslimleri getiren istekle birlikte doğrulanır (tek istek).
+function goster() { $('#kapi').hidden = true; $('#uygulama').hidden = false; $('#cikis').hidden = false; odevCiz(); }
+async function giris(parola, kayitli) {
   PAROLA = parola;
-  try { await api('merhaba'); }
-  catch (e) {
-    depo.koy('parola', null);
-    if (!sessiz) { $('#kapiHata').textContent = e.message === 'parola' ? 'Parola yanlış.' : 'Sunucuya ulaşılamadı: ' + e.message; $('#parola').select(); }
-    return;
-  }
-  if (sessiz || $('#hatirla').checked) depo.koy('parola', parola);
-  $('#kapi').hidden = true; $('#uygulama').hidden = false; $('#cikis').hidden = false;
-  odevCiz(); yukle();
+  if (kayitli) { goster(); yukle(); return; }
+  const dugme = $('#kapiForm button[type=submit]'); dugme.disabled = true; $('#kapiHata').textContent = 'Giriş yapılıyor…';
+  const ok = await yukle();
+  dugme.disabled = false;
+  if (!ok) return;
+  $('#kapiHata').textContent = '';
+  if ($('#hatirla').checked) depo.koy('parola', parola);
+  goster();
 }
-$('#cikis').addEventListener('click', () => {
+function kapiyaDon(mesaj) {
+  document.documentElement.classList.remove('kayitli');
   depo.koy('parola', null); PAROLA = ''; satirlar = [];
   if ($('#panel').classList.contains('acik')) panelKapat();
-  $('#uygulama').hidden = true; $('#cikis').hidden = true; $('#kapi').hidden = false;
-  $('#parola').value = ''; $('#kapiHata').textContent = ''; $('#parola').focus();
-});
+  $('#uygulama').hidden = true; $('#cikis').hidden = true; $('#kapi').hidden = false; $('#sonuc').hidden = true;
+  $('#parola').value = ''; $('#kapiHata').textContent = mesaj || ''; $('#parola').focus();
+}
+$('#cikis').addEventListener('click', () => kapiyaDon());
 $('#kapiForm').addEventListener('submit', e => { e.preventDefault(); $('#kapiHata').textContent = ''; giris($('#parola').value); });
 
 function odevCiz() {
@@ -298,11 +304,11 @@ $('#odevler').addEventListener('click', e => { const b = e.target.closest('.odev
   secili = odevler.find(o => o.id === b.dataset.id); depo.koy('odev', secili.id); odevCiz(); yukle(); });
 
 async function yukle() {
-  const id = secili.id;
+  const id = secili.id, girisEkrani = !$('#kapi').hidden;
   $('#durum').textContent = 'Teslimler yükleniyor…';
   try {
     const j = await api('teslimler', {odev: id});
-    if (secili.id !== id || !PAROLA) return;
+    if (secili.id !== id || !PAROLA) return false;
     const kisi = new Map(j.ogrenciler.map(ad => [ad, {ad, denemeler: []}]));
     for (const t of j.teslimler) {
       if (!kisi.has(t.ogrenci)) kisi.set(t.ogrenci, {ad: t.ogrenci, denemeler: [], listedeYok: true});
@@ -311,7 +317,13 @@ async function yukle() {
     satirlar = [...kisi.values()].map(k => ({...k, son: k.denemeler[k.denemeler.length - 1] || null}));
     $('#durum').textContent = `Son güncelleme: ${tarih(new Date())}`;
     $('#sonuc').hidden = false; ciz();
-  } catch (e) { $('#durum').innerHTML = `<span class="uyari">Teslimler alınamadı: ${esc(e.message)}</span>`; }
+    return true;
+  } catch (e) {
+    if (e.message === 'parola') { kapiyaDon(girisEkrani ? 'Parola yanlış.' : 'Kayıtlı parola artık geçerli değil; yeniden giriş yap.'); $('#parola').select(); }
+    else if (girisEkrani) { $('#kapiHata').textContent = 'Giriş yapılamadı: ' + e.message; $('#parola').select(); }
+    else { $('#durum').innerHTML = `<span class="uyari">Teslimler alınamadı: ${esc(e.message)}</span> <button type="button" id="tekrarYukle">Tekrar dene</button>`; $('#tekrarYukle').onclick = yukle; }
+    return false;
+  }
 }
 
 const durumBul = (t, no) => t?.alistirmalar.find(a => a.no === no)?.durum || (t ? 'yok' : '');
