@@ -4,238 +4,219 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#131314">
+<meta name="theme-color" content="#141517">
 <title>Ödev Teslimi · Biyoinformatik Uygulamaları Eğitimi</title>
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* Defter görünümü: koyu not defteri kabuğu (tek tema) */
+/* Ortak görünüm: sakin, okunaklı, koyu; not defterinden esinli (kod blokları, hücre etiketi [A3]) */
 :root{
-  --dis:#131314;--yuzey:#1e1f20;--defter:#282a2c;--ust:#333537;--girdi:#1e1f20;
-  --cizgi:#444746;--cizgi2:#5f6368;--secili:#8e918f;
-  --ink:#e3e3e3;--ink2:#c4c7c5;--dim:#a3a5a4;
-  --mavi:#a8c7fa;--ana:#004a77;--ana-ink:#c2e7ff;--ana-ust:#0b5a8c;
-  --ok:#6dd58c;--ok-bg:#6dd58c1f;--ok-cizgi:#6dd58c59;
-  --red:#f2b8b5;--red-bg:#f2b8b51f;--red-cizgi:#f2b8b559;
-  --amb:#fdd663;--amb-bg:#fdd6631a;--amb-cizgi:#fdd66352;
-  --yorum:#82b76c;
+  --bg:#141517;--yuzey:#1b1c1f;--yuzey2:#232428;--kod:#0f1012;
+  --cizgi:#2b2d31;--cizgi2:#3b3e43;
+  --ink:#ececec;--ink2:#bcc0c6;--dim:#91969d;
+  --mavi:#8ab4f8;--mavi-ink:#0c1a2e;--mavi-ust:#a5c6fa;--mavi-bg:#8ab4f81a;
+  --ok:#7fd1a0;--ok-bg:#7fd1a014;--ok-cizgi:#7fd1a047;
+  --red:#f4a3a0;--red-bg:#f4a3a014;--red-cizgi:#f4a3a047;
+  --amb:#f2c76e;--amb-bg:#f2c76e14;--amb-cizgi:#f2c76e47;
+  --yorum:#8fbf7a;
   --egri:cubic-bezier(.22,1,.36,1);
   color-scheme:dark;
 }
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{background:var(--dis)}
-body{margin:0;background:var(--dis);color:var(--ink);font:15px/1.6 Roboto,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;min-height:100vh}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;min-height:100vh}
 img{display:block;max-width:100%;height:auto}
-h1{font-size:28px;line-height:1.25;margin:0 0 12px;font-weight:500}
-h2{font-size:22px;line-height:1.3;margin:0;font-weight:400}
-h3{font-size:16px;line-height:1.4;margin:0;font-weight:500}
-p{margin:0}b,strong{font-weight:500}
-.dim{color:var(--dim)}.kucuk{font-size:13px}
-a{color:var(--mavi)}
-code,.mono{font-family:"Roboto Mono",ui-monospace,monospace;font-variant-ligatures:none}
-p code,li code{font-size:.92em;border:1px solid var(--cizgi);border-radius:4px;padding:0 4px;color:var(--ink)}
+h1{font-size:32px;line-height:1.2;margin:0 0 8px;font-weight:600}
+h2{font-size:20px;line-height:1.3;margin:0;font-weight:600}
+h3{font-size:17px;line-height:1.4;margin:0;font-weight:600}
+p{margin:0}b,strong{font-weight:600}
+a{color:var(--mavi);text-underline-offset:3px}
+.dim{color:var(--dim)}.kucuk{font-size:14px}
+code,.mono,pre{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-ligatures:none}
+p code,li code{font-size:.9em;background:var(--yuzey2);border-radius:4px;padding:1px 6px;color:var(--ink)}
 :focus-visible{outline:2px solid var(--mavi);outline-offset:2px}
+.ik{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 
 /* üst çubuk */
-.ust{display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 16px}
+.ust{border-bottom:1px solid var(--cizgi)}
+.ust .kap{display:flex;align-items:center;gap:16px;min-height:64px}
 .marka{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;margin-right:auto}
 .marka img{width:40px;height:40px;border-radius:8px;background:#fff}
-.marka .ad{display:grid;line-height:1.3}.marka .ad b{font-size:18px;font-weight:400}.marka .ad span{font-size:13px;color:var(--dim)}
-.gez{display:flex;align-items:center;gap:8px;flex:none}.gez .kisa{display:none}
+.marka .ad{display:grid;line-height:1.3}.marka .ad b{font-size:16px;font-weight:600}.marka .ad span{font-size:13px;color:var(--dim)}
+.gez{display:flex;align-items:center;gap:4px;flex:none}.gez .kisa{display:none}
+.gez a,.gez button{font:500 15px "IBM Plex Sans",sans-serif;color:var(--ink2);background:none;border:0;border-radius:8px;min-height:40px;padding:0 12px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .15s var(--egri),color .15s var(--egri)}
+.gez a:hover,.gez button:hover{background:var(--yuzey2);color:var(--ink)}
+
+/* yerleşim */
+.kap{width:100%;max-width:880px;margin:0 auto;padding:0 24px}
+.genis .kap{max-width:1240px}
+main{flex:1;padding:40px 0 64px}
+.panel{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:16px;padding:24px}
 
 /* düğmeler ve girdiler */
-button,.btn{font:500 14px Roboto,sans-serif;color:var(--mavi);background:none;border:1px solid var(--cizgi2);border-radius:20px;min-height:36px;padding:0 16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;position:relative;white-space:nowrap;text-decoration:none;transition:background-color .15s var(--egri),border-color .15s var(--egri),color .15s var(--egri)}
-button:hover,.btn:hover{background:#a8c7fa14;border-color:var(--secili)}
+button,.btn{font:500 15px "IBM Plex Sans",sans-serif;color:var(--ink);background:var(--yuzey2);border:1px solid var(--cizgi2);border-radius:8px;min-height:40px;padding:0 16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;position:relative;white-space:nowrap;text-decoration:none;transition:background-color .15s var(--egri),border-color .15s var(--egri),color .15s var(--egri)}
+button:hover,.btn:hover{border-color:var(--dim)}
 button:active:not(:disabled),.btn:active{transform:scale(.98)}
-.ana{background:var(--ana);color:var(--ana-ink);border-color:var(--ana)}.ana:hover{background:var(--ana-ust);border-color:var(--ana-ust)}
-.sade{border-color:transparent;color:var(--ink2)}.sade:hover{background:var(--ust);border-color:transparent}
-button:disabled{opacity:.45;cursor:default}
+.ana{background:var(--mavi);color:var(--mavi-ink);border-color:var(--mavi);font-weight:600}.ana:hover{background:var(--mavi-ust);border-color:var(--mavi-ust)}
+button:disabled{opacity:.5;cursor:default}
 .btn input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-input[type=text],input[type=search],input[type=password]{font:15px Roboto,sans-serif;color:var(--ink);background:var(--girdi);border:1px solid var(--cizgi);border-radius:8px;min-height:44px;padding:0 12px;width:100%;transition:border-color .15s var(--egri)}
-input[type=text]:hover,input[type=search]:hover,input[type=password]:hover{border-color:var(--secili)}
+input[type=text],input[type=search],input[type=password]{font:16px "IBM Plex Sans",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--cizgi2);border-radius:8px;min-height:48px;padding:0 16px;width:100%;transition:border-color .15s var(--egri)}
+input[type=text]:hover,input[type=search]:hover,input[type=password]:hover{border-color:var(--dim)}
+input[type=text]:focus,input[type=search]:focus,input[type=password]:focus{border-color:var(--mavi);outline:none}
 input::placeholder{color:var(--dim)}
 .secim{display:inline-flex;align-items:center;gap:8px;min-height:40px;cursor:pointer;color:var(--ink2)}.secim input{width:16px;height:16px;accent-color:var(--mavi)}
 .satir{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.ik{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-
-/* kabuk: ortalı tek defter */
-.kabuk{flex:1;width:100%;max-width:1040px;margin:0 auto;padding:0 16px 24px}
-.defter{background:var(--defter);border-radius:20px;padding:32px 40px 40px 16px}
-.maskot{border-radius:16px;background:#fff}
-
-/* bölüm: numaralı adım ya da katlanabilir başlık */
-.bolum{margin-top:24px;scroll-margin-top:16px}
-.bolum>summary,.bolum>.bas{list-style:none;display:flex;align-items:center;gap:0 12px;min-height:48px;padding-right:8px}
-.bolum>summary{cursor:pointer;border-radius:8px}
-.bolum>summary::-webkit-details-marker{display:none}
-.bolum .ac,.bolum .no{width:48px;flex:none;display:grid;place-items:center;color:var(--ink2)}
-.bolum .no{width:28px;height:28px;margin:0 10px;border-radius:50%;border:1px solid var(--cizgi2);font:500 13px "Roboto Mono",monospace;color:var(--ink)}
-.bolum .ac .ik{transition:transform .15s var(--egri);transform:rotate(-90deg)}.bolum[open]>summary .ac .ik{transform:none}
-.bolum>summary h2,.bolum>.bas h2{flex:1}
-.bolum>summary:hover{background:#ffffff08}
-.bolum>.ic{padding:0}
-.giris{display:grid;grid-template-columns:minmax(0,1fr) 168px;gap:32px;align-items:center;padding-left:48px}
-.giris .maskot{width:168px}
-
-/* hücreler */
-.hucre{display:grid;grid-template-columns:48px minmax(0,1fr);margin:12px 0}
-.hucre>.sayac{font:12px/20px "Roboto Mono",monospace;color:var(--dim);text-align:center;padding-top:12px;white-space:nowrap}
-.hucre>.govde{border:1px solid var(--cizgi);border-radius:8px;padding:12px 16px;transition:border-color .15s var(--egri)}
-.hucre.metin>.govde{border-color:transparent;padding-inline:0}
-.hucre:focus-within>.govde{border-color:var(--secili)}
-.hucre>.cikti{grid-column:2;padding:12px 16px 0}
-.metin-hucre{padding:4px 8px 0 48px}
-.adimlar{margin:12px 0 0;padding-left:20px;color:var(--ink)}.adimlar li{margin:4px 0}.adimlar b{font-weight:500}
-pre{font:13.5px/1.6 "Roboto Mono",ui-monospace,monospace;font-variant-ligatures:none;margin:0;overflow-x:auto;white-space:pre;color:var(--ink)}
-pre .yorum{color:var(--yorum)}
-pre.tr{white-space:pre-wrap;overflow-wrap:anywhere;border-left:2px solid var(--cizgi);padding-left:12px;margin:8px 0}pre.tr .p{color:var(--dim)}pre.tr .g{color:var(--mavi)}pre.tr .e{color:var(--red)}
 .uyari{color:var(--red)}
-.bar{height:4px;background:var(--cizgi);border-radius:2px;overflow:hidden;margin-top:8px;max-width:440px}.bar i{display:block;height:100%;background:var(--mavi)}
 
-/* durum rozeti ve hücre etiketi [A3] */
-.et{font:500 12px/1 "Roboto Mono",ui-monospace,monospace;color:var(--dim);white-space:nowrap}
-.d{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 12px;border-radius:14px;font-size:13px;font-weight:500;white-space:nowrap;border:1px solid transparent;flex:none}
+/* hücre etiketi, durum rozeti, kontrol listesi, kod */
+.et{font:500 13px/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--dim);white-space:nowrap}
+.d{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:6px;font-size:14px;font-weight:500;white-space:nowrap;border:1px solid transparent;flex:none}
 .d .ik{width:16px;height:16px;stroke-width:2}
 .d.tam{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-cizgi)}.d.kismi{background:var(--amb-bg);color:var(--amb);border-color:var(--amb-cizgi)}
 .d.sifir,.d.hata{background:var(--red-bg);color:var(--red);border-color:var(--red-cizgi)}
 .d.bos,.d.yok{border:1px dashed var(--cizgi2);color:var(--dim);font-weight:400}
-.kontroller{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-.kontroller li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:4px}
-.kontroller li .i{color:var(--ok);display:grid;place-items:center;height:24px}.kontroller li.x,.kontroller li.x .i{color:var(--red)}
-.kontroller small{display:block;color:var(--dim);font-size:13px;overflow-wrap:anywhere}
-.notlar-b{margin:8px 0;border-left:2px solid var(--cizgi2);padding-left:12px}.notlar-b p{font-size:13px;color:var(--ink2);margin:4px 0}
-.not{color:var(--dim);margin:4px 0}
-details.calisma>summary{cursor:pointer;color:var(--mavi);font-size:14px;min-height:32px;display:flex;align-items:center;margin-top:8px}
-.kosu{font-size:12px;color:var(--dim);margin-top:8px}
+.kontroller{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.kontroller li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;line-height:1.5}
+.kontroller li .i{color:var(--ok);display:grid;place-items:center;height:24px}.kontroller li.x .i{color:var(--red)}
+.kontroller small{display:block;color:var(--ink2);font-size:14px;overflow-wrap:anywhere;margin-top:2px}
+.notlar-b{margin:12px 0 0;padding:8px 12px;border-radius:8px;background:var(--yuzey2)}.notlar-b p{font-size:14px;color:var(--ink2);margin:2px 0}
+.not{color:var(--ink2)}
+pre{font-size:14px;line-height:1.6;margin:0;overflow-x:auto;white-space:pre;color:var(--ink);tab-size:4}
+pre .yorum{color:var(--yorum)}
+.kod{background:var(--kod);border:1px solid var(--cizgi);border-radius:8px;padding:12px 16px}
+pre.tr{white-space:pre-wrap;overflow-wrap:anywhere}pre.tr .p{color:var(--dim)}pre.tr .g{color:var(--mavi)}pre.tr .e{color:var(--red)}
 
-/* alt çubuk */
-.alt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;min-height:36px;padding:4px 20px;background:var(--yuzey);font-size:13px;color:var(--ink2)}
-.alt a{color:var(--ink2);text-decoration:none}.alt a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+/* alt bilgi */
+footer{border-top:1px solid var(--cizgi);padding:24px 0 32px}
+footer .kap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+footer img{width:min(280px,100%);border-radius:8px}
+footer .yazi{display:grid;gap:4px;font-size:14px;color:var(--dim)}
+footer .imza a{color:var(--ink2);text-decoration:none}footer .imza a:hover{color:var(--ink);text-decoration:underline}
 .nokta{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--dim);margin-right:8px;vertical-align:1px}
 .nokta.hazir{background:var(--ok)}.nokta.hata{background:var(--red)}
-.kunye{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;margin:48px 0 0 48px;padding-top:24px;border-top:1px solid var(--cizgi)}
-.kunye img{width:min(280px,100%);border-radius:8px}
-.kunye p{font-size:13px;color:var(--dim);max-width:36ch}
 
-@media(max-width:760px){
-  .kabuk{padding:0 8px 8px}
-  .defter{padding:24px 16px 32px 0;border-radius:16px}
-  .metin-hucre{padding-left:40px}.giris{padding-left:40px;grid-template-columns:minmax(0,1fr)}.giris .maskot{display:none}
-  .hucre{grid-template-columns:40px minmax(0,1fr)}
-  .kunye{margin-left:40px}
-}
-@media(max-width:600px){
-  .marka .ad span{display:none}.marka .ad b{font-size:16px}
-  .gez .yazi{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-  .gez .btn,.gez button{padding:0 10px}
-  .gez .kisa{display:inline}
-  .hucre>.sayac{display:none}
-  h1{font-size:24px}h2{font-size:19px}
-  .defter{padding-right:12px}
-  .metin-hucre,.giris{padding-left:8px}
-  .hucre{grid-template-columns:minmax(0,1fr)}.hucre>.cikti{grid-column:1;padding-inline:4px}
-  .kunye{margin-left:8px}
+@media(max-width:640px){
+  .kap{padding:0 16px}
+  main{padding:24px 0 48px}
+  h1{font-size:26px}
+  .panel{padding:16px;border-radius:12px}
+  .marka .ad span{display:none}.marka .ad b{font-size:15px}
+  .gez .yazi{display:none}.gez .kisa{display:inline}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* öğrenci sayfası */
-#odevler{display:flex;flex-wrap:wrap;gap:8px}
-.odev{display:grid;gap:4px;text-align:left;border:1px solid var(--cizgi);border-radius:8px;padding:12px 16px;min-width:240px;max-width:360px;cursor:pointer;background:none;font:inherit;color:var(--ink);white-space:normal;align-content:start;justify-content:stretch;min-height:0}
-.odev:hover{border-color:var(--secili);background:var(--ust)}
-.odev[aria-pressed=true]{border:2px solid var(--mavi);padding:11px 15px;background:#a8c7fa0f}
-.odev b{font-size:15px}.odev span{font-size:13px;color:var(--dim)}
-.teslim{display:grid;gap:12px}
-.alan{display:grid;gap:4px;max-width:480px}.alan>span{font-size:13px;color:var(--ink2)}
-#dosyaKutu{border:1px dashed var(--cizgi2);border-radius:8px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;max-width:640px;transition:border-color .15s var(--egri),background-color .15s var(--egri)}
-#dosyaKutu.ust{border-color:var(--mavi);background:#a8c7fa0f}
-#dosyaAd{color:var(--dim);overflow-wrap:anywhere}#dosyaAd.secili{color:var(--ink);font-family:"Roboto Mono",monospace;font-size:14px}
-.gizlilik{font-size:13px;color:var(--dim)}
-#durum{font-size:14px;color:var(--ink2)}#durum:empty{display:none}
-.sayac.calisiyor{color:var(--mavi)}
-.skor{font-size:44px;font-weight:400;line-height:1.1;font-variant-numeric:tabular-nums}
-.skor small{font-size:18px;color:var(--dim);margin-left:4px}
-.kayit{margin:12px 0 0;padding:12px 16px;border-radius:8px;border:1px solid var(--cizgi);font-size:14px;max-width:760px}
-.kayit.ok{border-color:var(--ok-cizgi);background:var(--ok-bg)}.kayit.hata{border-color:var(--red-cizgi);background:var(--red-bg);color:var(--red)}
-.kayit .satir{margin-top:8px}
-.uyarilar p{color:var(--amb);border:1px solid var(--amb-cizgi);background:var(--amb-bg);border-radius:8px;padding:8px 12px;margin:12px 0 0;font-size:14px}
-.serit-a{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:4px;max-width:640px}
-.serit-a a{display:grid;gap:8px;justify-items:center;padding:12px 4px;border-radius:8px;border:1px solid var(--cizgi);color:var(--dim);text-decoration:none;transition:border-color .15s var(--egri)}
-.serit-a a .ik{width:20px;height:20px;stroke-width:2}.serit-a a .y{font:12px/20px "Roboto Mono",monospace}.serit-a a .et{color:inherit}
+.giris{display:grid;grid-template-columns:minmax(0,1fr) 136px;gap:32px;align-items:center;margin-bottom:32px}
+.giris .lead{color:var(--ink2);max-width:60ch}
+.giris .maskot{width:136px;border-radius:16px;background:#fff}
+.adimlar{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:4px;font-size:15px;color:var(--ink2)}
+.adimlar li{display:flex;gap:12px;align-items:baseline}.adimlar .et{color:var(--mavi)}
+.teslim{display:grid;gap:20px}
+.alan{display:grid;gap:8px}.alan>.etk{font-size:14px;font-weight:500;color:var(--ink2)}
+#odevler{display:grid;gap:8px}
+.odev{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:4px 12px;align-items:center;text-align:left;width:100%;border:1px solid var(--cizgi2);border-radius:8px;padding:12px 16px;cursor:pointer;background:var(--bg);font:inherit;color:var(--ink);white-space:normal;min-height:0;justify-content:stretch}
+.odev::before{content:"";width:16px;height:16px;border-radius:50%;border:1.5px solid var(--dim);box-sizing:border-box;grid-row:1/3}
+.odev[aria-pressed=true]{border-color:var(--mavi);background:var(--mavi-bg)}.odev[aria-pressed=true]::before{border:5px solid var(--mavi)}
+.odev b{font-weight:600}.odev .ac{grid-column:2;font-size:14px;color:var(--dim)}.odev .sayi{grid-row:1/3;grid-column:3;font-size:13px;color:var(--dim)}
+#dosyaKutu{border:1.5px dashed var(--cizgi2);border-radius:12px;padding:24px;display:grid;justify-items:center;gap:8px;text-align:center;transition:border-color .15s var(--egri),background-color .15s var(--egri)}
+#dosyaKutu .ik{color:var(--dim)}
+#dosyaKutu.ust{border-color:var(--mavi);background:var(--mavi-bg)}
+#dosyaKutu.dolu{border-style:solid;border-color:var(--ok-cizgi);background:var(--ok-bg)}#dosyaKutu.dolu .ik{color:var(--ok)}
+#dosyaAd{color:var(--ink2)}#dosyaAd.secili{color:var(--ink);font-family:"IBM Plex Mono",monospace;font-size:15px;overflow-wrap:anywhere}
+.gonder-satir{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}
+.gonder-satir .ana{min-height:48px;padding:0 24px;font-size:16px}
+.gizlilik{font-size:13px;color:var(--dim);flex:1 1 240px}
+#durum{font-size:15px;color:var(--ink2)}#durum:empty{display:none}
+/* sonuç */
+#sonuc{margin-top:40px;display:grid;gap:16px}
+.ozet{display:grid;gap:16px;scroll-margin-top:16px}
+.skor{font-size:48px;font-weight:500;line-height:1.05;font-variant-numeric:tabular-nums}.skor small{font-size:20px;color:var(--ink2);font-weight:400;margin-left:8px}
+.serit-a{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:6px}
+.serit-a a{display:grid;gap:8px;justify-items:center;padding:12px 4px;border-radius:8px;border:1px solid var(--cizgi2);color:var(--dim);text-decoration:none;transition:border-color .15s var(--egri)}
+.serit-a a .ik{width:20px;height:20px;stroke-width:2}.serit-a a .y{font:13px/20px "IBM Plex Mono",monospace}.serit-a a .et{color:inherit}
 .serit-a a.tam{background:var(--ok-bg);border-color:var(--ok-cizgi);color:var(--ok)}
 .serit-a a.kismi{background:var(--amb-bg);border-color:var(--amb-cizgi);color:var(--amb)}
 .serit-a a.sifir,.serit-a a.hata{background:var(--red-bg);border-color:var(--red-cizgi);color:var(--red)}
 .serit-a a.bos,.serit-a a.yok{border-style:dashed}
 .serit-a a:hover{border-color:currentColor}
-.bolum{scroll-margin-top:12px}
-@media(max-width:600px){.serit-a{grid-template-columns:repeat(4,minmax(0,1fr))}.odev{min-width:0;width:100%;max-width:none}.skor{font-size:36px}}
+.kayit{padding:12px 16px;border-radius:8px;border:1px solid var(--cizgi2);font-size:15px}
+.kayit.ok{border-color:var(--ok-cizgi);background:var(--ok-bg)}.kayit.hata{border-color:var(--red-cizgi);background:var(--red-bg);color:var(--red)}
+.kayit .satir{margin-top:8px}
+.uyarilar p{color:var(--amb);border:1px solid var(--amb-cizgi);background:var(--amb-bg);border-radius:8px;padding:8px 12px;font-size:15px}
+.grup{margin-top:16px;display:grid;gap:8px}.grup>h2{margin-bottom:4px}
+.alis{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:12px;scroll-margin-top:16px}
+.alis>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 16px;min-height:56px;cursor:pointer;border-radius:12px}
+.alis>summary::-webkit-details-marker{display:none}
+.alis>summary:hover{background:var(--yuzey2)}
+.alis>summary h3{flex:1}.alis>summary .acik{color:var(--dim);transition:transform .15s var(--egri)}.alis[open]>summary .acik{transform:rotate(90deg)}
+.alis>summary .not-say{font-size:13px;color:var(--dim)}
+.alis .ic{padding:4px 16px 16px 16px;display:grid;gap:12px}
+.alis .baslik-k{font-size:13px;font-weight:500;color:var(--dim);margin-bottom:-4px}
+details.calisma>summary{cursor:pointer;color:var(--mavi);font-size:14px;min-height:32px;display:inline-flex;align-items:center}
+details.calisma .kosu{font-size:13px;color:var(--dim);margin:8px 0 4px}
+@media(max-width:640px){.giris{grid-template-columns:minmax(0,1fr)}.giris .maskot{display:none}.serit-a{grid-template-columns:repeat(4,minmax(0,1fr))}.skor{font-size:40px}.alis>summary{flex-wrap:wrap;gap:4px 12px}.alis>summary h3{flex:1 1 60%}.gonder-satir .ana{width:100%}}
 </style>
 </head>
 <body>
 <header class="ust">
-  <a class="marka" href="./">
-    <img src="img/logo.webp" alt="" width="40" height="40">
-    <span class="ad"><b>Biyoinformatik Uygulamaları Eğitimi</b><span>Ödev teslimi · Sertifika Programı 2026–2027 · IEEE Ege Üniversitesi Öğrenci Kolu</span></span>
-  </a>
-  <nav class="gez" aria-label="Sayfa menüsü">
-    <a class="btn ana" href="panel/"><span class="yazi">Yönetim paneli</span><span class="kisa" aria-hidden="true">Panel</span><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-  </nav>
+  <div class="kap">
+    <a class="marka" href="./">
+      <img src="img/logo.webp" alt="" width="40" height="40">
+      <span class="ad"><b>Biyoinformatik Uygulamaları Eğitimi</b><span>IEEE Ege Üniversitesi Öğrenci Kolu · 2026–2027</span></span>
+    </a>
+    <nav class="gez" aria-label="Sayfa menüsü">
+      <a href="panel/"><span class="yazi">Yönetim paneli</span><span class="kisa" aria-hidden="true">Panel</span><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </nav>
+  </div>
 </header>
 
-<div class="kabuk">
-
-  <main class="defter" id="defter">
-    <section class="giris" id="b-giris">
+<main>
+  <div class="kap">
+    <section class="giris">
       <div>
-        <h1>Ödevini gönder</h1>
-        <p class="dim">Defterin burada, kendi tarayıcında çalıştırılır ve hangi alıştırmaların doğru olduğunu hemen görürsün. Hatalarını düzeltip istediğin kadar tekrar gönderebilirsin; en son gönderdiğin geçerli olur.</p>
+        <h1>Ödev teslimi</h1>
+        <p class="lead">Defterini yükle; kodun burada, kendi tarayıcında çalıştırılır ve hangi alıştırmaların doğru olduğunu hemen görürsün. Düzeltip istediğin kadar tekrar gönderebilirsin, en son gönderdiğin geçerli olur.</p>
         <ol class="adimlar">
-          <li><b>Çalıştır:</b> Colab'da Çalışma zamanı → Tümünü çalıştır. Her hücrenin altında çıktısı görünsün.</li>
-          <li><b>İndir:</b> Dosya → İndir → <code>.ipynb</code> indir.</li>
-          <li><b>Yükle:</b> Aşağıda ödevi seç, adını yaz, dosyayı bırak ve çalıştır.</li>
+          <li><span class="et">1</span>Colab'da Çalışma zamanı → Tümünü çalıştır</li>
+          <li><span class="et">2</span>Dosya → İndir → <code>.ipynb</code> indir</li>
+          <li><span class="et">3</span>Aşağıya yükle</li>
         </ol>
       </div>
       <img class="maskot" src="img/maskot.webp" alt="Programın maskotları: EMBS ve Computer Society kuşları" width="520" height="520">
     </section>
 
-    <section class="bolum adim" id="b-odev">
-      <div class="bas"><span class="no">1</span><h2>Ödevi seç</h2></div>
-      <div class="ic"><div class="metin-hucre"><div id="odevler" role="group" aria-label="Ödevler"></div></div></div>
-    </section>
-
-    <section class="bolum adim" id="b-teslim">
-      <div class="bas"><span class="no">2</span><h2>Defterini yükle</h2></div>
-      <div class="ic">
-        <div class="hucre">
-          <span class="sayac" id="sayac" aria-hidden="true">[ ]</span>
-          <form id="form" class="govde teslim" novalidate>
-            <label class="alan"><span>Adın ve soyadın</span>
-              <input type="text" id="isim" autocomplete="name" placeholder="Programa kayıt olduğun şekliyle" required maxlength="80"></label>
-            <div id="dosyaKutu">
-              <label class="btn">Dosya seç<input type="file" id="dosya" accept=".ipynb"></label>
-              <span id="dosyaAd">ya da .ipynb dosyasını buraya sürükle</span>
-            </div>
-            <div class="satir"><button type="submit" class="ana" id="gonder"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l12-7z" fill="currentColor" stroke="none"/></svg>Kontrol et ve gönder</button></div>
-            <p class="gizlilik">Gönderdiğin ad, sonuçların ve kodun yalnızca eğitim ekibi tarafından görülür. Defter dosyanın kendisi saklanmaz.</p>
-          </form>
-          <div class="cikti" id="durum" role="status" aria-live="polite"></div>
+    <form id="form" class="panel teslim" novalidate>
+      <div class="alan"><span class="etk" id="odevEtk">Ödev</span><div id="odevler" role="group" aria-labelledby="odevEtk"></div></div>
+      <label class="alan"><span class="etk">Adın ve soyadın</span>
+        <input type="text" id="isim" autocomplete="name" placeholder="Programa kayıt olduğun şekliyle" required maxlength="80"></label>
+      <div class="alan"><span class="etk">Defterin</span>
+        <div id="dosyaKutu">
+          <svg class="ik" viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px"><path d="M12 15V4M7 9l5-5 5 5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg>
+          <span id="dosyaAd">.ipynb dosyasını buraya sürükle</span>
+          <label class="btn">Dosya seç<input type="file" id="dosya" accept=".ipynb"></label>
         </div>
       </div>
-    </section>
+      <div class="gonder-satir">
+        <button type="submit" class="ana" id="gonder"><span id="gonderYazi">Kontrol et ve gönder</span></button>
+        <p class="gizlilik">Adın, sonuçların ve kodun yalnızca eğitim ekibine görünür. Defter dosyası saklanmaz.</p>
+      </div>
+      <div id="durum" role="status" aria-live="polite"></div>
+    </form>
 
     <section id="sonuc" hidden aria-live="polite"></section>
+  </div>
+</main>
 
-    <div class="kunye">
-      <img src="img/banner.webp" alt="IEEE, Ege University IEEE Student Branch, IEEE EMBS ve IEEE Computer Society" width="1200" height="302" loading="lazy">
+<footer>
+  <div class="kap">
+    <div class="yazi">
       <p>IEEE Ege Üniversitesi Öğrenci Kolu · EMBS ve Computer Society ortak eğitimi</p>
+      <p id="pyDurum"><i class="nokta"></i>Python hazırlanıyor</p>
+      <p class="imza"><a href="https://github.com/melihcimen" target="_blank" rel="noopener">Made with <span role="img" aria-label="sevgi">❤️</span> in Izmir</a></p>
     </div>
-  </main>
-</div>
-
-<footer class="alt">
-  <span id="pyDurum"><i class="nokta"></i>Python hazırlanıyor</span>
-  <a href="https://github.com/melihcimen" target="_blank" rel="noopener">Made with <span role="img" aria-label="sevgi">❤️</span> in Izmir</a>
+    <img src="img/banner.webp" alt="IEEE, Ege University IEEE Student Branch, IEEE EMBS ve IEEE Computer Society" width="1200" height="302" loading="lazy">
+  </div>
 </footer>
 
 <script type="text/plain" id="py-grader"># Ödev puanlayıcı çekirdeği. Tarayıcıda (Pyodide) ve normal Python'da aynı şekilde çalışır.
@@ -820,7 +801,7 @@ function durum(html) { $('#durum').innerHTML = html; }
 // ---------- ödev seçimi ----------
 function odevCiz() {
   $('#odevler').innerHTML = odevler.map(o => `<button type="button" class="odev" data-id="${esc(o.id)}" aria-pressed="${secili.id === o.id}">
-    <b>${esc(o.kisa)} · ${esc(o.ad)}</b><span>${esc(o.aciklama)}</span><span>${o.alistirmalar.length} alıştırma</span></button>`).join('');
+    <b>${esc(o.kisa)} · ${esc(o.ad)}</b><span class="ac">${esc(o.aciklama)}</span><span class="sayi">${o.alistirmalar.length} alıştırma</span></button>`).join('');
 }
 $('#odevler').addEventListener('click', e => {
   const b = e.target.closest('.odev'); if (!b || mesgul) return;
@@ -829,18 +810,18 @@ $('#odevler').addEventListener('click', e => {
 });
 
 // ---------- dosya ----------
+const kutu = $('#dosyaKutu');
 function dosyaAl(f) {
   if (!f) return;
   if (!/\.ipynb$/i.test(f.name)) {
-    dosya = null; $('#dosyaAd').className = ''; $('#dosyaAd').textContent = 'ya da .ipynb dosyasını buraya sürükle';
+    dosya = null; $('#dosyaAd').className = ''; $('#dosyaAd').textContent = '.ipynb dosyasını buraya sürükle'; kutu.classList.remove('dolu');
     durum(`<span class="uyari">Yalnızca .ipynb dosyası yükleyebilirsin (${esc(f.name)} değil). Colab'da Dosya → İndir → .ipynb indir.</span>`);
     return;
   }
   if (f.size > 20 * 1024 * 1024) { durum('<span class="uyari">Dosya çok büyük (20 MB üstü).</span>'); return; }
-  dosya = f; $('#dosyaAd').className = 'secili'; $('#dosyaAd').textContent = f.name; durum('');
+  dosya = f; $('#dosyaAd').className = 'secili'; $('#dosyaAd').textContent = f.name; kutu.classList.add('dolu'); durum('');
 }
 $('#dosya').onchange = e => { dosyaAl(e.target.files[0]); e.target.value = ''; };
-const kutu = $('#dosyaKutu');
 document.addEventListener('dragover', e => { e.preventDefault(); kutu.classList.add('ust'); });
 document.addEventListener('dragleave', e => { if (!e.relatedTarget) kutu.classList.remove('ust'); });
 document.addEventListener('drop', e => { e.preventDefault(); kutu.classList.remove('ust'); dosyaAl(e.dataTransfer.files[0]); });
@@ -882,7 +863,7 @@ $('#form').addEventListener('submit', async e => {
     sonGonderim = {sonuc: s, dosya: dosya.name, odev: secili};
     ciz(s, secili);
     await gonder();
-  } finally { mesgul = false; $('#gonder').disabled = false; if ($('#sayac').textContent === '[*]') sayacYaz(kosuSayisi ? `[${kosuSayisi}]` : '[ ]'); }
+  } finally { mesgul = false; $('#gonder').disabled = false; sayacYaz(); }
 });
 
 async function gonder() {
@@ -914,9 +895,23 @@ function transkript(t) {
   return t.map(([tur, m]) => tur === 'out' ? esc(m) : `<span class="${{prompt: 'p', in: 'g', err: 'e'}[tur]}">${esc(m)}</span>`).join('') || '<span class="p">(çıktı yok)</span>';
 }
 
-const ACIK = '<span class="ac"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>';
-// kod: yorum satırlarını defterdeki gibi renklendir
+const OK_SAG = SVG('<path d="m9 18 6-6-6-6"/>').replace('class="ik"', 'class="ik acik"');
+// kod: yorum satırlarını renklendir
 const kodHtml = k => k.split('\n').map(s => /^\s*#/.test(s) ? `<span class="yorum">${esc(s)}</span>` : esc(s)).join('\n');
+
+function alisKart(x, acik) {
+  const c = [];
+  if (x.durum === 'bos') c.push('<p class="not">Bu alıştırmaya cevap yazılmamış.</p>');
+  if (x.durum === 'yok') c.push('<p class="not">Bu alıştırmanın başlığı defterde bulunamadı. Başlık hücrelerini silmeden çöz.</p>');
+  if (x.durum === 'hata') c.push('<p class="not">Bu alıştırma otomatik kontrol edilemedi; ekip elle bakacak.</p>');
+  const ks = [...x.kontroller].sort((a, b) => a.ok - b.ok);   // önce yanlışlar
+  if (ks.length) c.push(`<ul class="kontroller">${ks.map(k => `<li class="${k.ok ? '' : 'x'}"><span class="i" role="img" aria-label="${k.ok ? 'doğru' : 'yanlış'}">${k.ok ? IKON.tam : IKON.sifir}</span><span>${esc(k.aciklama)}${k.ipucu ? `<small>${esc(k.ipucu)}</small>` : ''}</span></li>`).join('')}</ul>`);
+  if (x.bilgiler.length) c.push(`<div class="notlar-b">${x.bilgiler.map(b => `<p>${esc(b)}</p>`).join('')}</div>`);
+  if (x.kod && x.kod.trim()) c.push(`<p class="baslik-k">Kodun</p><pre class="kod">${kodHtml(x.kod)}</pre>`);
+  if (x.kosular.length) c.push(`<details class="calisma"><summary>Kodun çalışınca ne yazdı? (${x.kosular.length} deneme)</summary>${x.kosular.map(k => `<p class="kosu">${esc(k.etiket)}</p><pre class="tr kod">${transkript(k.transkript)}</pre>`).join('')}</details>`);
+  const notSay = x.durum === 'tam' && x.bilgiler.length ? `<span class="not-say">${x.bilgiler.length} not</span>` : '';
+  return `<details class="alis" id="a-${esc(x.no)}"${acik ? ' open' : ''}><summary><span class="et">[A${esc(x.no)}]</span><h3>${esc(x.baslik)}</h3>${notSay}<span class="d ${x.durum}">${IKON[x.durum]}${ETIKET[x.durum]}</span>${OK_SAG}</summary><div class="ic">${c.join('')}</div></details>`;
+}
 
 function ciz(s, odev) {
   const a = s.alistirmalar, n = a.length;
@@ -925,27 +920,16 @@ function ciz(s, odev) {
   const diger = [['kismi', 'kısmen doğru'], ['sifir', 'yanlış'], ['bos', 'boş'], ['yok', 'bulunamadı'], ['hata', 'kontrol edilemedi']]
     .map(([d, y]) => say(d) ? `${say(d)} ${y}` : '').filter(Boolean).join(' · ');
   const uyarilar = (s.uyarilar || []).filter(u => /eşleşmiyor/.test(u));
-  const h = [`<details class="bolum" id="b-sonuc" open><summary>${ACIK}<h2>Sonuç</h2></summary><div class="ic"><div class="metin-hucre" style="padding-top:8px">
-    <p class="dim kucuk">${esc(odev.kisa)} · ${esc(odev.ad)}</p>
+  const duzelt = a.filter(x => x.durum !== 'tam'), tamam = a.filter(x => x.durum === 'tam');
+  const h = [`<div class="panel ozet" id="b-sonuc">
+    <div><p class="dim kucuk">${esc(odev.kisa)} · ${esc(odev.ad)}</p>
     <div class="skor">${dogru} / ${n}<small>doğru</small></div>
-    <p class="dim">${diger || (dogru === n ? 'Hepsi doğru, tebrikler' : '')}</p>
+    <p class="dim">${diger || (dogru === n ? 'Hepsi doğru, tebrikler' : '')}</p></div>
     <ol class="serit-a" aria-label="Alıştırmalar">${a.map(x => `<li><a class="${x.durum}" href="#a-${esc(x.no)}" title="${esc(x.baslik)}: ${ETIKET[x.durum]}"><span class="et">[A${esc(x.no)}]</span>${IKON[x.durum] || `<span class="y">${x.durum === 'bos' ? 'boş' : '–'}</span>`}</a></li>`).join('')}</ol>
     ${uyarilar.length ? `<div class="uyarilar">${uyarilar.map(u => `<p>${esc(u)}</p>`).join('')}</div>` : ''}
-    <div id="kayit" class="kayit" role="status"></div></div></div></details>`];
-  for (const x of a) {
-    const ac = x.durum !== 'tam' || x.bilgiler.length;
-    h.push(`<details class="bolum" id="a-${esc(x.no)}"${ac ? ' open' : ''}><summary>${ACIK}<h2>Alıştırma ${esc(x.no)}: ${esc(x.baslik)}</h2><span class="d ${x.durum}">${IKON[x.durum]}${ETIKET[x.durum]}</span></summary><div class="ic">`);
-    const c = [];
-    if (x.durum === 'bos') c.push('<p class="not">Bu alıştırmaya cevap yazılmamış.</p>');
-    if (x.durum === 'yok') c.push('<p class="not">Bu alıştırmanın başlığı defterde bulunamadı. Başlık hücrelerini silmeden çöz.</p>');
-    if (x.durum === 'hata') c.push('<p class="not">Bu alıştırma otomatik kontrol edilemedi; ekip elle bakacak.</p>');
-    if (x.kontroller.length) c.push(`<ul class="kontroller">${x.kontroller.map(k => `<li class="${k.ok ? '' : 'x'}"><span class="i" role="img" aria-label="${k.ok ? 'doğru' : 'yanlış'}">${k.ok ? IKON.tam : IKON.sifir}</span><span>${esc(k.aciklama)}${k.ipucu ? `<small>${esc(k.ipucu)}</small>` : ''}</span></li>`).join('')}</ul>`);
-    if (x.bilgiler.length) c.push(`<div class="notlar-b">${x.bilgiler.map(b => `<p>${esc(b)}</p>`).join('')}</div>`);
-    if (x.kosular.length) c.push(`<details class="calisma"><summary>Kodun çalışınca ne yazdı? (${x.kosular.length} deneme)</summary>${x.kosular.map(k => `<p class="kosu">${esc(k.etiket)}</p><pre class="tr">${transkript(k.transkript)}</pre>`).join('')}</details>`);
-    if (x.kod && x.kod.trim()) h.push(`<div class="hucre"><span class="sayac">[A${esc(x.no)}]</span><div class="govde"><pre>${kodHtml(x.kod)}</pre></div><div class="cikti">${c.join('')}</div></div>`);
-    else h.push(`<div class="metin-hucre" style="padding-block:8px">${c.join('')}</div>`);
-    h.push('</div></details>');
-  }
+    <div id="kayit" class="kayit" role="status"></div></div>`];
+  if (duzelt.length) h.push(`<div class="grup"><h2>Düzeltmen gerekenler</h2>${duzelt.map(x => alisKart(x, true)).join('')}</div>`);
+  if (tamam.length) h.push(`<div class="grup"><h2>Doğru olanlar</h2>${tamam.map(x => alisKart(x, false)).join('')}</div>`);
   const sonuc = $('#sonuc');
   sonuc.innerHTML = h.join(''); sonuc.hidden = false;
   sonuc.onclick = e => { const l = e.target.closest('.serit-a a'); if (l) { const k = document.getElementById(l.hash.slice(1)); if (k) k.open = true; } };
@@ -953,7 +937,7 @@ function ciz(s, odev) {
 }
 
 function pyDurumYaz(t, sinif) { $('#pyDurum').innerHTML = `<i class="nokta ${sinif || ''}"></i>${t}`; }
-function sayacYaz(t, calisiyor) { const s = $('#sayac'); s.textContent = t; s.classList.toggle('calisiyor', !!calisiyor); }
+function sayacYaz(t, calisiyor) { $('#gonderYazi').textContent = calisiyor ? 'Kontrol ediliyor…' : kosuSayisi ? 'Tekrar kontrol et ve gönder' : 'Kontrol et ve gönder'; }
 let kosuSayisi = 0;
 
 odevCiz();
