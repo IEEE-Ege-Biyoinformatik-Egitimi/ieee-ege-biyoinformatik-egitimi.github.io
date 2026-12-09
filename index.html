@@ -760,14 +760,23 @@ let dosya = null, sonGonderim = null, yuklenenTest = null, mesgul = false;
 
 // ---------- Python (Pyodide) çalışanı ----------
 const WORKER = `importScripts('${PYODIDE}pyodide.js');
-let g = null;
+let g = null, py = null;
+// Defterin import ettiği paketleri (numpy, pandas…) çalıştırmadan önce yükler; yüklenemeyen paket öğrenci kodunda hata olarak görünür.
+async function paketler(metin) {
+  let nb; try { nb = JSON.parse(metin); } catch (x) { return; }
+  for (const h of (nb && Array.isArray(nb.cells) ? nb.cells : [])) {
+    if (h.cell_type !== 'code') continue;
+    const k = Array.isArray(h.source) ? h.source.join('') : String(h.source || '');
+    if (/^\\s*(import|from)\\s/m.test(k)) { try { await py.loadPackagesFromImports(k); } catch (x) {} }
+  }
+}
 onmessage = async e => { const m = e.data; try {
-  if (m.tur === 'baslat') { const py = await loadPyodide({indexURL: '${PYODIDE}'});
+  if (m.tur === 'baslat') { py = await loadPyodide({indexURL: '${PYODIDE}'});
     py.FS.writeFile('/home/pyodide/grader.py', m.grader);
     py.runPython('import sys\\nsys.path.insert(0, "/home/pyodide")'); g = py.pyimport('grader');
     postMessage({id: m.id}); }
   else if (m.tur === 'testler') postMessage({id: m.id, ozet: g.testleri_yukle(m.kaynak)});
-  else if (m.tur === 'puanla') postMessage({id: m.id, json: g.puanla(m.ad, m.metin)});
+  else if (m.tur === 'puanla') { await paketler(m.metin); postMessage({id: m.id, json: g.puanla(m.ad, m.metin)}); }
 } catch (err) { postMessage({id: m.id, hata: String(err && err.message || err)}); } };`;
 let worker = null, hazir = null, sayac = 0;
 const bekleyen = new Map();
@@ -894,7 +903,7 @@ async function gonder() {
   const tekrar = ' Düzeltip “Kontrol et ve gönder”e tekrar bas; kodun yeniden çalıştırılmaz.';
   try {
     const r = await fetch(SUNUCU, {method: 'POST', body: JSON.stringify({islem: 'teslim', odev: g.odev.id, isim, dosya: g.dosya,
-      alistirmalar: g.sonuc.alistirmalar.map(a => ({no: a.no, baslik: a.baslik, durum: a.durum, kod: a.kod,
+      alistirmalar: g.sonuc.alistirmalar.map(a => ({no: a.no, baslik: a.baslik, durum: a.durum, kod: a.kod.slice(0, 4000),
         kontroller: a.kontroller.map(c => ({ok: c.ok, aciklama: c.aciklama, ipucu: c.ipucu})), bilgiler: a.bilgiler}))})});
     const j = await r.json();
     if (j.ok) { durum(''); ciz(g.sonuc, g.odev, j.ogrenci); return; }
