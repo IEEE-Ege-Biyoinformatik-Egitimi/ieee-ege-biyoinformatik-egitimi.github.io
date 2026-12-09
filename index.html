@@ -112,7 +112,10 @@ footer p{font-size:15px;color:var(--dim)}
 .giris .lead{color:var(--ink2);max-width:60ch}
 .giris .maskot{width:136px;border-radius:16px;background:#fff}
 .adimlar{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:4px;font-size:15px;color:var(--ink2)}
-.adimlar li{display:flex;gap:12px;align-items:baseline}.adimlar .et{color:var(--mavi);width:12px}
+.adimlar li{display:flex;gap:12px;align-items:baseline}
+.odev-bilgi{margin-top:16px;display:grid;gap:8px;font-size:15px}.odev-bilgi:empty{display:none}
+.odev-bilgi dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px}.odev-bilgi dt{color:var(--dim)}.odev-bilgi dd{margin:0;overflow-wrap:anywhere}
+.odev-bilgi .dikkat{color:var(--amb);border:1px solid var(--amb-cizgi);background:var(--amb-bg);border-radius:8px;padding:8px 12px}.adimlar .et{color:var(--mavi);width:12px}
 .teslim{display:grid;gap:20px}
 .alan{display:grid;gap:8px}.alan>.etk{font-size:15px;font-weight:500;color:var(--ink2)}
 #odevler{display:grid;gap:8px}
@@ -164,7 +167,7 @@ details.calisma .kosu{font-size:13px;color:var(--dim);margin:8px 0 4px}
   <div class="kap">
     <a class="marka" href="./">
       <img src="img/logo.webp" alt="" width="40" height="40">
-      <span class="ad"><b>Biyoinformatik Uygulamaları Eğitimi</b><span>IEEE Ege Üniversitesi Öğrenci Kolu · 2026–2027</span></span>
+      <span class="ad"><b>Biyoinformatik Uygulamaları Eğitimi</b><span>IEEE Ege Üniversitesi Öğrenci Topluluğu · EMBS-CS</span></span>
     </a>
     <nav class="gez" aria-label="Sayfa menüsü">
       <a href="panel/"><span class="yazi">Yönetim paneli</span><span class="kisa" aria-hidden="true">Panel</span><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -177,11 +180,13 @@ details.calisma .kosu{font-size:13px;color:var(--dim);margin:8px 0 4px}
     <section class="giris">
       <div>
         <h1>Ödev teslimi</h1>
-        <p class="lead">Defterini yükle; kodun burada, kendi tarayıcında çalıştırılır ve hangi alıştırmaların doğru olduğunu hemen görürsün. Düzeltip istediğin kadar tekrar gönderebilirsin, en son gönderdiğin geçerli olur.</p>
+        <p class="lead">Defterini yükle; kodun burada, kendi tarayıcında çalıştırılır ve hangi alıştırmaların doğru olduğunu görürsün.</p>
+        <div id="odevBilgi" class="odev-bilgi"></div>
         <ol class="adimlar">
-          <li><span class="et">1</span>Colab'da Çalışma zamanı → Tümünü çalıştır</li>
-          <li><span class="et">2</span>Dosya → İndir → <code>.ipynb</code> indir</li>
-          <li><span class="et">3</span>Aşağıya yükle</li>
+          <li><span class="et">1</span>Ödev dosyasını aç, Dosya → Drive'da bir kopya kaydet</li>
+          <li><span class="et">2</span>Kendi kopyanda çöz, Çalışma zamanı → Tümünü çalıştır</li>
+          <li><span class="et">3</span>Dosya → İndir → <code>.ipynb</code> indir</li>
+          <li><span class="et">4</span>Aşağıya yükle</li>
         </ol>
       </div>
       <img class="maskot" src="img/maskot.webp" alt="Programın maskotları: EMBS ve Computer Society kuşları" width="520" height="520">
@@ -200,7 +205,7 @@ details.calisma .kosu{font-size:13px;color:var(--dim);margin:8px 0 4px}
       </div>
       <div class="gonder-satir">
         <button type="submit" class="ana" id="gonder"><span id="gonderYazi">Kontrol et ve gönder</span></button>
-        <p class="gizlilik">Adın, sonuçların ve kodun yalnızca eğitim ekibine görünür. Defter dosyası saklanmaz.</p>
+        <p class="gizlilik">Adın, sonuçların ve kodun kaydedilir; defter dosyası saklanmaz.</p>
       </div>
       <div id="durum" role="status" aria-live="polite"></div>
     </form>
@@ -211,7 +216,7 @@ details.calisma .kosu{font-size:13px;color:var(--dim);margin:8px 0 4px}
 
 <footer>
   <div class="kap">
-    <p>IEEE Ege Üniversitesi Öğrenci Kolu · EMBS ve Computer Society ortak eğitimi</p>
+    <p>IEEE Ege Üniversitesi Öğrenci Topluluğu · EMBS-CS</p>
     <img src="img/banner.webp" alt="IEEE, Ege University IEEE Student Branch, IEEE EMBS ve IEEE Computer Society" width="1200" height="302" loading="lazy">
   </div>
 </footer>
@@ -734,7 +739,7 @@ def ozet():
     return json.dumps(dict(odev=ODEV_ADI, alistirmalar=[
         dict(no=a["no"], baslik=a["baslik"], puan=a["puan"]) for a in ALISTIRMALAR]), ensure_ascii=False)
 </script>
-<script type="application/json" id="veri">{"sunucu": "https://script.google.com/macros/s/AKfycbzgpBCVkK62h_FrnTuDgKSwbbH4FWcX6kVIj1kbE-5vnPLYbVN0EJLk06Id7qdLfuJd/exec", "odevler": [{"id": "odev01", "kisa": "Ödev 1", "ad": "Python temelleri", "aciklama": "print, değişkenler, input, koşullar, döngüler, liste ve demet", "alistirmalar": [{"no": "1", "baslik": "Kendinizi tanıtın"}, {"no": "2", "baslik": "Değişkenlerle hesaplama"}, {"no": "3", "baslik": "Sevdiğiniz gen"}, {"no": "4", "baslik": "Tek mi, çift mi?"}, {"no": "5", "baslik": "Kan bağışı uygunluğu"}, {"no": "6", "baslik": "Çarpım tablosu ve geri sayım"}, {"no": "7", "baslik": "Hasta ateş listesi"}, {"no": "8", "baslik": "Amino asit demeti"}], "kaynak": "# Ödev 1 (Colab: 1_Aralik_Odev.ipynb, Drive id 16mgAkn0EKJv8qb_yDycotOOVygUfi0uB) için testler.\n# Her alıştırma: k.calistir(...) ile öğrenci kodunu çalıştır, k.kontrol(koşul, açıklama) ile puanlanan\n# maddeleri ekle. Alıştırmanın puanı, geçen maddelerin ağırlığı oranında verilir.\nimport ast\nimport re\nfrom grader import alistirma, norm, sayilar\n\nODEV_KISA = \"Ödev 1\"\nODEV_ADI = \"Python temelleri\"\nODEV_ACIKLAMA = \"print, değişkenler, input, koşullar, döngüler, liste ve demet\"\n\n\ndef hatasiz(k, r):\n    return k.kontrol(r.hata is None, \"Kod hatasız çalışıyor\", ipucu=r.hata)\n\n\n@alistirma(1, \"Kendinizi tanıtın\", puan=10)\ndef a1(k):\n    r = k.calistir()\n    hatasiz(k, r)\n    k.kontrol(k.cagri_sayisi(\"print\") >= 2, \"İki ayrı print satırı var\",\n              ipucu=f\"{k.cagri_sayisi('print')} print bulundu\")\n    satirlar = [s for s in r.cikti.splitlines() if s.strip()]\n    k.kontrol(len(satirlar) >= 2, \"Ekrana iki satır yazıyor\", ipucu=f\"{len(satirlar)} satır yazdı\")\n\n\n@alistirma(2, \"Değişkenlerle hesaplama\", puan=10)\ndef a2(k):\n    r = k.calistir()\n    hatasiz(k, r)\n    ns = r.ns\n    k.kontrol(ns.get(\"g_sayisi\") == 12 and ns.get(\"c_sayisi\") == 8,\n              \"g_sayisi = 12 ve c_sayisi = 8\",\n              ipucu=f\"g_sayisi={ns.get('g_sayisi', 'yok')!r}, c_sayisi={ns.get('c_sayisi', 'yok')!r}\")\n    k.kontrol(ns.get(\"gc_toplam\") == 20, \"gc_toplam = 20\",\n              ipucu=f\"gc_toplam={ns.get('gc_toplam', 'yok')!r}\")\n    k.kontrol(20 in sayilar(r.cikti), \"Toplam (20) ekrana yazdırılıyor\")\n\n\n@alistirma(3, \"Sevdiğiniz gen\", puan=10)\ndef a3(k):\n    for gen in (\"BRCA1\", \"TP53\"):\n        r = k.calistir([gen])\n        k.kontrol(r.girdi_sayisi >= 1 and r.hata is None,\n                  f\"{gen} girilince input() ile alıp hatasız çalışıyor\",\n                  ipucu=r.hata or \"input() çağrılmadı\")\n        k.kontrol(norm(gen) in norm(r.cikti) and k.metin_var(r.cikti, \"En sevdiğin gen\"),\n                  f\"“En sevdiğin gen: {gen}” yazıyor\", ipucu=f\"Yazdığı: {r.cikti.strip()[:80]!r}\")\n    if not k.kullaniyor(ast.JoinedStr):\n        k.bilgi(\"f-string kullanılmamış (sorun değil, ama f\\\"...{gen}\\\" yazımı daha pratik).\")\n\n\ndef tek_cift(cikti):\n    n = norm(cikti)\n    tek, cift = bool(re.search(r\"\\btek\\b\", n)), bool(re.search(r\"\\bcift\\b\", n))\n    return \"tek\" if tek and not cift else \"cift\" if cift and not tek else None\n\n\n@alistirma(4, \"Tek mi, çift mi?\", puan=10)\ndef a4(k):\n    for sayi, beklenen in ((\"7\", \"tek\"), (\"10\", \"cift\"), (\"0\", \"cift\"), (\"-3\", \"tek\")):\n        r = k.calistir([sayi])\n        yazi = \"Tek sayı\" if beklenen == \"tek\" else \"Çift sayı\"\n        k.kontrol(r.hata is None and tek_cift(r.cikti) == beklenen, f\"{sayi} → “{yazi}”\",\n                  ipucu=r.hata or f\"Yazdığı: {r.cikti.strip()[:80]!r}\")\n\n\ndef bagis(cikti):\n    n = norm(cikti)\n    evet, hayir = \"yapabilir\" in n, \"yapamaz\" in n\n    return True if evet and not hayir else False if hayir and not evet else None\n\n\n@alistirma(5, \"Kan bağışı uygunluğu\", puan=15)\ndef a5(k):\n    durumlar = [\n        (\"30\", \"70\", True, \"\"), (\"17\", \"70\", False, \"yaş küçük\"),\n        (\"18\", \"50\", True, \"alt sınırlar dahil\"), (\"65\", \"50\", True, \"üst yaş sınırı dahil\"),\n        (\"66\", \"80\", False, \"yaş büyük\"), (\"30\", \"49\", False, \"kilo az\"),\n    ]\n    for yas, kilo, beklenen, not_ in durumlar:\n        r = k.calistir([((\"yas\", \"yaş\"), yas), ((\"kilo\", \"agirlik\", \"ağırlık\", \"kg\"), kilo)],\n                       etiket=f\"Yaş {yas}, kilo {kilo}\")\n        yazi = \"Bağış yapabilirsiniz.\" if beklenen else \"Bağış yapamazsınız.\"\n        k.kontrol(r.hata is None and bagis(r.cikti) is beklenen,\n                  f\"Yaş {yas}, kilo {kilo} → “{yazi}”\" + (f\" ({not_})\" if not_ else \"\"),\n                  ipucu=r.hata or f\"Yazdığı: {r.cikti.strip()[:80]!r}\")\n\n\n@alistirma(6, \"Çarpım tablosu ve geri sayım\", puan=15)\ndef a6(k):\n    r = k.calistir()\n    hatasiz(k, r)\n    tablo = {int(a): int(b) for a, b in re.findall(r\"7\\s*[xX×*]\\s*(\\d+)\\s*=\\s*(\\d+)\", r.cikti)}\n    k.kontrol(all(tablo.get(i) == 7 * i for i in range(1, 11)),\n              \"a) 7 x 1 = 7 … 7 x 10 = 70 eksiksiz\", agirlik=2,\n              ipucu=f\"Bulunan satırlar: {sorted(tablo)}\" if tablo else \"“7 x 1 = 7” biçiminde satır yok\")\n    k.kontrol(any(isinstance(d.iter, ast.Call) and getattr(d.iter.func, \"id\", \"\") == \"range\"\n                  for d in k.dugumler(ast.For)), \"a) for ve range kullanılmış\")\n    # b) tablo satırları dışındaki sayılar 10, 9, …, 1 sırasıyla gelmeli\n    kalan = re.sub(r\"7\\s*[xX×*]\\s*\\d+\\s*=\\s*\\d+\", \" \", r.cikti)\n    sira = [int(x) for x in re.findall(r\"(?<![\\d.])\\d+(?![\\d.])\", kalan)]\n    geri = list(range(10, 0, -1))\n    k.kontrol(any(sira[i:i + 10] == geri for i in range(len(sira))), \"b) 10'dan 1'e geri sayıyor\",\n              agirlik=2, ipucu=f\"Bulunan sayılar: {sira[:15]}\")\n    k.kontrol(k.kullaniyor(ast.While), \"b) while kullanılmış\")\n    k.kontrol(k.metin_var(r.cikti, \"Deney başladı\"), \"b) Sonda “Deney başladı!” yazıyor\")\n\n\n@alistirma(7, \"Hasta ateş listesi\", puan=15,\n           verilen=[\"sicakliklar = [36.6, 38.2, 37.0, 39.1, 36.9]\"])\ndef a7(k):\n    r = k.calistir()\n    hatasiz(k, r)\n    s = r.ns.get(\"sicakliklar\")\n    k.kontrol(isinstance(s, list) and len(s) == 6 and s[-1] == 39.0, \"Listeye 39.0 eklenmiş\",\n              ipucu=f\"sicakliklar = {s!r}\")\n    sayi = sayilar(r.cikti)\n    k.kontrol(any(abs(x - 37.8) < 0.01 for x in sayi), \"Ortalama (37.8) yazdırılıyor\",\n              ipucu=\"37.56 yazıyor: ortalama 39.0 eklenmeden hesaplanmış\"\n              if any(abs(x - 37.56) < 0.01 for x in sayi) else \"37.8 çıktıda yok\")\n    at = r.ns.get(\"atesli_hastalar\")\n    k.kontrol(isinstance(at, list) and at == [38.2, 39.1, 39.0], \"atesli_hastalar = [38.2, 39.1, 39.0]\",\n              ipucu=f\"atesli_hastalar = {at!r}\" if at is not None else \"atesli_hastalar adlı liste yok\")\n    k.kontrol(all(any(abs(x - v) < 1e-9 for x in sayi) for v in (38.2, 39.1, 39.0)),\n              \"Ateşli hastalar listesi yazdırılıyor\")\n    k.kontrol(k.kullaniyor(ast.For) or k.kullaniyor(ast.comprehension), \"for döngüsü kullanılmış\")\n    if not k.kullaniyor(ast.For) and k.kullaniyor(ast.comprehension):\n        k.bilgi(\"for döngüsü yerine liste üreteci (list comprehension) kullanılmış, kabul edildi.\")\n\n\ndef aromatik(cikti):\n    n = norm(cikti)\n    if \"degil\" in n:\n        return False\n    return True if \"aromatik\" in n else None\n\n\n@alistirma(8, \"Amino asit demeti\", puan=15)\ndef a8(k):\n    ilk = None\n    for harf, beklenen in ((\"W\", True), (\"Y\", True), (\"A\", False), (\"K\", False)):\n        r = k.calistir([harf])\n        ilk = ilk or r\n        yazi = \"Aromatik bir amino asit.\" if beklenen else \"Aromatik değil.\"\n        k.kontrol(r.hata is None and aromatik(r.cikti) is beklenen, f\"{harf} → “{yazi}”\",\n                  ipucu=r.hata or f\"Yazdığı: {r.cikti.strip()[:80]!r}\")\n    d = ilk.ns.get(\"aromatikler\")\n    k.kontrol(isinstance(d, tuple) and sorted(d) == [\"F\", \"W\", \"Y\"], \"aromatikler = (\\\"F\\\", \\\"W\\\", \\\"Y\\\") demeti\",\n              ipucu=f\"aromatikler = {d!r}\" + (\" (liste, demet değil)\" if isinstance(d, list) else \"\"))\n"}]}</script>
+<script type="application/json" id="veri">{"sunucu": "https://script.google.com/macros/s/AKfycbzgpBCVkK62h_FrnTuDgKSwbbH4FWcX6kVIj1kbE-5vnPLYbVN0EJLk06Id7qdLfuJd/exec", "odevler": [{"id": "odev01", "kisa": "Ödev 1", "ad": "Python temelleri", "aciklama": "print, değişkenler, input, koşullar, döngüler, liste ve demet", "alistirmalar": [{"no": "1", "baslik": "Kendinizi tanıtın"}, {"no": "2", "baslik": "Değişkenlerle hesaplama"}, {"no": "3", "baslik": "Sevdiğiniz gen"}, {"no": "4", "baslik": "Tek mi, çift mi?"}, {"no": "5", "baslik": "Kan bağışı uygunluğu"}, {"no": "6", "baslik": "Çarpım tablosu ve geri sayım"}, {"no": "7", "baslik": "Hasta ateş listesi"}, {"no": "8", "baslik": "Amino asit demeti"}], "kaynak": "# Ödev 1 (Colab: 1_Aralik_Odev.ipynb, Drive id 16mgAkn0EKJv8qb_yDycotOOVygUfi0uB) için testler.\n# Her alıştırma: k.calistir(...) ile öğrenci kodunu çalıştır, k.kontrol(koşul, açıklama) ile puanlanan\n# maddeleri ekle. Alıştırmanın puanı, geçen maddelerin ağırlığı oranında verilir.\nimport ast\nimport re\nfrom grader import alistirma, norm, sayilar\n\nODEV_KISA = \"Ödev 1\"\nODEV_ADI = \"Python temelleri\"\nODEV_ACIKLAMA = \"print, değişkenler, input, koşullar, döngüler, liste ve demet\"\nODEV_DOSYA = \"https://colab.research.google.com/drive/16mgAkn0EKJv8qb_yDycotOOVygUfi0uB?usp=sharing\"\nODEV_TESLIM = \"15 Aralık 2026 Salı\"\nODEV_DERS = \"1 Aralık Salı günü yaptığımız Biyoinformatikte Python Temelleri ve Veri Analizi dersinin ödevi\"\n\n\ndef hatasiz(k, r):\n    return k.kontrol(r.hata is None, \"Kod hatasız çalışıyor\", ipucu=r.hata)\n\n\n@alistirma(1, \"Kendinizi tanıtın\", puan=10)\ndef a1(k):\n    r = k.calistir()\n    hatasiz(k, r)\n    k.kontrol(k.cagri_sayisi(\"print\") >= 2, \"İki ayrı print satırı var\",\n              ipucu=f\"{k.cagri_sayisi('print')} print bulundu\")\n    satirlar = [s for s in r.cikti.splitlines() if s.strip()]\n    k.kontrol(len(satirlar) >= 2, \"Ekrana iki satır yazıyor\", ipucu=f\"{len(satirlar)} satır yazdı\")\n\n\n@alistirma(2, \"Değişkenlerle hesaplama\", puan=10)\ndef a2(k):\n    r = k.calistir()\n    hatasiz(k, r)\n    ns = r.ns\n    k.kontrol(ns.get(\"g_sayisi\") == 12 and ns.get(\"c_sayisi\") == 8,\n              \"g_sayisi = 12 ve c_sayisi = 8\",\n              ipucu=f\"g_sayisi={ns.get('g_sayisi', 'yok')!r}, c_sayisi={ns.get('c_sayisi', 'yok')!r}\")\n    k.kontrol(ns.get(\"gc_toplam\") == 20, \"gc_toplam = 20\",\n              ipucu=f\"gc_toplam={ns.get('gc_toplam', 'yok')!r}\")\n    k.kontrol(20 in sayilar(r.cikti), \"Toplam (20) ekrana yazdırılıyor\")\n\n\n@alistirma(3, \"Sevdiğiniz gen\", puan=10)\ndef a3(k):\n    for gen in (\"BRCA1\", \"TP53\"):\n        r = k.calistir([gen])\n        k.kontrol(r.girdi_sayisi >= 1 and r.hata is None,\n                  f\"{gen} girilince input() ile alıp hatasız çalışıyor\",\n                  ipucu=r.hata or \"input() çağrılmadı\")\n        k.kontrol(norm(gen) in norm(r.cikti) and k.metin_var(r.cikti, \"En sevdiğin gen\"),\n                  f\"“En sevdiğin gen: {gen}” yazıyor\", ipucu=f\"Yazdığı: {r.cikti.strip()[:80]!r}\")\n    if not k.kullaniyor(ast.JoinedStr):\n        k.bilgi(\"f-string kullanılmamış (sorun değil, ama f\\\"...{gen}\\\" yazımı daha pratik).\")\n\n\ndef tek_cift(cikti):\n    n = norm(cikti)\n    tek, cift = bool(re.search(r\"\\btek\\b\", n)), bool(re.search(r\"\\bcift\\b\", n))\n    return \"tek\" if tek and not cift else \"cift\" if cift and not tek else None\n\n\n@alistirma(4, \"Tek mi, çift mi?\", puan=10)\ndef a4(k):\n    for sayi, beklenen in ((\"7\", \"tek\"), (\"10\", \"cift\"), (\"0\", \"cift\"), (\"-3\", \"tek\")):\n        r = k.calistir([sayi])\n        yazi = \"Tek sayı\" if beklenen == \"tek\" else \"Çift sayı\"\n        k.kontrol(r.hata is None and tek_cift(r.cikti) == beklenen, f\"{sayi} → “{yazi}”\",\n                  ipucu=r.hata or f\"Yazdığı: {r.cikti.strip()[:80]!r}\")\n\n\ndef bagis(cikti):\n    n = norm(cikti)\n    evet, hayir = \"yapabilir\" in n, \"yapamaz\" in n\n    return True if evet and not hayir else False if hayir and not evet else None\n\n\n@alistirma(5, \"Kan bağışı uygunluğu\", puan=15)\ndef a5(k):\n    durumlar = [\n        (\"30\", \"70\", True, \"\"), (\"17\", \"70\", False, \"yaş küçük\"),\n        (\"18\", \"50\", True, \"alt sınırlar dahil\"), (\"65\", \"50\", True, \"üst yaş sınırı dahil\"),\n        (\"66\", \"80\", False, \"yaş büyük\"), (\"30\", \"49\", False, \"kilo az\"),\n    ]\n    for yas, kilo, beklenen, not_ in durumlar:\n        r = k.calistir([((\"yas\", \"yaş\"), yas), ((\"kilo\", \"agirlik\", \"ağırlık\", \"kg\"), kilo)],\n                       etiket=f\"Yaş {yas}, kilo {kilo}\")\n        yazi = \"Bağış yapabilirsiniz.\" if beklenen else \"Bağış yapamazsınız.\"\n        k.kontrol(r.hata is None and bagis(r.cikti) is beklenen,\n                  f\"Yaş {yas}, kilo {kilo} → “{yazi}”\" + (f\" ({not_})\" if not_ else \"\"),\n                  ipucu=r.hata or f\"Yazdığı: {r.cikti.strip()[:80]!r}\")\n\n\n@alistirma(6, \"Çarpım tablosu ve geri sayım\", puan=15)\ndef a6(k):\n    r = k.calistir()\n    hatasiz(k, r)\n    tablo = {int(a): int(b) for a, b in re.findall(r\"7\\s*[xX×*]\\s*(\\d+)\\s*=\\s*(\\d+)\", r.cikti)}\n    k.kontrol(all(tablo.get(i) == 7 * i for i in range(1, 11)),\n              \"a) 7 x 1 = 7 … 7 x 10 = 70 eksiksiz\", agirlik=2,\n              ipucu=f\"Bulunan satırlar: {sorted(tablo)}\" if tablo else \"“7 x 1 = 7” biçiminde satır yok\")\n    k.kontrol(any(isinstance(d.iter, ast.Call) and getattr(d.iter.func, \"id\", \"\") == \"range\"\n                  for d in k.dugumler(ast.For)), \"a) for ve range kullanılmış\")\n    # b) tablo satırları dışındaki sayılar 10, 9, …, 1 sırasıyla gelmeli\n    kalan = re.sub(r\"7\\s*[xX×*]\\s*\\d+\\s*=\\s*\\d+\", \" \", r.cikti)\n    sira = [int(x) for x in re.findall(r\"(?<![\\d.])\\d+(?![\\d.])\", kalan)]\n    geri = list(range(10, 0, -1))\n    k.kontrol(any(sira[i:i + 10] == geri for i in range(len(sira))), \"b) 10'dan 1'e geri sayıyor\",\n              agirlik=2, ipucu=f\"Bulunan sayılar: {sira[:15]}\")\n    k.kontrol(k.kullaniyor(ast.While), \"b) while kullanılmış\")\n    k.kontrol(k.metin_var(r.cikti, \"Deney başladı\"), \"b) Sonda “Deney başladı!” yazıyor\")\n\n\n@alistirma(7, \"Hasta ateş listesi\", puan=15,\n           verilen=[\"sicakliklar = [36.6, 38.2, 37.0, 39.1, 36.9]\"])\ndef a7(k):\n    r = k.calistir()\n    hatasiz(k, r)\n    s = r.ns.get(\"sicakliklar\")\n    k.kontrol(isinstance(s, list) and len(s) == 6 and s[-1] == 39.0, \"Listeye 39.0 eklenmiş\",\n              ipucu=f\"sicakliklar = {s!r}\")\n    sayi = sayilar(r.cikti)\n    k.kontrol(any(abs(x - 37.8) < 0.01 for x in sayi), \"Ortalama (37.8) yazdırılıyor\",\n              ipucu=\"37.56 yazıyor: ortalama 39.0 eklenmeden hesaplanmış\"\n              if any(abs(x - 37.56) < 0.01 for x in sayi) else \"37.8 çıktıda yok\")\n    at = r.ns.get(\"atesli_hastalar\")\n    k.kontrol(isinstance(at, list) and at == [38.2, 39.1, 39.0], \"atesli_hastalar = [38.2, 39.1, 39.0]\",\n              ipucu=f\"atesli_hastalar = {at!r}\" if at is not None else \"atesli_hastalar adlı liste yok\")\n    k.kontrol(all(any(abs(x - v) < 1e-9 for x in sayi) for v in (38.2, 39.1, 39.0)),\n              \"Ateşli hastalar listesi yazdırılıyor\")\n    k.kontrol(k.kullaniyor(ast.For) or k.kullaniyor(ast.comprehension), \"for döngüsü kullanılmış\")\n    if not k.kullaniyor(ast.For) and k.kullaniyor(ast.comprehension):\n        k.bilgi(\"for döngüsü yerine liste üreteci (list comprehension) kullanılmış, kabul edildi.\")\n\n\ndef aromatik(cikti):\n    n = norm(cikti)\n    if \"degil\" in n:\n        return False\n    return True if \"aromatik\" in n else None\n\n\n@alistirma(8, \"Amino asit demeti\", puan=15)\ndef a8(k):\n    ilk = None\n    for harf, beklenen in ((\"W\", True), (\"Y\", True), (\"A\", False), (\"K\", False)):\n        r = k.calistir([harf])\n        ilk = ilk or r\n        yazi = \"Aromatik bir amino asit.\" if beklenen else \"Aromatik değil.\"\n        k.kontrol(r.hata is None and aromatik(r.cikti) is beklenen, f\"{harf} → “{yazi}”\",\n                  ipucu=r.hata or f\"Yazdığı: {r.cikti.strip()[:80]!r}\")\n    d = ilk.ns.get(\"aromatikler\")\n    k.kontrol(isinstance(d, tuple) and sorted(d) == [\"F\", \"W\", \"Y\"], \"aromatikler = (\\\"F\\\", \\\"W\\\", \\\"Y\\\") demeti\",\n              ipucu=f\"aromatikler = {d!r}\" + (\" (liste, demet değil)\" if isinstance(d, list) else \"\"))\n", "dosya": "https://colab.research.google.com/drive/16mgAkn0EKJv8qb_yDycotOOVygUfi0uB?usp=sharing", "teslim": "15 Aralık 2026 Salı", "ders": "1 Aralık Salı günü yaptığımız Biyoinformatikte Python Temelleri ve Veri Analizi dersinin ödevi"}]}</script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -804,9 +809,19 @@ function odevCiz() {
   $('#odevler').innerHTML = odevler.map(o => `<button type="button" class="odev" data-id="${esc(o.id)}" aria-pressed="${secili.id === o.id}">
     <b>${esc(o.kisa)} · ${esc(o.ad)}</b><span class="ac">${esc(o.aciklama)}</span><span class="sayi">${o.alistirmalar.length} alıştırma</span></button>`).join('');
 }
+function bilgiCiz() {
+  const o = secili, h = [];
+  if (o.ders) h.push(`<p>${esc(o.ders)}.</p>`);
+  const dl = [];
+  if (o.dosya) dl.push(`<dt>Ödev dosyası</dt><dd><a href="${esc(o.dosya)}" target="_blank" rel="noopener">${esc(o.dosya)}</a></dd>`);
+  if (o.teslim) dl.push(`<dt>Son teslim</dt><dd>${esc(o.teslim)}</dd>`);
+  if (dl.length) h.push(`<dl>${dl.join('')}</dl>`);
+  if (o.dosya) h.push('<p class="dikkat">Ödev dosyası için editör erişimi istemeyin. Dosya → Drive\'da bir kopya kaydet ile kendi kopyanızı oluşturup onun üzerinde çalışın.</p>');
+  $('#odevBilgi').innerHTML = h.join('');
+}
 $('#odevler').addEventListener('click', e => {
   const b = e.target.closest('.odev'); if (!b || mesgul) return;
-  secili = odevler.find(o => o.id === b.dataset.id); depo.koy('odev', secili.id); odevCiz();
+  secili = odevler.find(o => o.id === b.dataset.id); depo.koy('odev', secili.id); odevCiz(); bilgiCiz();
   $('#sonuc').hidden = true;
 });
 
@@ -836,60 +851,56 @@ $('#form').addEventListener('submit', async e => {
   if (isim.split(' ').length < 2) { durum('<span class="uyari">Adını ve soyadını birlikte yaz.</span>'); $('#isim').focus(); return; }
   if (!dosya) { durum('<span class="uyari">Önce .ipynb dosyanı seç.</span>'); return; }
   depo.koy('isim', isim);
-  mesgul = true; $('#gonder').disabled = true; sayacYaz('[*]', true);
+  mesgul = true; $('#gonder').disabled = true; sayacYaz('[*]', true); $('#sonuc').hidden = true;
   try {
-    let metin;
-    try { metin = await dosya.text(); JSON.parse(metin); }
-    catch { durum("<span class=\"uyari\">Bu dosya açılamadı. Colab'da Dosya → İndir → .ipynb indir ile indirdiğinden emin ol.</span>"); return; }
-    durum('Python hazırlanıyor… İlk seferde 10–20 saniye sürebilir.');
-    try { await testleriHazirla(); }
-    catch (err) { durum(`<span class="uyari">Python yüklenemedi (${esc(err.message)}). Sayfayı yenileyip tekrar dene.</span>`); baslat(); return; }
-    durum('Kodun çalıştırılıyor ve kontrol ediliyor…');
-    let s;
-    try { s = JSON.parse((await cagir({tur: 'puanla', ad: dosya.name, metin}, 60000)).json); }
-    catch (err) {
-      baslat();
-      durum(err.message === 'zaman'
-        ? '<span class="uyari">Kodun 60 saniyede bitmedi. Sonsuz döngü olabilir; kontrol edip tekrar dene.</span>'
-        : `<span class="uyari">Kontrol sırasında hata oldu: ${esc(err.message)}</span>`);
-      return;
+    // aynı dosya ve ödev zaten kontrol edildiyse yalnızca yeniden kaydet (ör. ad düzeltildi)
+    if (!(sonGonderim && sonGonderim.dosyaNesne === dosya && sonGonderim.odev === secili)) {
+      let metin;
+      try { metin = await dosya.text(); JSON.parse(metin); }
+      catch { durum("<span class=\"uyari\">Bu dosya açılamadı. Colab'da Dosya → İndir → .ipynb indir ile indirdiğinden emin ol.</span>"); return; }
+      durum('Python hazırlanıyor… İlk seferde 10–20 saniye sürebilir.');
+      try { await testleriHazirla(); }
+      catch (err) { durum(`<span class="uyari">Python yüklenemedi (${esc(err.message)}). Sayfayı yenileyip tekrar dene.</span>`); baslat(); return; }
+      durum('Kodun çalıştırılıyor ve kontrol ediliyor…');
+      let s;
+      try { s = JSON.parse((await cagir({tur: 'puanla', ad: dosya.name, metin}, 60000)).json); }
+      catch (err) {
+        baslat();
+        durum(err.message === 'zaman'
+          ? '<span class="uyari">Kodun 60 saniyede bitmedi. Sonsuz döngü olabilir; kontrol edip tekrar dene.</span>'
+          : `<span class="uyari">Kontrol sırasında hata oldu: ${esc(err.message)}</span>`);
+        return;
+      }
+      if (s.hata) { durum(`<span class="uyari">${esc(s.hata)}</span>`); return; }
+      if (s.alistirmalar.every(a => a.durum === 'yok')) {
+        durum(`<span class="uyari">Bu defterde ${esc(secili.kisa)} alıştırmaları bulunamadı. Doğru ödevi seçtiğinden ve alıştırma başlıklarını silmediğinden emin ol.</span>`);
+        return;
+      }
+      ++kosuSayisi;
+      sonGonderim = {sonuc: s, dosya: dosya.name, dosyaNesne: dosya, odev: secili};
     }
-    if (s.hata) { durum(`<span class="uyari">${esc(s.hata)}</span>`); return; }
-    if (s.alistirmalar.every(a => a.durum === 'yok')) {
-      durum(`<span class="uyari">Bu defterde ${esc(secili.kisa)} alıştırmaları bulunamadı. Doğru ödevi seçtiğinden ve alıştırma başlıklarını silmediğinden emin ol.</span>`);
-      return;
-    }
-    durum('');
-    sayacYaz(`[${++kosuSayisi}]`);
-    sonGonderim = {sonuc: s, dosya: dosya.name, odev: secili};
-    ciz(s, secili);
     await gonder();
   } finally { mesgul = false; $('#gonder').disabled = false; sayacYaz(); }
 });
 
+// Sonuç ancak kaydedildikten sonra gösterilir.
 async function gonder() {
   const g = sonGonderim; if (!g) return;
   const isim = $('#isim').value.trim().replace(/\s+/g, ' ');
-  kayit('', 'Sonucun kaydediliyor…');
+  durum('Sonucun kaydediliyor…');
+  const tekrar = ' Düzeltip “Kontrol et ve gönder”e tekrar bas; kodun yeniden çalıştırılmaz.';
   try {
     const r = await fetch(SUNUCU, {method: 'POST', body: JSON.stringify({islem: 'teslim', odev: g.odev.id, isim, dosya: g.dosya,
       alistirmalar: g.sonuc.alistirmalar.map(a => ({no: a.no, baslik: a.baslik, durum: a.durum, kod: a.kod,
         kontroller: a.kontroller.map(c => ({ok: c.ok, aciklama: c.aciklama, ipucu: c.ipucu})), bilgiler: a.bilgiler}))})});
     const j = await r.json();
-    if (j.ok) { kayit('ok', `Sonucun kaydedildi: <b>${esc(j.ogrenci)}</b>${j.deneme > 1 ? ` · ${j.deneme}. gönderimin` : ''}. Ekip de bu sonucu görüyor.`); return; }
-    if (j.hata === 'isim') kayit('hata', `${esc(j.mesaj)} Yukarıdaki adı düzeltip tekrar gönder; kodun yeniden çalıştırılmaz.`, true);
-    else if (j.hata === 'bekle') kayit('hata', esc(j.mesaj), true);
-    else kayit('hata', 'Sonucun kaydedilemedi: ' + esc(j.hata), true);
+    if (j.ok) { durum(''); ciz(g.sonuc, g.odev, j.ogrenci); return; }
+    if (j.hata === 'isim') durum(`<span class="uyari">${esc(j.mesaj)}${tekrar}</span>`);
+    else if (j.hata === 'bekle') durum(`<span class="uyari">${esc(j.mesaj)}</span>`);
+    else durum(`<span class="uyari">Sonucun kaydedilemedi: ${esc(j.hata)}</span>`);
   } catch (err) {
-    kayit('hata', 'Sonucun kaydedilemedi (bağlantı sorunu). İnternetini kontrol edip tekrar gönder.', true);
+    durum('<span class="uyari">Sonucun kaydedilemedi (bağlantı sorunu). İnternetini kontrol edip tekrar gönder.</span>');
   }
-}
-
-function kayit(tur, html, tekrar) {
-  const k = $('#kayit'); if (!k) return;
-  k.className = 'kayit ' + tur;
-  k.innerHTML = html + (tekrar ? '<div class="satir"><button type="button" class="ana" id="tekrarGonder">Tekrar gönder</button></div>' : '');
-  if (tekrar) $('#tekrarGonder').onclick = async () => { $('#tekrarGonder').disabled = true; await gonder(); };
 }
 
 function transkript(t) {
@@ -914,7 +925,7 @@ function alisKart(x, acik) {
   return `<details class="alis" id="a-${esc(x.no)}"${acik ? ' open' : ''}><summary><span class="et">[A${esc(x.no)}]</span><h3>${esc(x.baslik)}</h3>${notSay}<span class="d ${x.durum}">${IKON[x.durum]}${ETIKET[x.durum]}</span>${OK_SAG}</summary><div class="ic">${c.join('')}</div></details>`;
 }
 
-function ciz(s, odev) {
+function ciz(s, odev, ogrenci) {
   const a = s.alistirmalar, n = a.length;
   const say = d => a.filter(x => x.durum === d).length;
   const dogru = say('tam');
@@ -928,7 +939,7 @@ function ciz(s, odev) {
     <p class="dim">${diger || (dogru === n ? 'Hepsi doğru, tebrikler' : '')}</p></div>
     <ol class="serit-a" aria-label="Alıştırmalar">${a.map(x => `<li><a class="${x.durum}" href="#a-${esc(x.no)}" title="${esc(x.baslik)}: ${ETIKET[x.durum]}"><span class="et">[A${esc(x.no)}]</span>${IKON[x.durum] || `<span class="y">${x.durum === 'bos' ? 'boş' : '–'}</span>`}</a></li>`).join('')}</ol>
     ${uyarilar.length ? `<div class="uyarilar">${uyarilar.map(u => `<p>${esc(u)}</p>`).join('')}</div>` : ''}
-    <div id="kayit" class="kayit" role="status"></div></div>`];
+    <p class="kayit ok">Kaydedildi: <b>${esc(ogrenci)}</b></p></div>`];
   if (duzelt.length) h.push(`<div class="grup"><h2>Düzeltmen gerekenler</h2>${duzelt.map(x => alisKart(x, true)).join('')}</div>`);
   if (tamam.length) h.push(`<div class="grup"><h2>Doğru olanlar</h2>${tamam.map(x => alisKart(x, false)).join('')}</div>`);
   const sonuc = $('#sonuc');
@@ -938,10 +949,11 @@ function ciz(s, odev) {
 }
 
 function pyDurumYaz(t, sinif) { $('#pyDurum').innerHTML = `<i class="nokta ${sinif || ''}"></i>${t}`; }
-function sayacYaz(t, calisiyor) { $('#gonderYazi').textContent = calisiyor ? 'Kontrol ediliyor…' : kosuSayisi ? 'Tekrar kontrol et ve gönder' : 'Kontrol et ve gönder'; }
+function sayacYaz(t, calisiyor) { $('#gonderYazi').textContent = calisiyor ? 'Kontrol ediliyor…' : 'Kontrol et ve gönder'; }
 let kosuSayisi = 0;
 
 odevCiz();
+bilgiCiz();
 baslat();
 }
 
