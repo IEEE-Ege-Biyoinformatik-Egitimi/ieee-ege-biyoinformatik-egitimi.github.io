@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Ödev Değerlendirme · Biyoinformatik Uygulamaları Eğitimi</title>
+<title>Ödev Teslimi · Biyoinformatik Uygulamaları Eğitimi</title>
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
@@ -138,10 +138,46 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px}
 footer .kap{display:grid;gap:12px;justify-items:start}footer img{width:min(560px,100%)}
 footer p{font-size:14px;color:var(--dim)}
 footer .imza{font-size:15px;color:var(--ink)}
+footer .imza a{color:inherit;text-decoration:none}footer .imza a:hover{color:var(--blue);text-decoration:underline}
 
 @media(max-width:760px){#ozet{grid-template-columns:minmax(0,1fr)}#birak{grid-template-columns:minmax(0,1fr)}#birak img{display:none}.ust .rol{display:none}}
 @media(max-width:600px){body{font-size:16px}table{font-size:14px}.cubuk{grid-template-columns:2.4em minmax(0,1fr) 3em}.cubuk .bas{display:none}.rakam{padding:10px}.odev{min-width:0;width:100%;max-width:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* öğrenci sayfası */
+main{padding:36px 0 56px}
+.duzen{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:clamp(20px,4vw,48px);align-items:start}
+.duzen>img{width:220px;margin-top:8px}
+.teslim{display:grid;gap:16px;max-width:620px}
+.alan{display:grid;gap:6px}.alan>span{font-weight:600}
+input[type=text]{font:17px "Source Sans 3",sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line2);border-radius:6px;min-height:46px;padding:0 14px;width:100%}
+#dosyaKutu{border:2px dashed var(--line2);border-radius:10px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;transition:border-color .15s,background .15s}
+#dosyaKutu.ust{border-color:var(--blue);background:var(--blue-bg)}
+#dosyaAd{color:var(--dim);overflow-wrap:anywhere}#dosyaAd.secili{color:var(--ink);font-weight:600}
+.gonder{justify-self:start;min-width:220px}
+.yardim{margin:0;padding-left:1.3em;color:var(--dim)}.yardim li{margin:3px 0}
+.gizlilik{font-size:14px;color:var(--dim)}
+#durum{min-height:26px;color:var(--dim)}
+#sonuc{border-top:1px solid var(--line);margin-top:34px;padding-top:28px}
+.sonuc-bas{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;margin-bottom:10px}
+.skor{font-size:clamp(40px,6vw,56px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.skor small{font-size:.45em;font-weight:400;color:var(--dim)}
+.kayit{margin:8px 0 22px;padding:10px 14px;border-radius:6px;background:var(--soft);border:1px solid var(--line)}
+.kayit.ok{background:var(--blue-bg);border-color:#b7d3e6}.kayit.hata{background:var(--red-bg);border-color:#f3b8b1;color:var(--red)}
+.kayit .satir{margin-top:8px}
+.uyarilar p{color:var(--amb);background:var(--amb-bg);border-radius:6px;padding:8px 12px;margin:0 0 8px}
+.liste{display:grid;gap:10px}
+.kart{border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.kart>summary{list-style:none;display:flex;gap:12px;align-items:center;cursor:pointer;min-height:32px;color:var(--ink);font-weight:600;font-size:17px}
+.kart>summary::-webkit-details-marker{display:none}
+.kart>summary::after{content:"▸";margin-left:auto;color:var(--dim)}.kart[open]>summary::after{content:"▾"}
+.kart .ic{padding-top:10px}
+.d{display:inline-grid;place-items:center;min-width:7.2em;height:28px;padding:0 10px;border-radius:4px;font-size:15px;font-weight:600;white-space:nowrap;border:1px solid transparent}
+.d.tam{background:var(--blue);color:#fff}.d.kismi{background:var(--amb-bg);color:var(--amb);border-color:#f2c88f}
+.d.sifir,.d.hata{background:var(--red-bg);color:var(--red);border-color:#f3b8b1}
+.d.bos,.d.yok{border:1px dashed var(--line2);color:var(--dim);font-weight:400}
+.notlar-b p{font-size:15px;color:var(--mor);margin:4px 0}
+@media(max-width:760px){.duzen{grid-template-columns:minmax(0,1fr)}.duzen>img{display:none}.gonder{width:100%}}
 </style>
 </head>
 <body>
@@ -149,84 +185,50 @@ footer .imza{font-size:15px;color:var(--ink)}
   <div class="kap">
     <img src="img/logo.webp" alt="Biyoinformatik Uygulamaları Eğitimi Sertifika Programı logosu" width="54" height="54">
     <div class="ad"><b>Biyoinformatik Uygulamaları Eğitimi</b><span>Sertifika Programı 2026–2027 · IEEE Ege Üniversitesi Öğrenci Kolu</span></div>
-    <span class="rol">Değerlendirme paneli</span>
+    <span class="rol">Ödev teslimi</span>
   </div>
 </header>
 <div class="serit" aria-hidden="true"></div>
 
-<section id="kapi">
-  <form id="kapiForm" autocomplete="on">
-    <img src="img/logo.webp" alt="" width="132" height="132">
-    <div><h1 style="font-size:26px">Değerlendirme paneli</h1><p class="dim">Bu sayfa değerlendirme ekibi içindir. Devam etmek için ekip parolasını girin.</p></div>
-    <input type="text" name="username" value="degerlendirme" autocomplete="username" hidden>
-    <input type="password" id="parola" autocomplete="current-password" aria-label="Ekip parolası" placeholder="Ekip parolası" required>
-    <label class="secim" style="justify-content:center"><input type="checkbox" id="hatirla" checked> Bu tarayıcıda hatırla</label>
-    <button class="ana" type="submit">Giriş</button>
-    <p id="kapiHata" role="alert"></p>
-  </form>
-</section>
-
-<main id="uygulama" hidden>
+<main>
   <div class="kap">
-    <div class="giris">
-      <h1>Ödev değerlendirme</h1>
-      <p class="dim">Google Form'a yüklenen Colab defterleri (.ipynb) seçilen ödevin testleriyle bu tarayıcıda otomatik puanlanır. Her alıştırmanın puanını gerekçesiyle elle değiştirebilirsiniz.</p>
-      <p class="dim" id="kayitBilgi"></p>
-    </div>
-
-    <div class="adim">
-      <span class="no">1</span>
-      <div><h2>Ödevi seçin</h2><div id="odevler" role="group" aria-label="Ödevler"></div></div>
-    </div>
-
-    <div class="adim">
-      <span class="no">2</span>
+    <div class="duzen">
       <div>
-        <h2>Defterleri getirin</h2>
-        <div id="formdan" hidden>
-          <div class="satir"><button type="button" class="ana" id="getir">Formdaki defterleri getir</button><span id="baglanti" class="dim kucuk"></span></div>
-          <p class="dim kucuk">Yeni teslimler geldikçe yeniden basın; önceden puanlananlar tekrar indirilmez.</p>
+        <div class="giris">
+          <h1>Ödevini gönder</h1>
+          <p class="dim">Defterini yükle; kodun burada çalıştırılır ve hangi alıştırmaların doğru olduğunu hemen görürsün. Hatalarını düzeltip istediğin kadar tekrar gönderebilirsin, en son gönderdiğin geçerli olur.</p>
         </div>
-        <div id="birak">
-          <div>
-            <p><b id="birakBaslik">Drive'dan indirilen .zip dosyasını ya da .ipynb dosyalarını buraya sürükleyin.</b></p>
-            <ol>
-              <li>Drive'da formun yükleme klasörünü açın.</li>
-              <li>Klasöre sağ tıklayıp <b>İndir</b>'i seçin; Drive bir .zip verir.</li>
-              <li>O dosyayı buraya bırakın ya da aşağıdan seçin.</li>
+
+        <div class="adim">
+          <span class="no">1</span>
+          <div><h2>Ödevi seç</h2><div id="odevler" role="group" aria-label="Ödevler"></div></div>
+        </div>
+
+        <div class="adim">
+          <span class="no">2</span>
+          <form id="form" class="teslim" novalidate>
+            <h2 style="margin:0">Defterini yükle</h2>
+            <ol class="yardim">
+              <li>Colab'da tüm hücreleri çalıştır (Çalışma zamanı → Tümünü çalıştır).</li>
+              <li>Dosya → İndir → <b>.ipynb indir</b>.</li>
+              <li>İnen dosyayı aşağıya bırak ya da seç.</li>
             </ol>
-            <div class="satir">
-              <label class="btn ana">Dosya seç<input type="file" id="dosyaSec" multiple accept=".ipynb,.zip"></label>
-              <label class="btn">Klasör seç<input type="file" id="klasorSec" webkitdirectory multiple></label>
+            <label class="alan"><span>Adın ve soyadın</span>
+              <input type="text" id="isim" autocomplete="name" placeholder="Programa kayıt olduğun şekliyle" required maxlength="80"></label>
+            <div id="dosyaKutu">
+              <label class="btn">Dosya seç<input type="file" id="dosya" accept=".ipynb"></label>
+              <span id="dosyaAd">ya da .ipynb dosyasını buraya sürükle</span>
             </div>
-          </div>
-          <img src="img/maskot.webp" alt="" width="190" height="190">
+            <button type="submit" class="ana gonder" id="gonder">Kontrol et ve gönder</button>
+            <div id="durum" role="status" aria-live="polite"></div>
+            <p class="gizlilik">Gönderdiğin ad, sonuçların ve kodun yalnızca eğitim ekibi tarafından görülür. Defter dosyanın kendisi saklanmaz.</p>
+          </form>
         </div>
-        <div id="durum" role="status" aria-live="polite"></div>
       </div>
+      <img src="img/maskot.webp" alt="" width="220" height="220">
     </div>
 
-    <section id="sonuc" hidden>
-      <div id="ozet"></div>
-      <div class="arac">
-        <div class="satir" style="flex:1 1 320px">
-          <input type="search" id="ara" class="ara" placeholder="Öğrenci ara" aria-label="Öğrenci ara">
-          <label class="secim"><input type="checkbox" id="sorunlu"> Yalnızca elle bakılacaklar</label>
-        </div>
-        <div class="satir">
-          <button type="button" id="csv">Excel için indir (.csv)</button>
-          <button type="button" id="kopyala">Tabloyu kopyala</button>
-          <button type="button" id="temizle">Temizle</button>
-        </div>
-      </div>
-      <div class="scroll"><table id="tablo"></table></div>
-      <div class="lejant">
-        <span><span class="k tam">10</span> tam puan</span><span><span class="k kismi">5</span> kısmi puan</span>
-        <span><span class="k sifir">0</span> çalışmadı ya da yanlış</span><span><span class="k bos">boş</span> cevap yok</span>
-        <span><span class="k hata">!</span> puanlanamadı, elle bakın</span>
-        <span><span class="k kismi elle">8</span> elle değiştirildi (mor çizgi)</span>
-      </div>
-    </section>
+    <section id="sonuc" hidden aria-live="polite"></section>
   </div>
 </main>
 
@@ -234,25 +236,22 @@ footer .imza{font-size:15px;color:var(--ink)}
   <div class="kap">
     <img src="img/banner.webp" alt="IEEE, Ege University IEEE Student Branch, IEEE EMBS ve IEEE Computer Society" width="1200" height="302" loading="lazy">
     <p>IEEE Ege Üniversitesi Öğrenci Kolu · EMBS ve Computer Society ortak eğitimi</p>
-    <p class="imza">Created by Melih Çimen with <span role="img" aria-label="sevgi">❤️</span></p>
+    <p class="imza"><a href="https://github.com/melihcimen" target="_blank" rel="noopener">Made with <span role="img" aria-label="sevgi">❤️</span> by Mel in Izmir</a></p>
   </div>
 </footer>
-
-<div id="panel" aria-hidden="true">
-  <div class="perde"></div>
-  <div class="kutu" role="dialog" aria-modal="true" aria-labelledby="pBaslik" tabindex="-1"></div>
-</div>
 
 <script type="text/plain" id="py-grader"># Ödev puanlayıcı çekirdeği. Tarayıcıda (Pyodide) ve normal Python'da aynı şekilde çalışır.
 # Bir ödevin testleri ayrı bir dosyada @alistirma(...) ile tanımlanır (bkz. odevler/).
 import ast
 import builtins
+import difflib
 import io
 import json
 import re
 import sys
 import time
 import traceback
+import types
 import unicodedata
 
 ODEV_ADI = "Ödev"
@@ -338,6 +337,52 @@ class _Yazici(io.TextIOBase):
         return len(s)
 
 
+_YOK = object()
+
+
+def _yalin(ad):
+    return norm(ad).replace("_", "").replace(" ", "")
+
+
+class EsnekAlan(dict):
+    """Öğrencinin değişkenleri. Testin aradığı ad yoksa büyük/küçük harf, Türkçe karakter ya da bir iki harf
+    farkıyla yazılmış değişkeni bulur ve bunu not eder (cevap yine de kabul edilir)."""
+
+    def __init__(self, *a):
+        super().__init__(*a)
+        self.notlar = []
+
+    def _bul(self, ad):
+        adaylar = [k for k, v in dict.items(self) if isinstance(k, str) and not k.startswith("__")
+                   and not isinstance(v, (types.ModuleType, types.FunctionType, types.BuiltinFunctionType, type))]
+        y = _yalin(ad)
+        for k in adaylar:
+            if _yalin(k) == y:
+                return k
+        # yazım hatası: ilk üç harf aynı ve benzerlik yüksek (g_sayisi / c_sayisi gibi farklı adları karıştırmaz)
+        uygun = [(difflib.SequenceMatcher(None, _yalin(k), y).ratio(), k) for k in adaylar
+                 if len(y) >= 4 and _yalin(k)[:3] == y[:3]]
+        uygun = [u for u in uygun if u[0] >= 0.8]
+        return max(uygun)[1] if uygun else None
+
+    def get(self, ad, varsayilan=None):
+        if dict.__contains__(self, ad):
+            return dict.__getitem__(self, ad)
+        k = self._bul(ad) if isinstance(ad, str) else None
+        if k is None:
+            return varsayilan
+        not_ = f"Değişkenin adı “{ad}” olmalıydı, kodda “{k}” yazılmış (yine de kabul edildi)."
+        if not_ not in self.notlar:
+            self.notlar.append(not_)
+        return dict.__getitem__(self, k)
+
+    def __missing__(self, ad):
+        v = self.get(ad, _YOK)
+        if v is _YOK:
+            raise KeyError(ad)
+        return v
+
+
 class Kosu:
     """Öğrenci kodunun bir kez çalıştırılması: çıktı, değişkenler, hata."""
 
@@ -347,7 +392,7 @@ class Kosu:
         self.kullanilan = [False] * len(self.girdiler)
         self.transkript = []      # [tür, metin]: out | prompt | in | err
         self.cikti = ""           # yalnızca print / görüntülenen değerler (input soruları hariç)
-        self.ns = {}
+        self.ns = EsnekAlan()
         self.hata = None
         self.girdi_sayisi = 0
         self._boyut = 0
@@ -441,9 +486,55 @@ def _calistir(kod, kosu):
     finally:
         sys.settrace(None)
         sys.stdout, sys.stderr, time.sleep = eski
+        kosu.ns = EsnekAlan(kosu.ns)
 
 
-def _hata_metni(e):
+def _aciklama(e, ns):
+    """Sık yapılan hatalar için öğrenciye Türkçe açıklama."""
+    if isinstance(e, NameError) and not isinstance(e, UnboundLocalError):
+        m = re.search(r"'(.+?)'", str(e))
+        ad = getattr(e, "name", None) or (m.group(1) if m else "")
+        if not ad:
+            return ""
+        adaylar = [k for k in builtins.__dict__ if not k.startswith("_")] + \
+                  [k for k in (ns or {}) if isinstance(k, str) and not k.startswith("__")]
+        for k in adaylar:
+            if k != ad and _yalin(k) == _yalin(ad):
+                return f"“{ad}” diye bir şey tanımlı değil. Python büyük/küçük harfe duyarlıdır: “{k}” yazmalısın."
+        yakin = difflib.get_close_matches(ad, adaylar, n=1, cutoff=0.75)
+        if yakin:
+            return f"“{ad}” diye bir şey tanımlı değil. “{yakin[0]}” mi yazmak istedin?"
+        return (f"“{ad}” tanımlı değil: bu adı kullanmadan önce ona bir değer vermelisin "
+                f"(metin yazmak istediysen tırnak unutulmuş olabilir).")
+    if isinstance(e, AttributeError):
+        ad, nesne = getattr(e, "name", None), getattr(e, "obj", None)
+        if ad and nesne is not None:
+            yakin = [k for k in dir(nesne) if not k.startswith("_") and k.lower() == ad.lower()] or \
+                difflib.get_close_matches(ad, [k for k in dir(nesne) if not k.startswith("_")], n=1, cutoff=0.75)
+            if yakin:
+                return f"“.{ad}” diye bir işlem yok. “.{yakin[0]}” mi yazmak istedin? (büyük/küçük harfe dikkat)"
+        return ""
+    if isinstance(e, IndentationError):
+        return "Girinti hatası: if, for, while gibi “:” ile biten satırların altındaki satırlar içeriden (4 boşluk) başlamalı."
+    if isinstance(e, SyntaxError):
+        return "Yazım (sözdizimi) hatası: eksik ya da fazla parantez, tırnak veya “:” olabilir."
+    metin = str(e)
+    if isinstance(e, TypeError) and ("str" in metin and ("concatenate" in metin or "operand" in metin)):
+        return "Metin (str) ile sayıyı doğrudan birleştiremezsin: sayıyı str() ile metne ya da metni int()/float() ile sayıya çevir."
+    if isinstance(e, TypeError) and "not all arguments converted during string formatting" in metin:
+        return "Metin üzerinde % işlemi yapılıyor: input() metin verir, sayı gibi kullanmak için int() ile çevir."
+    if isinstance(e, TypeError) and "not supported between instances of 'str'" in metin:
+        return "Metni sayıyla karşılaştıramazsın: input() metin verir, int() ya da float() ile sayıya çevir."
+    if isinstance(e, ValueError) and "invalid literal for int()" in metin:
+        return "int() bu değeri tam sayıya çeviremedi (ondalıklı sayı için float() kullanılır)."
+    if isinstance(e, ZeroDivisionError):
+        return "Sıfıra bölme yapılıyor."
+    if isinstance(e, IndexError):
+        return "Listede olmayan bir sıraya erişilmeye çalışılıyor (sıra numaraları 0'dan başlar)."
+    return ""
+
+
+def _hata_metni(e, ns=None):
     if isinstance(e, (ZamanAsimi, GirdiBitti)):
         return str(e)
     if isinstance(e, SystemExit):
@@ -457,7 +548,13 @@ def _hata_metni(e):
     if isinstance(e, SyntaxError):
         satir = e.lineno
     metin = "".join(traceback.format_exception_only(type(e), e)).strip().splitlines()[-1]
-    return f"{metin} ({satir}. satır)" if satir else metin
+    metin = re.sub(r"\.? Did you mean: .*$", "", metin)
+    metin = f"{metin} ({satir}. satır)" if satir else metin
+    try:
+        ek = _aciklama(e, ns)
+    except Exception:
+        ek = ""
+    return f"{metin}. {ek}" if ek else metin
 
 
 # ---------- bir alıştırmanın kontrolü ----------
@@ -483,7 +580,7 @@ class Kontrol:
         try:
             _calistir(self.kod, kosu)
         except BaseException as e:   # öğrencinin her türlü hatası yakalanır
-            kosu.hata = _hata_metni(e)
+            kosu.hata = _hata_metni(e, kosu.ns)
             kosu._boyut = 0
             kosu._yaz("err", kosu.hata)
         self.kosular.append(kosu)
@@ -496,7 +593,31 @@ class Kontrol:
         return ok
 
     def bilgi(self, metin):
-        self.bilgiler.append(metin)
+        if metin not in self.bilgiler:
+            self.bilgiler.append(metin)
+
+    def metin_var(self, metin, aranan, esik=0.85):
+        """aranan ifade çıktıda var mı? Büyük/küçük harf, Türkçe karakter, noktalama ve küçük yazım
+        farklarını (ör. “Deny başladı”) kabul eder; yazım farkını not eder."""
+        sade = lambda x: re.sub(r"\s+", " ", re.sub(r"[^\w\s]", " ", norm(x))).strip()
+        m, a = sade(metin), sade(aranan)
+        if not a or re.search(r"(?<!\w)" + re.escape(a) + r"(?!\w)", m):
+            return True
+        kelimeler, n = m.split(), len(a.split())
+        en = (0, "")
+        for boy in {max(1, n - 1), n, n + 1}:
+            for i in range(len(kelimeler) - boy + 1):
+                parca = " ".join(kelimeler[i:i + boy])
+                en = max(en, (difflib.SequenceMatcher(None, parca, a).ratio(), parca))
+        if en[0] >= esik:
+            self.bilgi(f"“{aranan}” yazımında küçük bir fark var (“{en[1]}”), kabul edildi.")
+            return True
+        return False
+
+    def notlari_topla(self):
+        for kosu in self.kosular:
+            for n in getattr(kosu.ns, "notlar", ()):
+                self.bilgi(n)
 
     # sık kullanılan sorular
     def dugumler(self, tur):
@@ -606,6 +727,7 @@ def puanla(dosya, metin):
         else:
             try:
                 a["f"](k)
+                k.notlari_topla()
             except Exception as e:
                 kayit["durum"] = "hata"
                 k.bilgi("Puanlayıcı bu cevabı değerlendiremedi, elle bakın: " + _hata_metni(e))
@@ -632,144 +754,21 @@ def ozet():
     return json.dumps(dict(odev=ODEV_ADI, alistirmalar=[
         dict(no=a["no"], baslik=a["baslik"], puan=a["puan"]) for a in ALISTIRMALAR]), ensure_ascii=False)
 </script>
-<script type="application/json" id="sifreli">{"tuz": "Wl8aBMkNRO9JvCyTfjyqAg==", "iv": "xfFW6gZmGuGJnNfh", "tur": 250000, "veri": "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"}</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script type="application/json" id="veri">{"sunucu": "https://script.google.com/macros/s/AKfycbzgpBCVkK62h_FrnTuDgKSwbbH4FWcX6kVIj1kbE-5vnPLYbVN0EJLk06Id7qdLfuJd/exec", "odevler": [{"id": "odev01", "kisa": "Ödev 1", "ad": "Python temelleri", "aciklama": "print, değişkenler, input, koşullar, döngüler, liste ve demet", "alistirmalar": [{"no": "1", "baslik": "Kendinizi tanıtın"}, {"no": "2", "baslik": "Değişkenlerle hesaplama"}, {"no": "3", "baslik": "Sevdiğiniz gen"}, {"no": "4", "baslik": "Tek mi, çift mi?"}, {"no": "5", "baslik": "Kan bağışı uygunluğu"}, {"no": "6", "baslik": "Çarpım tablosu ve geri sayım"}, {"no": "7", "baslik": "Hasta ateş listesi"}, {"no": "8", "baslik": "Amino asit demeti"}], "kaynak": "# Ödev 1 (Colab: 1_Aralik_Odev.ipynb, Drive id 16mgAkn0EKJv8qb_yDycotOOVygUfi0uB) için testler.\n# Her alıştırma: k.calistir(...) ile öğrenci kodunu çalıştır, k.kontrol(koşul, açıklama) ile puanlanan\n# maddeleri ekle. Alıştırmanın puanı, geçen maddelerin ağırlığı oranında verilir.\nimport ast\nimport re\nfrom grader import alistirma, norm, sayilar\n\nODEV_KISA = \"Ödev 1\"\nODEV_ADI = \"Python temelleri\"\nODEV_ACIKLAMA = \"print, değişkenler, input, koşullar, döngüler, liste ve demet\"\n\n\ndef hatasiz(k, r):\n    return k.kontrol(r.hata is None, \"Kod hatasız çalışıyor\", ipucu=r.hata)\n\n\n@alistirma(1, \"Kendinizi tanıtın\", puan=10)\ndef a1(k):\n    r = k.calistir()\n    hatasiz(k, r)\n    k.kontrol(k.cagri_sayisi(\"print\") >= 2, \"İki ayrı print satırı var\",\n              ipucu=f\"{k.cagri_sayisi('print')} print bulundu\")\n    satirlar = [s for s in r.cikti.splitlines() if s.strip()]\n    k.kontrol(len(satirlar) >= 2, \"Ekrana iki satır yazıyor\", ipucu=f\"{len(satirlar)} satır yazdı\")\n\n\n@alistirma(2, \"Değişkenlerle hesaplama\", puan=10)\ndef a2(k):\n    r = k.calistir()\n    hatasiz(k, r)\n    ns = r.ns\n    k.kontrol(ns.get(\"g_sayisi\") == 12 and ns.get(\"c_sayisi\") == 8,\n              \"g_sayisi = 12 ve c_sayisi = 8\",\n              ipucu=f\"g_sayisi={ns.get('g_sayisi', 'yok')!r}, c_sayisi={ns.get('c_sayisi', 'yok')!r}\")\n    k.kontrol(ns.get(\"gc_toplam\") == 20, \"gc_toplam = 20\",\n              ipucu=f\"gc_toplam={ns.get('gc_toplam', 'yok')!r}\")\n    k.kontrol(20 in sayilar(r.cikti), \"Toplam (20) ekrana yazdırılıyor\")\n\n\n@alistirma(3, \"Sevdiğiniz gen\", puan=10)\ndef a3(k):\n    for gen in (\"BRCA1\", \"TP53\"):\n        r = k.calistir([gen])\n        k.kontrol(r.girdi_sayisi >= 1 and r.hata is None,\n                  f\"{gen} girilince input() ile alıp hatasız çalışıyor\",\n                  ipucu=r.hata or \"input() çağrılmadı\")\n        k.kontrol(norm(gen) in norm(r.cikti) and k.metin_var(r.cikti, \"En sevdiğin gen\"),\n                  f\"“En sevdiğin gen: {gen}” yazıyor\", ipucu=f\"Yazdığı: {r.cikti.strip()[:80]!r}\")\n    if not k.kullaniyor(ast.JoinedStr):\n        k.bilgi(\"f-string kullanılmamış (sorun değil, ama f\\\"...{gen}\\\" yazımı daha pratik).\")\n\n\ndef tek_cift(cikti):\n    n = norm(cikti)\n    tek, cift = bool(re.search(r\"\\btek\\b\", n)), bool(re.search(r\"\\bcift\\b\", n))\n    return \"tek\" if tek and not cift else \"cift\" if cift and not tek else None\n\n\n@alistirma(4, \"Tek mi, çift mi?\", puan=10)\ndef a4(k):\n    for sayi, beklenen in ((\"7\", \"tek\"), (\"10\", \"cift\"), (\"0\", \"cift\"), (\"-3\", \"tek\")):\n        r = k.calistir([sayi])\n        yazi = \"Tek sayı\" if beklenen == \"tek\" else \"Çift sayı\"\n        k.kontrol(r.hata is None and tek_cift(r.cikti) == beklenen, f\"{sayi} → “{yazi}”\",\n                  ipucu=r.hata or f\"Yazdığı: {r.cikti.strip()[:80]!r}\")\n\n\ndef bagis(cikti):\n    n = norm(cikti)\n    evet, hayir = \"yapabilir\" in n, \"yapamaz\" in n\n    return True if evet and not hayir else False if hayir and not evet else None\n\n\n@alistirma(5, \"Kan bağışı uygunluğu\", puan=15)\ndef a5(k):\n    durumlar = [\n        (\"30\", \"70\", True, \"\"), (\"17\", \"70\", False, \"yaş küçük\"),\n        (\"18\", \"50\", True, \"alt sınırlar dahil\"), (\"65\", \"50\", True, \"üst yaş sınırı dahil\"),\n        (\"66\", \"80\", False, \"yaş büyük\"), (\"30\", \"49\", False, \"kilo az\"),\n    ]\n    for yas, kilo, beklenen, not_ in durumlar:\n        r = k.calistir([((\"yas\", \"yaş\"), yas), ((\"kilo\", \"agirlik\", \"ağırlık\", \"kg\"), kilo)],\n                       etiket=f\"Yaş {yas}, kilo {kilo}\")\n        yazi = \"Bağış yapabilirsiniz.\" if beklenen else \"Bağış yapamazsınız.\"\n        k.kontrol(r.hata is None and bagis(r.cikti) is beklenen,\n                  f\"Yaş {yas}, kilo {kilo} → “{yazi}”\" + (f\" ({not_})\" if not_ else \"\"),\n                  ipucu=r.hata or f\"Yazdığı: {r.cikti.strip()[:80]!r}\")\n\n\n@alistirma(6, \"Çarpım tablosu ve geri sayım\", puan=15)\ndef a6(k):\n    r = k.calistir()\n    hatasiz(k, r)\n    tablo = {int(a): int(b) for a, b in re.findall(r\"7\\s*[xX×*]\\s*(\\d+)\\s*=\\s*(\\d+)\", r.cikti)}\n    k.kontrol(all(tablo.get(i) == 7 * i for i in range(1, 11)),\n              \"a) 7 x 1 = 7 … 7 x 10 = 70 eksiksiz\", agirlik=2,\n              ipucu=f\"Bulunan satırlar: {sorted(tablo)}\" if tablo else \"“7 x 1 = 7” biçiminde satır yok\")\n    k.kontrol(any(isinstance(d.iter, ast.Call) and getattr(d.iter.func, \"id\", \"\") == \"range\"\n                  for d in k.dugumler(ast.For)), \"a) for ve range kullanılmış\")\n    # b) tablo satırları dışındaki sayılar 10, 9, …, 1 sırasıyla gelmeli\n    kalan = re.sub(r\"7\\s*[xX×*]\\s*\\d+\\s*=\\s*\\d+\", \" \", r.cikti)\n    sira = [int(x) for x in re.findall(r\"(?<![\\d.])\\d+(?![\\d.])\", kalan)]\n    geri = list(range(10, 0, -1))\n    k.kontrol(any(sira[i:i + 10] == geri for i in range(len(sira))), \"b) 10'dan 1'e geri sayıyor\",\n              agirlik=2, ipucu=f\"Bulunan sayılar: {sira[:15]}\")\n    k.kontrol(k.kullaniyor(ast.While), \"b) while kullanılmış\")\n    k.kontrol(k.metin_var(r.cikti, \"Deney başladı\"), \"b) Sonda “Deney başladı!” yazıyor\")\n\n\n@alistirma(7, \"Hasta ateş listesi\", puan=15,\n           verilen=[\"sicakliklar = [36.6, 38.2, 37.0, 39.1, 36.9]\"])\ndef a7(k):\n    r = k.calistir()\n    hatasiz(k, r)\n    s = r.ns.get(\"sicakliklar\")\n    k.kontrol(isinstance(s, list) and len(s) == 6 and s[-1] == 39.0, \"Listeye 39.0 eklenmiş\",\n              ipucu=f\"sicakliklar = {s!r}\")\n    sayi = sayilar(r.cikti)\n    k.kontrol(any(abs(x - 37.8) < 0.01 for x in sayi), \"Ortalama (37.8) yazdırılıyor\",\n              ipucu=\"37.56 yazıyor: ortalama 39.0 eklenmeden hesaplanmış\"\n              if any(abs(x - 37.56) < 0.01 for x in sayi) else \"37.8 çıktıda yok\")\n    at = r.ns.get(\"atesli_hastalar\")\n    k.kontrol(isinstance(at, list) and at == [38.2, 39.1, 39.0], \"atesli_hastalar = [38.2, 39.1, 39.0]\",\n              ipucu=f\"atesli_hastalar = {at!r}\" if at is not None else \"atesli_hastalar adlı liste yok\")\n    k.kontrol(all(any(abs(x - v) < 1e-9 for x in sayi) for v in (38.2, 39.1, 39.0)),\n              \"Ateşli hastalar listesi yazdırılıyor\")\n    k.kontrol(k.kullaniyor(ast.For) or k.kullaniyor(ast.comprehension), \"for döngüsü kullanılmış\")\n    if not k.kullaniyor(ast.For) and k.kullaniyor(ast.comprehension):\n        k.bilgi(\"for döngüsü yerine liste üreteci (list comprehension) kullanılmış, kabul edildi.\")\n\n\ndef aromatik(cikti):\n    n = norm(cikti)\n    if \"degil\" in n:\n        return False\n    return True if \"aromatik\" in n else None\n\n\n@alistirma(8, \"Amino asit demeti\", puan=15)\ndef a8(k):\n    ilk = None\n    for harf, beklenen in ((\"W\", True), (\"Y\", True), (\"A\", False), (\"K\", False)):\n        r = k.calistir([harf])\n        ilk = ilk or r\n        yazi = \"Aromatik bir amino asit.\" if beklenen else \"Aromatik değil.\"\n        k.kontrol(r.hata is None and aromatik(r.cikti) is beklenen, f\"{harf} → “{yazi}”\",\n                  ipucu=r.hata or f\"Yazdığı: {r.cikti.strip()[:80]!r}\")\n    d = ilk.ns.get(\"aromatikler\")\n    k.kontrol(isinstance(d, tuple) and sorted(d) == [\"F\", \"W\", \"Y\"], \"aromatikler = (\\\"F\\\", \\\"W\\\", \\\"Y\\\") demeti\",\n              ipucu=f\"aromatikler = {d!r}\" + (\" (liste, demet değil)\" if isinstance(d, list) else \"\"))\n"}]}</script>
 <script>
 {
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt = n => (Math.round((n || 0) * 10) / 10).toLocaleString('tr-TR');
-const tarih = z => { const d = new Date(z); return isNaN(d) ? '' : d.toLocaleString('tr-TR', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}); };
-const DURUM = {tam: 'tam puan', kismi: 'kısmi puan', sifir: 'puan yok', bos: 'boş', yok: 'başlık bulunamadı', hata: 'elle bakın'};
-const SORUNLU = ['kismi', 'sifir', 'hata', 'yok'];
 const PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v0.28.3/full/';
-const ANAHTAR = 'odev-degerlendirme';
-const depo = {al(k) { try { return localStorage.getItem(ANAHTAR + ':' + k); } catch { return null; } },
-  koy(k, v) { try { v == null ? localStorage.removeItem(ANAHTAR + ':' + k) : localStorage.setItem(ANAHTAR + ':' + k, v); } catch {} }};
-
-let PAROLA = '', SUNUCU = '', odevler = [], secili = null, ozet = null;
-let worker = null, hazir = null, calisiyor = false, nesil = 0;
-let dosyalar = [], sonuclar = [], gorunen = [], acik = -1, sirala = {alan: 'isim', yon: 1};
-let duz = {};            // "anahtar|no" → {puan, otomatik, aciklama, kim, zaman}
-let kayitZamani = null;
-const bekleyen = new Map(); let sayac = 0;
-
-// ---------- parola ve şifre çözme ----------
-const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-async function coz(parola) {
-  const p = JSON.parse($('#sifreli').textContent);
-  const ham = await crypto.subtle.importKey('raw', new TextEncoder().encode(parola), 'PBKDF2', false, ['deriveKey']);
-  const anahtar = await crypto.subtle.deriveKey({name: 'PBKDF2', salt: b64(p.tuz), iterations: p.tur, hash: 'SHA-256'},
-    ham, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
-  const duz = await crypto.subtle.decrypt({name: 'AES-GCM', iv: b64(p.iv)}, anahtar, b64(p.veri));
-  return JSON.parse(new TextDecoder().decode(duz));
-}
-
-async function giris(parola, sessiz) {
-  let veri;
-  try { veri = await coz(parola); }
-  catch {
-    if (!sessiz) { $('#kapiHata').textContent = 'Parola yanlış.'; $('#parola').select(); }
-    depo.koy('parola', null);
-    return;
-  }
-  PAROLA = parola; SUNUCU = veri.sunucu || ''; odevler = veri.odevler;
-  if (sessiz || $('#hatirla').checked) depo.koy('parola', parola);
-  $('#kapi').hidden = true; $('#uygulama').hidden = false;
-  $('#formdan').hidden = !SUNUCU;
-  $('#birak').classList.toggle('kucuk', !!SUNUCU);
-  $('#birakBaslik').textContent = SUNUCU ? 'Form dışından gelen dosyalar için .ipynb ya da .zip sürükleyin.' : "Drive'dan indirilen .zip dosyasını ya da .ipynb dosyalarını buraya sürükleyin.";
-  $('#kayitBilgi').textContent = SUNUCU
-    ? 'Puanlar ve elle yapılan değişiklikler ekibin ortak Google E-Tablosuna kaydedilir; herkes aynı sonuçları görür.'
-    : 'Elle yapılan değişiklikler yalnızca bu tarayıcıda saklanır.';
-  odevSec(odevler.find(o => o.id === depo.al('odev'))?.id || odevler[odevler.length - 1].id, true);
-  hazirla();
-  duzeltmeleriYukle();
-}
-
-$('#kapiForm').addEventListener('submit', e => { e.preventDefault(); $('#kapiHata').textContent = ''; giris($('#parola').value); });
-
-// ---------- ortak tablo (Apps Script) ----------
-async function api(islem, veri = {}) {
-  const r = await fetch(SUNUCU, {method: 'POST', body: JSON.stringify({islem, parola: PAROLA, odev: secili.id, ...veri})});
-  if (!r.ok) throw new Error('sunucu yanıtı ' + r.status);
-  const j = await r.json();
-  if (j.hata) throw new Error(j.hata === 'parola' ? 'E-Tablodaki ekip parolası bu sayfanınkiyle aynı değil (Ayarlar sekmesi, B1)' : j.hata);
-  return j;
-}
-
-function baglanti(html) { $('#baglanti').innerHTML = html; }
-
-function duzeltmeleriAyarla(liste) {
-  duz = {};
-  for (const d of liste) duz[d.anahtar + '|' + d.no] = d;
-}
-
-async function duzeltmeleriYukle() {
-  const id = secili.id;
-  if (!SUNUCU) {
-    try { duz = JSON.parse(depo.al('duz:' + id) || '{}'); } catch { duz = {}; }
-    ciz(); return;
-  }
-  try {
-    baglanti('Ortak tabloya bağlanılıyor…');
-    const j = await api('kayitlar');
-    if (secili.id !== id) return;
-    duzeltmeleriAyarla(j.duzeltmeler);
-    baglanti(kayitZamani ? `Ortak tabloya kaydedildi · ${tarih(kayitZamani)}` : 'Ortak tablo bağlı.');
-    ciz(); if (acik >= 0) panelAc(acik, true);
-  } catch (e) { baglanti(`<span class="uyari">Ortak tabloya ulaşılamadı: ${esc(e.message)}</span>`); }
-}
-
-let kayitZamanlayici = null;
-function kaydetPlanla() {
-  if (!SUNUCU) return;
-  clearTimeout(kayitZamanlayici);
-  kayitZamanlayici = setTimeout(sonuclariKaydet, 1200);
-}
-
-async function sonuclariKaydet() {
-  if (!SUNUCU || !sonuclar.length || calisiyor) return;
-  const n = nesil;
-  try {
-    baglanti('Ortak tabloya kaydediliyor…');
-    await api('kaydet', {odevAdi: secili.kisa, alistirmalar: ozet.alistirmalar.map(({no, puan}) => ({no, puan})),
-      sonuclar: sonuclar.map(s => ({anahtar: s.anahtar, isim: s.isim, dosya: s.dosya,
-        otomatik: Object.fromEntries(ozet.alistirmalar.map(a => [a.no, alisBul(s, a.no)?.alinan || 0])),
-        notlar: notMetni(s)}))});
-    if (n !== nesil) return;
-    kayitZamani = new Date();
-    baglanti(`Ortak tabloya kaydedildi · ${tarih(kayitZamani)}`);
-  } catch (e) { baglanti(`<span class="uyari">Kaydedilemedi: ${esc(e.message)}</span> <button type="button" id="tekrarKaydet">Tekrar dene</button>`); $('#tekrarKaydet').onclick = sonuclariKaydet; }
-}
-
-async function formdanGetir() {
-  const btn = $('#getir'); btn.disabled = true;
-  try {
-    await duzeltmeleriYukle();
-    durum('Form klasörü okunuyor…');
-    const n = nesil;
-    const liste = (await api('liste')).dosyalar;
-    const yeni = liste.filter(f => !dosyalar.some(d => d.id === f.id));
-    if (!liste.length) { durum('<span class="uyari">Form klasöründe .ipynb dosyası yok.</span>'); return; }
-    if (!yeni.length) { durum(`Yeni teslim yok. Klasörde ${liste.length} defter var, hepsi puanlandı.`); return; }
-    for (let i = 0; i < yeni.length; i += 10) {
-      if (n !== nesil) return;
-      if (!calisiyor) durum(`Defterler indiriliyor… ${i}/${yeni.length}`, i / yeni.length);
-      const parca = (await api('dosyalar', {idler: yeni.slice(i, i + 10).map(f => f.id)})).dosyalar;
-      if (n !== nesil) return;
-      for (const p of parca) if (!p.hata) dosyaEkle(p.ad, p.metin, p.id);
-      calistir();
-    }
-  } catch (e) { durum(`<span class="uyari">Defterler alınamadı: ${esc(e.message)}</span>`); }
-  finally { btn.disabled = false; }
-}
+const ETIKET = {tam: 'Doğru', kismi: 'Kısmen doğru', sifir: 'Yanlış', bos: 'Boş', yok: 'Bulunamadı', hata: 'Kontrol edilemedi'};
+const depo = {al(k) { try { return localStorage.getItem('odev-teslim:' + k); } catch { return null; } },
+  koy(k, v) { try { localStorage.setItem('odev-teslim:' + k, v); } catch {} }};
+const VERI = JSON.parse($('#veri').textContent);
+const SUNUCU = VERI.sunucu, odevler = VERI.odevler;
+let secili = odevler.find(o => o.id === depo.al('odev')) || odevler[odevler.length - 1];
+let dosya = null, sonGonderim = null, yuklenenTest = null, mesgul = false;
 
 // ---------- Python (Pyodide) çalışanı ----------
-function durum(html, oran) {
-  $('#durum').innerHTML = html + (oran == null ? '' : `<div class="bar"><i style="width:${Math.round(oran * 100)}%"></i></div>`);
-}
-
 const WORKER = `importScripts('${PYODIDE}pyodide.js');
 let g = null;
 onmessage = async e => { const m = e.data; try {
@@ -780,6 +779,8 @@ onmessage = async e => { const m = e.data; try {
   else if (m.tur === 'testler') postMessage({id: m.id, ozet: g.testleri_yukle(m.kaynak)});
   else if (m.tur === 'puanla') postMessage({id: m.id, json: g.puanla(m.ad, m.metin)});
 } catch (err) { postMessage({id: m.id, hata: String(err && err.message || err)}); } };`;
+let worker = null, hazir = null, sayac = 0;
+const bekleyen = new Map();
 
 function cagir(m, sure) {
   return new Promise((ok, red) => {
@@ -793,7 +794,7 @@ function cagir(m, sure) {
 function baslat() {
   if (worker) worker.terminate();
   for (const b of bekleyen.values()) { clearTimeout(b.t); b.red(new Error('yeniden başlatıldı')); }
-  bekleyen.clear();
+  bekleyen.clear(); yuklenenTest = null;
   worker = new Worker(URL.createObjectURL(new Blob([WORKER], {type: 'text/javascript'})));
   worker.onmessage = e => {
     const m = e.data, b = bekleyen.get(m.id);
@@ -802,328 +803,145 @@ function baslat() {
     m.hata ? b.red(new Error(m.hata)) : b.ok(m);
   };
   worker.onerror = e => { for (const b of bekleyen.values()) { clearTimeout(b.t); b.red(new Error(e.message || 'Python yüklenemedi')); } bekleyen.clear(); };
-  return cagir({tur: 'baslat', grader: $('#py-grader').textContent}, 180000).then(testleriYukle);
-}
-
-async function testleriYukle() {
-  const r = await cagir({tur: 'testler', kaynak: secili.kaynak}, 30000);
-  ozet = JSON.parse(r.ozet);
-}
-
-function hazirla() {
-  durum('Python hazırlanıyor… İlk açılışta 10–20 saniye sürebilir.');
-  hazir = baslat().then(() => { if (!calisiyor) durum(sonuclar.length ? '' : 'Hazır.'); })
-    .catch(e => { durum(`<span class="uyari">Python yüklenemedi: ${esc(e.message)}.</span> <button type="button" id="tekrar">Tekrar dene</button>`); $('#tekrar').onclick = hazirla; throw e; });
+  hazir = cagir({tur: 'baslat', grader: $('#py-grader').textContent}, 180000);
   hazir.catch(() => {});
   return hazir;
 }
 
+async function testleriHazirla() {
+  await hazir;
+  if (yuklenenTest !== secili.id) { await cagir({tur: 'testler', kaynak: secili.kaynak}, 30000); yuklenenTest = secili.id; }
+}
+
+function durum(html) { $('#durum').innerHTML = html; }
+
 // ---------- ödev seçimi ----------
 function odevCiz() {
-  $('#odevler').innerHTML = odevler.map(o => `<button type="button" class="odev" data-id="${esc(o.id)}" aria-pressed="${secili?.id === o.id}">
-    <b>${esc(o.kisa)} · ${esc(o.ad)}</b><span>${esc(o.aciklama)}</span><span>${o.alistirma} alıştırma · ${fmt(o.puan)} puan</span></button>`).join('');
+  $('#odevler').innerHTML = odevler.map(o => `<button type="button" class="odev" data-id="${esc(o.id)}" aria-pressed="${secili.id === o.id}">
+    <b>${esc(o.kisa)} · ${esc(o.ad)}</b><span>${esc(o.aciklama)}</span><span>${o.alistirmalar.length} alıştırma</span></button>`).join('');
 }
+$('#odevler').addEventListener('click', e => {
+  const b = e.target.closest('.odev'); if (!b || mesgul) return;
+  secili = odevler.find(o => o.id === b.dataset.id); depo.koy('odev', secili.id); odevCiz();
+  $('#sonuc').hidden = true;
+});
 
-async function odevSec(id, ilk) {
-  if (secili?.id === id) return;
-  secili = odevler.find(o => o.id === id); depo.koy('odev', id); odevCiz();
-  if (ilk) return;
-  nesil++; sonuclar = []; duz = {}; kayitZamani = null;
-  if (SUNUCU) dosyalar = [];   // her ödevin defterleri kendi klasöründen gelir
-  try { await hazir; } catch { return; }
-  await testleriYukle();
-  duzeltmeleriYukle();
-  if (dosyalar.length) calistir();
-  else { $('#sonuc').hidden = true; durum('Hazır.'); }
+// ---------- dosya ----------
+function dosyaAl(f) {
+  if (!f) return;
+  if (!/\.ipynb$/i.test(f.name)) {
+    dosya = null; $('#dosyaAd').className = ''; $('#dosyaAd').textContent = 'ya da .ipynb dosyasını buraya sürükle';
+    durum(`<span class="uyari">Yalnızca .ipynb dosyası yükleyebilirsin (${esc(f.name)} değil). Colab'da Dosya → İndir → .ipynb indir.</span>`);
+    return;
+  }
+  if (f.size > 20 * 1024 * 1024) { durum('<span class="uyari">Dosya çok büyük (20 MB üstü).</span>'); return; }
+  dosya = f; $('#dosyaAd').className = 'secili'; $('#dosyaAd').textContent = f.name; durum('');
 }
-$('#odevler').addEventListener('click', e => { const b = e.target.closest('.odev'); if (b) odevSec(b.dataset.id); });
+$('#dosya').onchange = e => { dosyaAl(e.target.files[0]); e.target.value = ''; };
+const kutu = $('#dosyaKutu');
+document.addEventListener('dragover', e => { e.preventDefault(); kutu.classList.add('ust'); });
+document.addEventListener('dragleave', e => { if (!e.relatedTarget) kutu.classList.remove('ust'); });
+document.addEventListener('drop', e => { e.preventDefault(); kutu.classList.remove('ust'); dosyaAl(e.dataTransfer.files[0]); });
 
-// ---------- puanlama ----------
-function hataSonuc(ad, mesaj) {
-  return {dosya: ad, isim: (ad.replace(/\.ipynb$/i, '').split(' - ')[1] || ad).trim(), toplam: 0,
-    enfazla: ozet ? ozet.alistirmalar.reduce((t, a) => t + a.puan, 0) : 0, alistirmalar: [], uyarilar: [], hata: mesaj};
-}
-
-async function calistir() {
-  if (calisiyor) return;
-  calisiyor = true; $('#sonuc').hidden = false;
-  if (!SUNUCU) $('#birak').classList.add('kucuk');
+// ---------- kontrol ve gönderim ----------
+$('#isim').value = depo.al('isim') || '';
+$('#form').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (mesgul) return;
+  const isim = $('#isim').value.trim().replace(/\s+/g, ' ');
+  if (isim.split(' ').length < 2) { durum('<span class="uyari">Adını ve soyadını birlikte yaz.</span>'); $('#isim').focus(); return; }
+  if (!dosya) { durum('<span class="uyari">Önce .ipynb dosyanı seç.</span>'); return; }
+  depo.koy('isim', isim);
+  mesgul = true; $('#gonder').disabled = true;
   try {
-    try { await hazir; } catch { return; }
-    while (sonuclar.length < dosyalar.length) {
-      const d = dosyalar[sonuclar.length], n = nesil;
-      durum(`Puanlanıyor: ${esc(d.ad)} (${sonuclar.length + 1}/${dosyalar.length})`, sonuclar.length / dosyalar.length);
-      let s;
-      try { s = JSON.parse((await cagir({tur: 'puanla', ad: d.ad, metin: d.metin}, 60000)).json); }
-      catch (e) {
-        s = hataSonuc(d.ad, e.message === 'zaman' ? 'Defter 60 saniyede puanlanamadı, elle bakın' : 'Puanlayıcı hatası: ' + e.message);
-        if (e.message === 'zaman') { try { await hazirla(); } catch { return; } }
-      }
-      if (n !== nesil) continue;
-      s.anahtar = d.anahtar;
-      sonuclar.push(s);
-      if (sonuclar.length % 5 === 0 || sonuclar.length === dosyalar.length) { benzerlik(); ciz(); }
-      await new Promise(r => setTimeout(r));
+    let metin;
+    try { metin = await dosya.text(); JSON.parse(metin); }
+    catch { durum("<span class=\"uyari\">Bu dosya açılamadı. Colab'da Dosya → İndir → .ipynb indir ile indirdiğinden emin ol.</span>"); return; }
+    durum('Python hazırlanıyor… İlk seferde 10–20 saniye sürebilir.');
+    try { await testleriHazirla(); }
+    catch (err) { durum(`<span class="uyari">Python yüklenemedi (${esc(err.message)}). Sayfayı yenileyip tekrar dene.</span>`); baslat(); return; }
+    durum('Kodun çalıştırılıyor ve kontrol ediliyor…');
+    let s;
+    try { s = JSON.parse((await cagir({tur: 'puanla', ad: dosya.name, metin}, 60000)).json); }
+    catch (err) {
+      baslat();
+      durum(err.message === 'zaman'
+        ? '<span class="uyari">Kodun 60 saniyede bitmedi. Sonsuz döngü olabilir; kontrol edip tekrar dene.</span>'
+        : `<span class="uyari">Kontrol sırasında hata oldu: ${esc(err.message)}</span>`);
+      return;
     }
-    if (sonuclar.length) durum(`${sonuclar.length} defter puanlandı (${esc(secili.kisa)}).`);
-  } finally { calisiyor = false; }
-  kaydetPlanla();
-}
+    if (s.hata) { durum(`<span class="uyari">${esc(s.hata)}</span>`); return; }
+    if (s.alistirmalar.every(a => a.durum === 'yok')) {
+      durum(`<span class="uyari">Bu defterde ${esc(secili.kisa)} alıştırmaları bulunamadı. Doğru ödevi seçtiğinden ve alıştırma başlıklarını silmediğinden emin ol.</span>`);
+      return;
+    }
+    durum('');
+    sonGonderim = {sonuc: s, dosya: dosya.name, odev: secili};
+    ciz(s, secili);
+    await gonder();
+  } finally { mesgul = false; $('#gonder').disabled = false; }
+});
 
-function dosyaEkle(ad, metin, id) {
-  if (id ? dosyalar.some(d => d.id === id) : dosyalar.some(d => !d.id && d.ad === ad && d.metin.length === metin.length)) return;
-  dosyalar.push({ad, metin, id, anahtar: id || 'ad:' + ad});
-}
-
-async function girdiOku(entry, liste) {
-  if (entry.isFile) { liste.push(await new Promise((ok, red) => entry.file(ok, red))); return; }
-  if (!entry.isDirectory) return;
-  const okuyucu = entry.createReader();
-  for (;;) {
-    const parca = await new Promise((ok, red) => okuyucu.readEntries(ok, red));
-    if (!parca.length) break;
-    for (const e of parca) await girdiOku(e, liste);
+async function gonder() {
+  const g = sonGonderim; if (!g) return;
+  const isim = $('#isim').value.trim().replace(/\s+/g, ' ');
+  kayit('', 'Sonucun kaydediliyor…');
+  try {
+    const r = await fetch(SUNUCU, {method: 'POST', body: JSON.stringify({islem: 'teslim', odev: g.odev.id, isim, dosya: g.dosya,
+      alistirmalar: g.sonuc.alistirmalar.map(a => ({no: a.no, baslik: a.baslik, durum: a.durum, kod: a.kod,
+        kontroller: a.kontroller.map(c => ({ok: c.ok, aciklama: c.aciklama, ipucu: c.ipucu})), bilgiler: a.bilgiler}))})});
+    const j = await r.json();
+    if (j.ok) { kayit('ok', `Sonucun kaydedildi: <b>${esc(j.ogrenci)}</b>${j.deneme > 1 ? ` · ${j.deneme}. gönderimin` : ''}. Ekip de bu sonucu görüyor.`); return; }
+    if (j.hata === 'isim') kayit('hata', `${esc(j.mesaj)} Yukarıdaki adı düzeltip tekrar gönder; kodun yeniden çalıştırılmaz.`, true);
+    else if (j.hata === 'bekle') kayit('hata', esc(j.mesaj), true);
+    else kayit('hata', 'Sonucun kaydedilemedi: ' + esc(j.hata), true);
+  } catch (err) {
+    kayit('hata', 'Sonucun kaydedilemedi (bağlantı sorunu). İnternetini kontrol edip tekrar gönder.', true);
   }
 }
 
-async function ekle(liste) {
-  let sayi = 0;
-  for (const f of liste) {
-    try {
-      if (/\.zip$/i.test(f.name)) {
-        const zip = await JSZip.loadAsync(f);
-        for (const [yol, g] of Object.entries(zip.files)) {
-          if (g.dir || !/\.ipynb$/i.test(yol) || /(^|\/)(__MACOSX|\.)/.test(yol)) continue;
-          dosyaEkle(yol.split('/').pop(), await g.async('string')); sayi++;
-        }
-      } else if (/\.ipynb$/i.test(f.name)) { dosyaEkle(f.name, await f.text()); sayi++; }
-    } catch (e) { durum(`<span class="uyari">${esc(f.name)} açılamadı: ${esc(e.message)}</span>`); }
-  }
-  if (!sayi) { durum('<span class="uyari">Seçilenler arasında .ipynb dosyası bulunamadı.</span>'); return; }
-  calistir();
-}
-
-function normKod(k) { return (k || '').split('\n').map(s => s.trim()).filter(s => s && !s.startsWith('#')).join('\n'); }
-const normAd = s => (s || '').toLocaleLowerCase('tr').replace(/\s+/g, ' ').trim();
-
-function benzerlik() {
-  const kodlar = sonuclar.map(s => (s.alistirmalar || []).map(a => { const k = normKod(a.kod); return k.length >= 80 ? k : null; }));
-  sonuclar.forEach(s => { s.benzer = []; s.tekrar = sonuclar.filter(t => normAd(t.isim) === normAd(s.isim)).length; });
-  for (let i = 0; i < sonuclar.length; i++) for (let j = i + 1; j < sonuclar.length; j++) {
-    let ayni = 0;
-    kodlar[i].forEach((k, x) => { if (k && k === kodlar[j][x]) ayni++; });
-    if (ayni >= 4) { sonuclar[i].benzer.push({isim: sonuclar[j].isim, ayni}); sonuclar[j].benzer.push({isim: sonuclar[i].isim, ayni}); }
-  }
-}
-
-// ---------- puan hesapları (elle değişiklikler dahil) ----------
-const alisBul = (s, no) => s.alistirmalar.find(a => a.no === no);
-const elle = (s, a) => duz[s.anahtar + '|' + a.no];
-const otoPuan = (s, a) => alisBul(s, a.no)?.alinan || 0;
-const sonPuan = (s, a) => elle(s, a)?.puan ?? otoPuan(s, a);
-const toplam = s => ozet.alistirmalar.reduce((t, a) => t + sonPuan(s, a), 0);
-const enfazla = () => ozet.alistirmalar.reduce((t, a) => t + a.puan, 0);
-function otoDurum(s, a) { const x = alisBul(s, a.no); return s.hata ? 'hata' : x ? x.durum : 'yok'; }
-function durumu(s, a) {
-  const d = elle(s, a);
-  if (!d) return otoDurum(s, a);
-  return d.puan >= a.puan - 1e-9 ? 'tam' : d.puan > 0 ? 'kismi' : 'sifir';
-}
-const sorunlu = s => s.benzer?.length || s.tekrar > 1 || ozet.alistirmalar.some(a => !elle(s, a) && SORUNLU.includes(otoDurum(s, a)));
-const notMetni = s => [s.hata, ...(s.uyarilar || []), s.benzer?.length ? 'aynı kod: ' + s.benzer.map(b => b.isim).join(', ') : ''].filter(Boolean).join('; ');
-
-// ---------- çizim ----------
-function ozetCiz() {
-  const okunan = sonuclar.filter(s => !s.hata || ozet.alistirmalar.some(a => elle(s, a))), n = okunan.length;
-  const ort = n ? okunan.reduce((t, s) => t + toplam(s), 0) / n : 0;
-  const sor = sonuclar.filter(sorunlu).length;
-  $('#ozet').innerHTML = `<div><h2>${esc(secili.kisa)} sonuçları</h2><div class="rakamlar">
-    <div class="rakam"><b>${sonuclar.length}</b><span>defter</span></div>
-    <div class="rakam"><b>${fmt(ort)}</b><span>ortalama / ${fmt(enfazla())}</span></div>
-    <div class="rakam${sor ? ' sorun' : ''}"><b>${sor}</b><span>elle bakılacak</span></div></div>
-    <p class="dim kucuk" style="margin-top:12px">Ortalamaya açılamayan defterler girmez. Kısmi ya da sıfır puanlı alıştırması (elle değiştirilmemişse), açılamayan dosyası, birebir aynı kodu ya da birden fazla teslimi olanlar elle bakılacaklar arasında sayılır.</p></div>
-    <div><h2>Alıştırma başına ortalama</h2><div class="cubuklar">${ozet.alistirmalar.map(a => {
-      const p = n ? okunan.reduce((t, s) => t + sonPuan(s, a), 0) / (n * a.puan) : 0;
-      return `<div class="cubuk"><b>A${esc(a.no)}</b><span class="bas" title="${esc(a.baslik)}">${esc(a.baslik)}</span><div class="yol"><i style="width:${(p * 100).toFixed(1)}%"></i></div><span class="y">%${Math.round(p * 100)}</span></div>`;
-    }).join('')}</div></div>`;
-}
-
-function ciz() {
-  if (!ozet || !sonuclar.length) return;
-  ozetCiz();
-  const ara = normAd($('#ara').value), sadece = $('#sorunlu').checked;
-  const deger = s => sirala.alan === 'isim' ? s.isim : sirala.alan === 'toplam' ? toplam(s) : sonPuan(s, ozet.alistirmalar.find(a => a.no === sirala.alan) || {no: ''});
-  gorunen = sonuclar.map((s, i) => i)
-    .filter(i => (!ara || normAd(sonuclar[i].isim + ' ' + sonuclar[i].dosya).includes(ara)) && (!sadece || sorunlu(sonuclar[i])))
-    .sort((a, b) => { const x = deger(sonuclar[a]), y = deger(sonuclar[b]);
-      return (typeof x === 'string' ? x.localeCompare(y, 'tr') : x - y) * sirala.yon; });
-  const ok = alan => sirala.alan === alan ? (sirala.yon > 0 ? ' ▲' : ' ▼') : '';
-  const bas = `<thead><tr><th><button data-s="isim">Öğrenci${ok('isim')}</button></th><th style="text-align:right"><button data-s="toplam">Puan${ok('toplam')}</button></th>${
-    ozet.alistirmalar.map(a => `<th class="n" title="${esc(a.baslik)} (${fmt(a.puan)} puan)"><button data-s="${esc(a.no)}">A${esc(a.no)}${ok(a.no)}</button></th>`).join('')}<th>Notlar</th></tr></thead>`;
-  const govde = gorunen.map(i => {
-    const s = sonuclar[i];
-    const kutular = ozet.alistirmalar.map(a => {
-      const d = durumu(s, a), e = elle(s, a);
-      const yazi = e ? fmt(e.puan) : d === 'bos' ? 'boş' : d === 'yok' ? '–' : d === 'hata' ? '!' : fmt(otoPuan(s, a));
-      const baslik = e ? `A${a.no}: elle ${fmt(e.puan)} (otomatik ${fmt(otoPuan(s, a))})${e.kim ? ', ' + e.kim : ''}` : `A${a.no}: ${DURUM[d]}`;
-      return `<td class="n"><span class="k ${d}${e ? ' elle' : ''}" title="${esc(baslik)}">${yazi}</span></td>`;
-    }).join('');
-    const notlar = [s.hata && `<span class="etiket">${esc(s.hata)}</span>`,
-      s.tekrar > 1 && `<span class="etiket">${s.tekrar} teslim</span>`,
-      s.benzer?.length && `<span class="etiket">aynı kod: ${s.benzer.length} kişi</span>`,
-      ...(s.uyarilar || []).map(u => `<span class="etiket sakin">${esc(u)}</span>`)].filter(Boolean).join('');
-    return `<tr tabindex="0" data-i="${i}"><td class="isim">${esc(s.isim)}<small>${esc(s.dosya)}</small></td><td class="puan">${fmt(toplam(s))}</td>${kutular}<td>${notlar}</td></tr>`;
-  }).join('');
-  $('#tablo').innerHTML = bas + `<tbody>${govde || `<tr><td colspan="${ozet.alistirmalar.length + 3}" class="bos-durum">Eşleşen öğrenci yok.</td></tr>`}</tbody>`;
+function kayit(tur, html, tekrar) {
+  const k = $('#kayit'); if (!k) return;
+  k.className = 'kayit ' + tur;
+  k.innerHTML = html + (tekrar ? '<div class="satir"><button type="button" class="ana" id="tekrarGonder">Tekrar gönder</button></div>' : '');
+  if (tekrar) $('#tekrarGonder').onclick = async () => { $('#tekrarGonder').disabled = true; await gonder(); };
 }
 
 function transkript(t) {
   return t.map(([tur, m]) => tur === 'out' ? esc(m) : `<span class="${{prompt: 'p', in: 'g', err: 'e'}[tur]}">${esc(m)}</span>`).join('') || '<span class="p">(çıktı yok)</span>';
 }
 
-function duzeltFormu(s, a) {
-  const e = elle(s, a), kim = depo.al('kim') || '';
-  return `<form class="duzelt" data-no="${esc(a.no)}" hidden>
-    <label>Yeni puan <input type="number" name="puan" min="0" max="${a.puan}" step="0.5" value="${e ? e.puan : otoPuan(s, a)}" required></label><span>/ ${fmt(a.puan)}</span>
-    <input class="uzun" name="aciklama" placeholder="Gerekçe" value="${esc(e?.aciklama || '')}" aria-label="Gerekçe">
-    <input name="kim" placeholder="Adınız" value="${esc(kim)}" required aria-label="Adınız" style="width:10em">
-    <button class="ana" type="submit">Kaydet</button><button type="button" data-vazgec>Vazgeç</button>
-    ${e ? '<button type="button" data-geri>Otomatik puana dön</button>' : ''}
-    <p class="hata-m" role="alert"></p></form>`;
-}
-
-function panelAc(i, yerindeKal) {
-  acik = i; const s = sonuclar[i], sira = gorunen.indexOf(i);
-  const kutu = $('#panel .kutu'), kaydir = yerindeKal ? kutu.scrollTop : 0;
-  const h = [`<div class="bas"><div><h2 id="pBaslik">${esc(s.isim)}</h2><p class="dim kucuk" style="overflow-wrap:anywhere">${esc(s.dosya)}</p></div>
-    <div style="display:grid;gap:8px;justify-items:end"><div class="toplam">${fmt(toplam(s))}<span class="dim" style="font-size:20px;font-weight:400"> / ${fmt(enfazla())}</span></div>
-    <div class="satir"><button type="button" data-git="-1" ${sira <= 0 ? 'disabled' : ''}>← Önceki</button><button type="button" data-git="1" ${sira < 0 || sira >= gorunen.length - 1 ? 'disabled' : ''}>Sonraki →</button><button type="button" id="kapat">Kapat</button></div></div></div><div class="ic">`];
-  const notlar = [s.hata, ...(s.uyarilar || []), s.tekrar > 1 && `Bu isimle ${s.tekrar} teslim var.`,
-    ...(s.benzer || []).map(b => `${b.isim} ile ${b.ayni} alıştırmanın kodu birebir aynı.`)].filter(Boolean);
-  if (notlar.length) h.push(`<div class="notlar">${notlar.map(n => `<p>${esc(n)}</p>`).join('')}</div>`);
-  if (s.hata && !s.alistirmalar.length) h.push('<p class="not" style="padding-top:12px">Bu dosya açılamadı. Öğrenciden yeniden yüklemesini isteyin ya da puanları aşağıdan elle girin.</p>');
-  for (const oa of ozet.alistirmalar) {
-    const a = alisBul(s, oa.no) || {no: oa.no, baslik: oa.baslik, puan: oa.puan, alinan: 0, kontroller: [], bilgiler: [], kosular: [], kod: ''};
-    const d = durumu(s, oa), e = elle(s, oa);
-    const etiket = e ? fmt(e.puan) + ' / ' + fmt(oa.puan) : d === 'bos' ? 'boş' : d === 'yok' ? '–' : d === 'hata' ? '!' : fmt(a.alinan) + ' / ' + fmt(oa.puan);
-    h.push(`<div class="alis"><h3>A${esc(oa.no)} · ${esc(oa.baslik)} <span class="k ${d}${e ? ' elle' : ''}">${etiket}</span>
-      ${!s.hata && d !== 'bos' && d !== 'yok' && !a.cikti_kayitli ? '<span class="etiket sakin">çıktısı kayıtlı değil</span>' : ''}
-      <button type="button" class="degistir" data-degistir="${esc(oa.no)}">Puanı değiştir</button></h3>`);
-    if (e) h.push(`<p class="elle-not">Elle değiştirildi: ${fmt(e.puan)} / ${fmt(oa.puan)} (otomatik ${fmt(otoPuan(s, oa))})${e.kim ? ' · ' + esc(e.kim) : ''}${e.zaman ? ' · ' + esc(tarih(e.zaman)) : ''}${e.aciklama ? ' · “' + esc(e.aciklama) + '”' : ''}</p>`);
-    h.push(duzeltFormu(s, oa));
-    if (a.durum === 'bos') h.push('<p class="not">Cevap yazılmamış.</p>');
-    if (a.kontroller.length) h.push(`<ul class="kontroller">${a.kontroller.map(c => `<li class="${c.ok ? '' : 'x'}"><span class="i" aria-label="${c.ok ? 'geçti' : 'kaldı'}">${c.ok ? '✓' : '✗'}</span><span>${esc(c.aciklama)}${c.ipucu ? `<small>${esc(c.ipucu)}</small>` : ''}</span></li>`).join('')}</ul>`);
-    h.push(a.bilgiler.map(b => `<p class="not">${esc(b)}</p>`).join(''));
-    if (a.kod) h.push(`<pre>${esc(a.kod)}</pre>`);
-    if (a.kosular.length) h.push(`<details><summary>Çalıştırma çıktıları (${a.kosular.length})</summary>${a.kosular.map(k => `<p class="kosu">${esc(k.etiket)}</p><pre class="tr">${transkript(k.transkript)}</pre>`).join('')}</details>`);
-    h.push('</div>');
+function ciz(s, odev) {
+  const a = s.alistirmalar, n = a.length;
+  const say = d => a.filter(x => x.durum === d).length;
+  const dogru = say('tam');
+  const diger = [['kismi', 'kısmen doğru'], ['sifir', 'yanlış'], ['bos', 'boş'], ['yok', 'bulunamadı'], ['hata', 'kontrol edilemedi']]
+    .map(([d, y]) => say(d) ? `${say(d)} ${y}` : '').filter(Boolean).join(' · ');
+  const uyarilar = (s.uyarilar || []).filter(u => /eşleşmiyor/.test(u));
+  const h = [`<div class="sonuc-bas"><div><p class="dim">${esc(odev.kisa)} · ${esc(odev.ad)}</p><div class="skor">${dogru} / ${n} <small>doğru</small></div></div>
+    <p class="dim">${diger || (dogru === n ? 'Hepsi doğru, tebrikler!' : '')}</p></div>
+    <div id="kayit" class="kayit" role="status"></div>`];
+  if (uyarilar.length) h.push(`<div class="uyarilar">${uyarilar.map(u => `<p>${esc(u)}</p>`).join('')}</div>`);
+  h.push('<div class="liste">');
+  for (const x of a) {
+    const ac = x.durum !== 'tam' || x.bilgiler.length;
+    h.push(`<details class="kart"${ac ? ' open' : ''}><summary><span class="d ${x.durum}">${x.durum === 'tam' ? '✓ ' : ''}${ETIKET[x.durum]}</span>A${esc(x.no)} · ${esc(x.baslik)}</summary><div class="ic">`);
+    if (x.durum === 'bos') h.push('<p class="not">Bu alıştırmaya cevap yazılmamış.</p>');
+    if (x.durum === 'yok') h.push('<p class="not">Bu alıştırmanın başlığı defterde bulunamadı. Başlık hücrelerini silmeden çöz.</p>');
+    if (x.durum === 'hata') h.push('<p class="not">Bu alıştırma otomatik kontrol edilemedi; ekip elle bakacak.</p>');
+    if (x.kontroller.length) h.push(`<ul class="kontroller">${x.kontroller.map(c => `<li class="${c.ok ? '' : 'x'}"><span class="i" aria-label="${c.ok ? 'doğru' : 'yanlış'}">${c.ok ? '✓' : '✗'}</span><span>${esc(c.aciklama)}${c.ipucu ? `<small>${esc(c.ipucu)}</small>` : ''}</span></li>`).join('')}</ul>`);
+    if (x.bilgiler.length) h.push(`<div class="notlar-b">${x.bilgiler.map(b => `<p>${esc(b)}</p>`).join('')}</div>`);
+    if (x.kosular.length) h.push(`<details><summary>Kodun çalışınca ne yazdı? (${x.kosular.length} deneme)</summary>${x.kosular.map(k => `<p class="kosu">${esc(k.etiket)}</p><pre class="tr">${transkript(k.transkript)}</pre>`).join('')}</details>`);
+    h.push('</div></details>');
   }
   h.push('</div>');
-  kutu.innerHTML = h.join(''); kutu.scrollTop = kaydir;
-  $('#panel').classList.add('acik'); $('#panel').setAttribute('aria-hidden', 'false');
-  if (!yerindeKal) kutu.focus();
+  const sonuc = $('#sonuc');
+  sonuc.innerHTML = h.join(''); sonuc.hidden = false;
+  sonuc.scrollIntoView({behavior: 'smooth', block: 'start'});
 }
 
-async function duzeltKaydet(form, geriAl) {
-  const s = sonuclar[acik], no = form.dataset.no, a = ozet.alistirmalar.find(x => x.no === no);
-  const hata = form.querySelector('.hata-m'); hata.textContent = '';
-  const puan = geriAl ? null : Number(form.puan.value);
-  if (!geriAl && !(puan >= 0 && puan <= a.puan)) { hata.textContent = `Puan 0 ile ${fmt(a.puan)} arasında olmalı.`; return; }
-  const kim = form.kim.value.trim();
-  if (!kim) { hata.textContent = 'Adınızı yazın; değişiklik kaydında görünecek.'; form.kim.focus(); return; }
-  depo.koy('kim', kim);
-  const kayit = {anahtar: s.anahtar, no, puan, otomatik: otoPuan(s, a), aciklama: form.aciklama.value.trim(), kim, zaman: new Date().toISOString()};
-  for (const b of form.querySelectorAll('button')) b.disabled = true;
-  try {
-    if (SUNUCU) {
-      const j = await api('duzelt', {anahtar: s.anahtar, isim: s.isim, no, puan: geriAl ? '' : puan, enfazla: a.puan,
-        otomatik: kayit.otomatik, aciklama: kayit.aciklama, kim, odevAdi: secili.kisa,
-        alistirmalar: ozet.alistirmalar.map(({no, puan}) => ({no, puan}))});
-      duzeltmeleriAyarla(j.duzeltmeler);
-      kayitZamani = new Date(); baglanti(`Ortak tabloya kaydedildi · ${tarih(kayitZamani)}`);
-    } else {
-      if (geriAl) delete duz[s.anahtar + '|' + no]; else duz[s.anahtar + '|' + no] = kayit;
-      depo.koy('duz:' + secili.id, JSON.stringify(duz));
-    }
-    ciz(); panelAc(acik, true);
-  } catch (e) {
-    hata.textContent = 'Kaydedilemedi: ' + e.message;
-    for (const b of form.querySelectorAll('button')) b.disabled = false;
-  }
-}
-
-function panelKapat() {
-  $('#panel').classList.remove('acik'); $('#panel').setAttribute('aria-hidden', 'true');
-  document.querySelector(`tr[data-i="${acik}"]`)?.focus(); acik = -1;
-}
-function git(adim) { const j = gorunen.indexOf(acik) + adim; if (j >= 0 && j < gorunen.length) panelAc(gorunen[j]); }
-
-function temizle() {
-  nesil++; dosyalar = []; sonuclar = []; $('#sonuc').hidden = true;
-  $('#birak').classList.toggle('kucuk', !!SUNUCU);
-  $('#ara').value = ''; $('#sorunlu').checked = false; durum('Hazır.');
-}
-
-function tabloSatirlari() {
-  const r = [['Öğrenci', 'Dosya', 'Puan', ...ozet.alistirmalar.map(a => 'A' + a.no), 'Elle değiştirilen', 'Notlar']];
-  for (const i of gorunen) {
-    const s = sonuclar[i];
-    r.push([s.isim, s.dosya, fmt(toplam(s)), ...ozet.alistirmalar.map(a => fmt(sonPuan(s, a))),
-      ozet.alistirmalar.filter(a => elle(s, a)).map(a => 'A' + a.no).join(', '), notMetni(s)]);
-  }
-  return r;
-}
-
-// ---------- olaylar ----------
-const birak = $('#birak');
-document.addEventListener('dragover', e => { e.preventDefault(); if (!$('#uygulama').hidden) birak.classList.add('ust'); });
-document.addEventListener('dragleave', e => { if (!e.relatedTarget) birak.classList.remove('ust'); });
-document.addEventListener('drop', async e => {
-  e.preventDefault(); birak.classList.remove('ust');
-  if ($('#uygulama').hidden) return;
-  const girdiler = [...(e.dataTransfer.items || [])].map(it => it.webkitGetAsEntry && it.webkitGetAsEntry()).filter(Boolean);
-  if (girdiler.length) { const liste = []; for (const g of girdiler) await girdiOku(g, liste); ekle(liste); }
-  else ekle([...e.dataTransfer.files]);
-});
-$('#dosyaSec').onchange = e => { ekle([...e.target.files]); e.target.value = ''; };
-$('#klasorSec').onchange = e => { ekle([...e.target.files]); e.target.value = ''; };
-$('#getir').onclick = formdanGetir;
-$('#ara').oninput = ciz; $('#sorunlu').onchange = ciz; $('#temizle').onclick = temizle;
-$('#tablo').addEventListener('click', e => {
-  const b = e.target.closest('th button');
-  if (b) { const a = b.dataset.s; sirala = sirala.alan === a ? {alan: a, yon: -sirala.yon} : {alan: a, yon: a === 'isim' ? 1 : -1}; ciz(); return; }
-  const tr = e.target.closest('tr[data-i]'); if (tr) panelAc(+tr.dataset.i);
-});
-$('#tablo').addEventListener('keydown', e => { const tr = e.target.closest('tr[data-i]'); if (tr && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); panelAc(+tr.dataset.i); } });
-$('#panel').addEventListener('click', e => {
-  if (e.target.classList.contains('perde') || e.target.id === 'kapat') return panelKapat();
-  const g = e.target.closest('[data-git]'); if (g) return git(+g.dataset.git);
-  const d = e.target.closest('[data-degistir]');
-  if (d) { const f = d.closest('.alis').querySelector('form.duzelt'); f.hidden = !f.hidden; if (!f.hidden) f.puan.focus(); return; }
-  if (e.target.closest('[data-vazgec]')) { e.target.closest('form').hidden = true; return; }
-  if (e.target.closest('[data-geri]')) duzeltKaydet(e.target.closest('form'), true);
-});
-$('#panel').addEventListener('submit', e => { e.preventDefault(); duzeltKaydet(e.target, false); });
-document.addEventListener('keydown', e => {
-  if (acik < 0 || e.target.closest('input, textarea')) return;
-  if (e.key === 'Escape') panelKapat(); else if (e.key === 'ArrowLeft') git(-1); else if (e.key === 'ArrowRight') git(1);
-});
-$('#kopyala').onclick = async e => {
-  const btn = e.currentTarget, eski = btn.textContent;
-  try { await navigator.clipboard.writeText(tabloSatirlari().map(r => r.map(h => String(h).replace(/[\t\n]/g, ' ')).join('\t')).join('\n')); btn.textContent = 'Kopyalandı'; }
-  catch { btn.textContent = 'Kopyalanamadı'; }
-  setTimeout(() => { btn.textContent = eski; }, 1800);
-};
-$('#csv').onclick = () => {
-  const csv = tabloSatirlari().map(r => r.map(h => '"' + String(h).replace(/"/g, '""') + '"').join(';')).join('\r\n');
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob(['﻿' + csv], {type: 'text/csv;charset=utf-8'}));
-  a.download = `${secili.kisa.replace(/\s+/g, '_')}_sonuclar.csv`; a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-};
-
-const kayitli = depo.al('parola');
-if (kayitli) giris(kayitli, true);
+odevCiz();
+baslat();
 }
 
 </script>
