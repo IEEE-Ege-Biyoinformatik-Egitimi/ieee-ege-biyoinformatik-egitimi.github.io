@@ -119,7 +119,7 @@ footer p{font-size:15px;color:var(--dim)}
 .odev b{font-size:15px}.odev span{font-size:13px;color:var(--dim)}
 #ozet{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 48px;align-items:start}
 #ozet h3{margin-bottom:12px;font-size:15px;color:var(--ink2);font-weight:500}
-.rakamlar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--cizgi2);border-radius:8px}
+.rakamlar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border:1px solid var(--cizgi2);border-radius:8px}
 .rakam{padding:12px 16px}.rakam+.rakam{border-left:1px solid var(--cizgi2)}
 .rakam b{display:block;font-size:32px;line-height:1.2;font-weight:500;font-variant-numeric:tabular-nums}.rakam span{font-size:13px;color:var(--dim)}
 .cubuklar{display:grid;gap:4px}
@@ -146,6 +146,7 @@ td.bos-durum{padding:24px 8px;color:var(--dim);cursor:default}
 .k.tam{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-cizgi)}.k.kismi{background:var(--amb-bg);color:var(--amb);border-color:var(--amb-cizgi)}
 .k.sifir,.k.hata{background:var(--red-bg);color:var(--red);border-color:var(--red-cizgi)}
 .k.bos{border:1px dashed var(--cizgi2);color:var(--dim);font-size:13px}.k.yok{border:0}
+.gec{display:inline-block;margin-left:8px;padding:0 8px;border:1px solid var(--amb-cizgi);border-radius:4px;background:var(--amb-bg);color:var(--amb);font-size:13px;line-height:20px}
 .lejant{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--dim);margin-top:12px}.lejant>span{display:inline-flex;gap:8px;align-items:center}
 /* ayrıntı paneli */
 #panel{position:fixed;inset:0;display:none;z-index:10}#panel.acik{display:block}
@@ -219,6 +220,7 @@ td.bos-durum{padding:24px 8px;color:var(--dim);cursor:default}
             <span><span class="k tam"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span> doğru</span><span><span class="k kismi"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></span> kısmen</span>
             <span><span class="k sifir"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span> yanlış</span><span><span class="k bos">boş</span> cevap yok</span>
             <span><span class="k hata"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg></span> kontrol edilemedi</span>
+            <span><span class="gec" style="margin:0">geç</span> son tarihten sonra gönderildi</span>
           </div>
         </section>
       </div>
@@ -242,12 +244,12 @@ td.bos-durum{padding:24px 8px;color:var(--dim);cursor:default}
   <div class="kutu" role="dialog" aria-modal="true" aria-labelledby="pBaslik" tabindex="-1"></div>
 </div>
 
-<script type="application/json" id="veri">{"sunucu": "https://script.google.com/macros/s/AKfycbzgpBCVkK62h_FrnTuDgKSwbbH4FWcX6kVIj1kbE-5vnPLYbVN0EJLk06Id7qdLfuJd/exec", "odevler": [{"id": "odev01", "kisa": "Ödev 1", "ad": "Python temelleri", "aciklama": "print, değişkenler, input, koşullar, döngüler, liste ve demet", "alistirmalar": [{"no": "1", "baslik": "Kendinizi tanıtın"}, {"no": "2", "baslik": "Değişkenlerle hesaplama"}, {"no": "3", "baslik": "Sevdiğiniz gen"}, {"no": "4", "baslik": "Tek mi, çift mi?"}, {"no": "5", "baslik": "Kan bağışı uygunluğu"}, {"no": "6", "baslik": "Çarpım tablosu ve geri sayım"}, {"no": "7", "baslik": "Hasta ateş listesi"}, {"no": "8", "baslik": "Amino asit demeti"}], "dosya": "https://colab.research.google.com/drive/16mgAkn0EKJv8qb_yDycotOOVygUfi0uB?usp=sharing", "teslim": "15 Aralık 2026 Salı", "ders": "1 Aralık Salı günü yaptığımız Biyoinformatikte Python Temelleri ve Veri Analizi dersinin ödevi"}]}</script>
+<script type="application/json" id="veri">{"sunucu": "https://script.google.com/macros/s/AKfycbzgpBCVkK62h_FrnTuDgKSwbbH4FWcX6kVIj1kbE-5vnPLYbVN0EJLk06Id7qdLfuJd/exec", "odevler": [{"id": "odev01", "kisa": "Ödev 1", "ad": "Python temelleri", "aciklama": "print, değişkenler, input, koşullar, döngüler, liste ve demet", "alistirmalar": [{"no": "1", "baslik": "Kendinizi tanıtın"}, {"no": "2", "baslik": "Değişkenlerle hesaplama"}, {"no": "3", "baslik": "Sevdiğiniz gen"}, {"no": "4", "baslik": "Tek mi, çift mi?"}, {"no": "5", "baslik": "Kan bağışı uygunluğu"}, {"no": "6", "baslik": "Çarpım tablosu ve geri sayım"}, {"no": "7", "baslik": "Hasta ateş listesi"}, {"no": "8", "baslik": "Amino asit demeti"}], "dosya": "https://colab.research.google.com/drive/16mgAkn0EKJv8qb_yDycotOOVygUfi0uB?usp=sharing", "teslim": "15 Aralık 2026 Salı, 23.59", "son": "2026-12-15T23:59:59+03:00", "ders": "1 Aralık Salı günü yaptığımız Biyoinformatikte Python Temelleri ve Veri Analizi dersinin ödevi"}]}</script>
 <script>
 {
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const tarih = z => { const d = new Date(z); return isNaN(d) ? '' : d.toLocaleString('tr-TR', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}); };
+const tarih = z => { const d = new Date(z); return isNaN(d) ? '' : d.toLocaleString('tr-TR', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Istanbul'}); };
 const SVG = d => `<svg class="ik" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const IKON = {tam: SVG('<path d="M20 6 9 17l-5-5"/>'), sifir: SVG('<path d="M18 6 6 18M6 6l12 12"/>'), kismi: SVG('<path d="M5 12h14"/>'),
   hata: SVG('<circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/>'), bos: '', yok: ''};
@@ -314,6 +316,8 @@ async function yukle() {
 
 const durumBul = (t, no) => t?.alistirmalar.find(a => a.no === no)?.durum || (t ? 'yok' : '');
 
+const gecMi = t => !!(t && secili.son) && new Date(t.zaman) > new Date(secili.son);
+const GEC = '<span class="gec">geç</span>';
 function ozetCiz() {
   const gelen = satirlar.filter(s => s.son), n = gelen.length, A = secili.alistirmalar;
   const ort = n ? gelen.reduce((t, s) => t + s.son.dogru, 0) / n : 0;
@@ -321,8 +325,8 @@ function ozetCiz() {
   $('#ozet').innerHTML = `<div><h3>${esc(secili.kisa)} · katılım</h3><div class="rakamlar">
     <div class="rakam"><b>${n}<span class="dim" style="font-size:.5em;font-weight:400"> / ${satirlar.filter(s => !s.listedeYok).length}</span></b><span>gönderen</span></div>
     <div class="rakam"><b>${ort.toLocaleString('tr-TR', {maximumFractionDigits: 1})}</b><span>ortalama doğru / ${A.length}</span></div>
-    <div class="rakam"><b>${hepsi}</b><span>hepsi doğru</span></div></div>
-    <p class="dim kucuk" style="margin-top:12px">Her öğrencinin son gönderimi sayılır</p></div>
+    <div class="rakam"><b>${hepsi}</b><span>hepsi doğru</span></div>${secili.son ? `<div class="rakam"><b>${gelen.filter(s => gecMi(s.son)).length}</b><span>geç teslim</span></div>` : ''}</div>
+    <p class="dim kucuk" style="margin-top:12px">Her öğrencinin son gönderimi sayılır${secili.son ? `. Son tarih: ${esc(tarih(secili.son))}; sonrasında gelenler “geç” işaretli` : ''}</p></div>
     <div><h3>Alıştırma başına doğru oranı</h3><div class="cubuklar">${(() => {
       const oran = A.map(a => n ? gelen.filter(s => durumBul(s.son, a.no) === 'tam').length / n : 0);
       const en = Math.min(...oran), vurgu = n && en < Math.max(...oran);
@@ -348,7 +352,7 @@ function ciz() {
     if (!t) return `<tr class="gelmedi" data-i="${i}"><td class="isim">${esc(s.ad)}</td><td class="puan dim" style="font-size:15px;font-weight:400">göndermedi</td>${A.map(() => '<td class="n"></td>').join('')}<td class="n"></td><td></td></tr>`;
     return `<tr tabindex="0" data-i="${i}"><td class="isim">${esc(s.ad)}${s.listedeYok ? '<small>listede yok</small>' : ''}</td><td class="puan">${t.dogru}<span class="dim" style="font-size:15px;font-weight:400"> / ${t.toplam}</span></td>${
       A.map(a => { const d = durumBul(t, a.no); return `<td class="n"><span class="k ${d}" title="A${esc(a.no)}: ${ETIKET[d]}">${d ? IKON[d] || (d === 'bos' ? 'boş' : '') : ''}</span></td>`; }).join('')
-    }<td class="n">${s.denemeler.length}</td><td class="dim" style="white-space:nowrap">${esc(tarih(t.zaman))}</td></tr>`;
+    }<td class="n">${s.denemeler.length}</td><td class="dim" style="white-space:nowrap">${esc(tarih(t.zaman))}${gecMi(t) ? GEC : ''}</td></tr>`;
   }).join('');
   $('#tablo').innerHTML = bas + `<tbody>${govde || `<tr><td colspan="${A.length + 4}" class="bos-durum">Henüz gönderim yok</td></tr>`}</tbody>`;
 }
@@ -361,11 +365,11 @@ function panelAc(i, d) {
   const s = satirlar[i]; if (!s.son) return;
   acik = i; d = d ?? s.denemeler.length - 1;
   const t = s.denemeler[d], sira = gorunen.indexOf(i);
-  const h = [`<div class="bas"><div><h2 id="pBaslik">${esc(s.ad)}</h2><p class="dim kucuk" style="overflow-wrap:anywhere">${esc(t.dosya)} · yazdığı ad: ${esc(t.yazilan)}</p></div>
+  const h = [`<div class="bas"><div><h2 id="pBaslik">${esc(s.ad)}</h2><p class="dim kucuk" style="overflow-wrap:anywhere">${esc(t.dosya)} · yazdığı ad: ${esc(t.yazilan)} · ${esc(tarih(t.zaman))}${gecMi(t) ? GEC : ''}</p></div>
     <div style="display:grid;gap:8px;justify-items:end"><div class="toplam">${t.dogru}<span class="dim" style="font-size:20px;font-weight:400"> / ${t.toplam} doğru</span></div>
     <div class="satir"><button type="button" data-git="-1" ${sira <= 0 ? 'disabled' : ''}>${SVG('<path d="m15 18-6-6 6-6"/>')}Önceki</button><button type="button" data-git="1" ${sira < 0 || sira >= gorunen.length - 1 ? 'disabled' : ''}>Sonraki${SVG('<path d="m9 18 6-6-6-6"/>')}</button><button type="button" id="kapat">Kapat</button></div></div></div><div class="ic">`];
   if (s.denemeler.length > 1) h.push(`<div class="denemeler" aria-label="Gönderimler">${s.denemeler.map((x, j) =>
-    `<button type="button" data-deneme="${j}" aria-pressed="${j === d}">${j + 1}. · ${esc(tarih(x.zaman))} · ${x.dogru}/${x.toplam}</button>`).join('')}</div>`);
+    `<button type="button" data-deneme="${j}" aria-pressed="${j === d}">${j + 1}. · ${esc(tarih(x.zaman))} · ${x.dogru}/${x.toplam}${gecMi(x) ? ' · geç' : ''}</button>`).join('')}</div>`);
   for (const a of t.alistirmalar) {
     h.push(`<div class="alis"><h3>${ETI(a.no)}${esc(a.baslik)} <span class="d ${a.durum}">${IKON[a.durum]}${ETIKET[a.durum]}</span></h3>`);
     if (a.kontroller.length) h.push(transkript(a.kontroller));
@@ -389,10 +393,10 @@ function git(adim) {
 
 function tabloSatirlari() {
   const A = secili.alistirmalar;
-  const r = [['Öğrenci', 'Doğru', 'Alıştırma', ...A.map(a => 'A' + a.no), 'Deneme', 'Son gönderim']];
+  const r = [['Öğrenci', 'Doğru', 'Alıştırma', ...A.map(a => 'A' + a.no), 'Deneme', 'Son gönderim', 'Geç teslim']];
   for (const i of gorunen) {
     const s = satirlar[i], t = s.son;
-    r.push([s.ad, t ? t.dogru : '', t ? t.toplam : '', ...A.map(a => t ? ETIKET[durumBul(t, a.no)] : ''), s.denemeler.length, t ? tarih(t.zaman) : 'göndermedi']);
+    r.push([s.ad, t ? t.dogru : '', t ? t.toplam : '', ...A.map(a => t ? ETIKET[durumBul(t, a.no)] : ''), s.denemeler.length, t ? tarih(t.zaman) : 'göndermedi', gecMi(t) ? 'evet' : '']);
   }
   return r;
 }
