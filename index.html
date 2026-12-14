@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#141517">
-<title>Ödevler · Biyoinformatik Uygulamaları Eğitimi</title>
+<title>Dersler ve materyaller · Biyoinformatik Uygulamaları Eğitimi</title>
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400&display=swap" rel="stylesheet">
@@ -42,7 +42,7 @@ p code,li code{font-size:.9em;background:var(--yuzey2);border-radius:4px;padding
 .ust{border-bottom:1px solid var(--cizgi)}
 .ust .kap{display:flex;align-items:center;gap:16px;min-height:64px}
 .marka{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;margin-right:auto}
-.marka img{width:40px;height:40px;border-radius:8px;background:#fff}
+.marka img{width:40px;height:40px;border-radius:50%;background:#fff}
 .marka .ad{display:grid;line-height:1.3}.marka .ad b{font-size:16px;font-weight:500}.marka .ad span{font-size:13px;color:var(--dim)}
 .gez{display:flex;align-items:center;gap:4px;flex:none}.gez .kisa{display:none}
 .gez a,.gez button{font:500 15px Roboto,sans-serif;color:var(--ink2);background:none;border:0;border-radius:8px;min-height:40px;padding:0 12px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .15s var(--egri),color .15s var(--egri)}
@@ -98,7 +98,10 @@ footer{border-top:1px solid var(--cizgi);padding:24px 0}
 footer .kap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
 footer img{width:min(280px,100%);border-radius:8px}
 footer p{font-size:15px;color:var(--dim)}
-.alt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;min-height:36px;padding:4px 20px;background:var(--yuzey);border-top:1px solid var(--cizgi);font-size:13px;color:var(--ink2)}
+/* alt çubuk ekrana sabit; body altında aynı yükseklikte boşluk bırakılır */
+body{padding-bottom:36px}
+.alt{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:16px;height:36px;padding:0 20px;background:var(--yuzey);border-top:1px solid var(--cizgi);font-size:13px;color:var(--ink2)}
+.alt>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.alt>a{flex:none;white-space:nowrap}
 .alt a{color:var(--ink2);text-decoration:none}.alt a:hover{color:var(--ink);text-decoration:underline}
 .nokta{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--dim);margin-right:8px;vertical-align:1px}
 .nokta.hazir{background:var(--ok)}.nokta.hata{background:var(--red)}
@@ -113,62 +116,85 @@ footer p{font-size:15px;color:var(--dim)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
-/* öğrenci sayfası */
+/* dersler sayfası */
+.gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .giris{display:grid;grid-template-columns:minmax(0,1fr) 136px;gap:32px;align-items:center;margin-bottom:32px}
 .giris .lead{color:var(--ink2);max-width:60ch}
-.giris .maskot{width:136px;border-radius:16px;background:#fff}
-.adimlar{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:4px;font-size:15px;color:var(--ink2)}
-.adimlar li{display:flex;gap:12px;align-items:baseline}
-.odev-bilgi{display:grid;gap:12px;margin-top:-9px;padding:12px 16px 16px 48px;border:1px solid var(--mavi);border-top:0;border-radius:0 0 8px 8px;background:var(--yuzey2);font-size:15px}
-.odev[aria-pressed=true]:has(+.odev-bilgi){border-radius:8px 8px 0 0}
-.odev-bilgi dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px}.odev-bilgi dt{color:var(--dim)}.odev-bilgi dd{margin:0;overflow-wrap:anywhere}
-.odev-bilgi .dikkat{color:var(--amb);border:1px solid var(--amb-cizgi);background:var(--amb-bg);border-radius:8px;padding:8px 12px}
-@media(max-width:640px){.odev-bilgi{padding-left:16px}.odev-bilgi dl{grid-template-columns:1fr;gap:0}.odev-bilgi dd+dt{margin-top:8px}}
-.adimlar .et{color:var(--mavi);width:12px}
-.teslim{display:grid;gap:20px}
-.alan{display:grid;gap:8px}.alan>.etk{font-size:15px;font-weight:500;color:var(--ink2)}
-#odevler{display:grid;gap:8px}
-.odev{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:4px 12px;align-items:center;text-align:left;width:100%;border:1px solid var(--cizgi2);border-radius:8px;padding:12px 16px;cursor:pointer;background:var(--bg);font:inherit;color:var(--ink);white-space:normal;min-height:0;justify-content:stretch}
-.odev::before{content:"";width:16px;height:16px;border-radius:50%;border:1.5px solid var(--dim);box-sizing:border-box;grid-row:1/3}
-.odev[aria-pressed=true]{border-color:var(--mavi);background:var(--mavi-bg)}.odev[aria-pressed=true]::before{border:5px solid var(--mavi)}
-.odev b{font-weight:500}.odev .ac{grid-column:2;font-size:15px;color:var(--dim)}.odev .sayi{grid-row:1/3;grid-column:3;font-size:13px;color:var(--dim)}
-#dosyaKutu{border:1.5px dashed var(--cizgi2);border-radius:12px;padding:24px;display:grid;justify-items:center;gap:8px;text-align:center;transition:border-color .15s var(--egri),background-color .15s var(--egri)}
-#dosyaKutu .ik{color:var(--dim)}
-#dosyaKutu.ust{border-color:var(--mavi);background:var(--mavi-bg)}
-#dosyaKutu.dolu{border-style:solid;border-color:var(--ok-cizgi);background:var(--ok-bg)}#dosyaKutu.dolu .ik{color:var(--ok)}
-#dosyaAd{color:var(--ink2)}#dosyaAd.secili{color:var(--ink);font-weight:500;overflow-wrap:anywhere}
-.gonder-satir{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}
-.gonder-satir .ana{min-height:48px;padding:0 24px;font-size:16px}
-.gizlilik{font-size:13px;color:var(--dim);flex:1 1 240px}
-#durum{font-size:15px;color:var(--ink2)}#durum:empty{display:none}
-/* sonuç */
-#sonuc{margin-top:40px;display:grid;gap:16px}
-.ozet{display:grid;gap:16px;scroll-margin-top:16px}
-.skor{font-size:48px;font-weight:500;line-height:1.05;font-variant-numeric:tabular-nums}.skor small{font-size:20px;color:var(--ink2);font-weight:400;margin-left:8px}
-.serit-a{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:8px}
-.serit-a a{display:grid;gap:8px;justify-items:center;padding:12px 4px;border-radius:8px;border:1px solid var(--cizgi2);color:var(--dim);text-decoration:none;transition:border-color .15s var(--egri)}
-.serit-a a .ik{width:20px;height:20px;stroke-width:2}.serit-a a .y{font-size:13px;line-height:20px}.serit-a a .et{color:inherit}
-.serit-a a.tam{background:var(--ok-bg);border-color:var(--ok-cizgi);color:var(--ok)}
-.serit-a a.kismi{background:var(--amb-bg);border-color:var(--amb-cizgi);color:var(--amb)}
-.serit-a a.sifir,.serit-a a.hata{background:var(--red-bg);border-color:var(--red-cizgi);color:var(--red)}
-.serit-a a.bos,.serit-a a.yok{border-style:dashed}
-.serit-a a:hover{border-color:currentColor}
-.kayit{padding:12px 16px;border-radius:8px;border:1px solid var(--cizgi2);font-size:15px}
-.kayit.ok{border-color:var(--ok-cizgi);background:var(--ok-bg)}.kayit.gec{border-color:var(--amb-cizgi);background:var(--amb-bg)}.kayit.hata{border-color:var(--red-cizgi);background:var(--red-bg);color:var(--red)}
-.kayit .satir{margin-top:8px}
-.uyarilar p{color:var(--amb);border:1px solid var(--amb-cizgi);background:var(--amb-bg);border-radius:8px;padding:8px 12px;font-size:15px}
-.grup{margin-top:16px;display:grid;gap:8px}.grup>h2{margin-bottom:4px}
-.alis{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:12px;scroll-margin-top:16px}
-.alis>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 16px;min-height:56px;cursor:pointer;border-radius:12px}
-.alis>summary::-webkit-details-marker{display:none}
-.alis>summary:hover{background:var(--yuzey2)}
-.alis>summary h3{flex:1}.alis>summary .acik{color:var(--dim);transition:transform .15s var(--egri)}.alis[open]>summary .acik{transform:rotate(90deg)}
-.alis>summary .not-say{font-size:13px;color:var(--dim)}
-.alis .ic{padding:4px 16px 16px 16px;display:grid;gap:12px}
-.alis .baslik-k{font-size:13px;font-weight:500;color:var(--dim);margin-bottom:-4px}
-details.calisma>summary{cursor:pointer;color:var(--mavi);font-size:15px;min-height:32px;display:inline-flex;align-items:center}
-details.calisma .kosu{font-size:13px;color:var(--dim);margin:8px 0 4px}
-@media(max-width:640px){.giris{grid-template-columns:minmax(0,1fr)}.giris .maskot{display:none}.serit-a{grid-template-columns:repeat(4,minmax(0,1fr))}.skor{font-size:40px}.alis>summary{flex-wrap:wrap;gap:4px 12px}.alis>summary h3{flex:1 1 60%}.gonder-satir .ana{width:100%}}
+.giris .maskot{width:136px;height:136px;border-radius:16px;background:#fff;object-fit:cover}
+/* sıradaki ders */
+#siradaki{margin-bottom:32px}
+#siradaki .etk{font-size:13px;color:var(--dim);margin-bottom:8px}
+#siradaki .satir{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+#siradaki h2{font-size:24px;line-height:1.3;margin:0 0 4px}
+#siradaki .ne{color:var(--ink2)}
+#siradaki a.git{margin-left:auto}
+/* teslim süresi dolmamış ödev: tek satır */
+.acik-odev{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:16px 24px;margin:-16px 0 32px}
+.acik-odev .ik{color:var(--mavi)}
+.acik-odev p{flex:1 1 240px;margin:0;display:flex;gap:12px;align-items:center}
+.acik-odev span{display:grid;line-height:1.4}
+.acik-odev small{font-size:13px;color:var(--ink2)}
+.acik-odev .ana{display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:8px;text-decoration:none}
+/* bilgi kutusu */
+.bilgiler{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:40px}
+.bilgiler .panel{padding:20px}
+.bilgiler h3{margin-bottom:8px}
+.bilgiler ul{margin:0;padding-left:20px;color:var(--ink2);font-size:15px;display:grid;gap:4px}
+/* ay ve dersler */
+.ay{margin-bottom:40px}
+.ay>h2{margin:0 0 16px;color:var(--ink2);font-size:16px}
+.ders{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;padding:24px 0;border-top:1px solid var(--cizgi);scroll-margin-top:16px}
+.ders .tarih{display:grid;justify-items:center;align-content:start;align-self:start;gap:0;padding:8px 0;border:1px solid var(--cizgi2);border-radius:12px;background:var(--yuzey);font-variant-numeric:tabular-nums;line-height:1.3}
+.ders .tarih b{font-size:24px;font-weight:500}
+.ders .tarih span{font-size:13px;color:var(--ink2)}
+.ders .tarih .gun{color:var(--dim)}
+.ust-satir{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;font-size:15px;color:var(--ink2);margin-bottom:4px}
+.ust-satir .no{color:var(--dim);font-variant-numeric:tabular-nums}
+.bicim,.egitmen{display:inline-flex;align-items:center;gap:8px}
+.bicim .ik,.egitmen .ik{width:16px;height:16px}
+.bicim.online{color:var(--amb)}
+.bicim.belirsiz{color:var(--dim)}
+.rozet{font-size:13px;font-weight:500;padding:0 8px;border-radius:4px;line-height:22px;border:1px solid var(--cizgi2);color:var(--ink2)}
+.rozet.bugun,.rozet.siradaki{border-color:var(--mavi);color:var(--ink);background:var(--mavi-bg)}
+.ders h3{font-size:20px;line-height:1.35;margin:4px 0 8px}
+.ders h3.bos{color:var(--dim);font-size:16px;font-weight:400;margin-bottom:0}
+.ders .ozet{color:var(--ink2);margin-bottom:8px;max-width:68ch}
+.icerik{margin:0 0 12px;padding-left:20px;display:grid;gap:4px;max-width:68ch}
+.icerik li::marker{color:var(--dim)}
+.hazirlik,.not{font-size:15px;margin:0 0 12px;padding:8px 12px;border-radius:8px;border:1px solid var(--cizgi2);max-width:68ch}
+.hazirlik b{font-weight:500}
+.not{color:var(--amb);border-color:var(--amb-cizgi);background:var(--amb-bg)}
+.ders h4{font-size:13px;font-weight:500;color:var(--dim);margin:16px 0 8px}
+.materyaller ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.materyaller li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;border:1px solid var(--cizgi2);border-radius:12px;background:var(--yuzey)}
+.materyaller a.mat{display:flex;align-items:center;gap:12px;padding:12px 16px;color:var(--ink);text-decoration:none;min-width:0;border-radius:12px}
+.materyaller a.mat:hover{background:var(--yuzey2)}
+.materyaller a.mat .ik{color:var(--mavi)}
+.materyaller a.mat span{display:grid;line-height:1.35;min-width:0;overflow-wrap:anywhere}
+.materyaller a.mat small{font-size:13px;color:var(--dim)}
+.materyaller a.ek{font-size:13px;color:var(--ink2);padding:8px 12px;margin-right:8px;border-radius:8px;text-decoration:none;border:1px solid var(--cizgi2)}
+.materyaller a.ek:hover{color:var(--ink);background:var(--yuzey2)}
+.mat-not{grid-column:1/-1;margin:-4px 16px 12px 46px;font-size:13px;color:var(--dim)}
+.baglantilar ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.baglantilar a{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border:1px solid var(--cizgi2);border-radius:8px;font-size:15px;color:var(--ink2);text-decoration:none}
+.baglantilar a:hover{color:var(--ink);background:var(--yuzey2)}
+.baglantilar .ik{width:14px;height:14px;color:var(--dim)}
+/* konusu duyurulmamış ders: tek satır */
+.ders.ince{padding:16px 0}
+.ders.ince .tarih{padding:4px 0}
+.ders.ince .tarih b{font-size:20px}
+/* geçmiş / bugün */
+.ders.gecti .tarih{background:none}
+.ders.bugun .tarih,.ders.siradaki .tarih{border-color:var(--mavi);background:var(--mavi-bg)}
+@media(max-width:640px){
+  .giris{grid-template-columns:minmax(0,1fr) 72px;gap:16px}.giris .maskot{width:72px;height:72px;border-radius:12px}
+  .bilgiler{grid-template-columns:minmax(0,1fr)}
+  .ders{grid-template-columns:56px minmax(0,1fr);gap:12px}
+  .ders .tarih b{font-size:20px}
+  .ders h3{font-size:18px}
+  #siradaki a.git{margin-left:0}
+  .mat-not{margin-left:16px}
+}
 </style>
 </head>
 <body>
@@ -183,8 +209,8 @@ details.calisma .kosu{font-size:13px;color:var(--dim);margin:8px 0 4px}
     </nav>
   </div>
   <nav class="sekmeler" aria-label="Bölümler"><div class="kap">
-    <a href="dersler/">Dersler ve materyaller</a>
-    <a href="./" aria-current="page">Ödevler</a>
+    <a href="./" aria-current="page">Dersler ve materyaller</a>
+    <a href="odevler/">Ödevler</a>
   </div></nav>
 </header>
 
@@ -192,37 +218,68 @@ details.calisma .kosu{font-size:13px;color:var(--dim);margin:8px 0 4px}
   <div class="kap">
     <section class="giris">
       <div>
-        <h1>Ödev teslimi</h1>
-        <p class="lead">Defterini yükle; kodun burada, kendi tarayıcında çalıştırılır ve hangi alıştırmaların doğru olduğunu görürsün.</p>
-        <ol class="adimlar">
-          <li><span class="et">1</span>Ödev dosyasını aç, Dosya → Drive'da bir kopya kaydet</li>
-          <li><span class="et">2</span>Kendi kopyanda çöz, Çalışma zamanı → Tümünü çalıştır</li>
-          <li><span class="et">3</span>Dosya → İndir → <code>.ipynb</code> indir</li>
-          <li><span class="et">4</span>Aşağıya yükle</li>
-        </ol>
+        <h1>Dersler ve materyaller</h1>
+        <p class="lead">İşlenen derslerin konuları, slaytları ve kullanılan siteler; gelecek derslerin tarihleri.</p>
       </div>
       <img class="maskot" src="img/maskot.webp" alt="Programın maskotları: EMBS ve Computer Society kuşları" width="520" height="520">
     </section>
 
-    <form id="form" class="panel teslim" novalidate>
-      <div class="alan"><span class="etk" id="odevEtk">Ödev</span><div id="odevler" role="group" aria-labelledby="odevEtk"></div></div>
-      <label class="alan"><span class="etk">Adın ve soyadın</span>
-        <input type="text" id="isim" autocomplete="name" placeholder="Programa kayıt olduğun şekliyle" required maxlength="80"></label>
-      <div class="alan"><span class="etk">Defterin</span>
-        <div id="dosyaKutu">
-          <svg class="ik" viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px"><path d="M12 15V4M7 9l5-5 5 5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg>
-          <span id="dosyaAd">.ipynb dosyasını buraya sürükle</span>
-          <label class="btn">Dosya seç<input type="file" id="dosya" accept=".ipynb"></label>
-        </div>
-      </div>
-      <div class="gonder-satir">
-        <button type="submit" class="ana" id="gonder"><span id="gonderYazi">Kontrol et ve gönder</span></button>
-        <p class="gizlilik">Adın, sonuçların ve kodun kaydedilir; defter dosyası saklanmaz.</p>
-      </div>
-      <div id="durum" role="status" aria-live="polite"></div>
-    </form>
+    <section id="siradaki" class="panel" hidden aria-live="polite"></section>
+    <div id="acikOdevler"></div>
 
-    <section id="sonuc" hidden aria-live="polite"></section>
+    <div class="bilgiler">
+      <section class="panel">
+        <h3>Sertifika ve devam</h3>
+        <ul>
+          <li>Oturumların en az %80'ine katılan ve program sonundaki uygulamalı sınavdan 70 ve üzeri alan katılımcılara EGESEM onaylı e-Devlet sertifikası verilir</li>
+          <li>Toplam 3 devamsızlık hakkın var</li>
+          <li>Katılımını <a href="https://ieeeegesb.org/etkinlikler/bioinformatik-egitimi" target="_blank" rel="noopener">ieeeegesb.org</a>'da hesabına girip etkinlik sayfasından kontrol edebilirsin</li>
+        </ul>
+      </section>
+      <section class="panel">
+        <h3>Derslere katılım</h3>
+        <ul>
+          <li>Yüz yüze derslere bilgisayarınla gel</li>
+          <li>Online derslerin bağlantısı WhatsApp grubunda paylaşılır; toplantıya kendi adınla katıl ve yoklama için sohbete öğrenci numaranı yaz</li>
+          <li>Yer ve biçim değişiklikleri önce WhatsApp grubunda duyurulur</li>
+        </ul>
+      </section>
+    </div>
+
+<section class="ay" aria-label="Kasım 2026"><h2>Kasım 2026</h2>
+<article class="ders" id="d-2026-11-17" data-tarih="2026-11-17"><div class="tarih" aria-hidden="true"><b>17</b><span>Kas</span><span class="gun">Salı</span></div><div class="govde"><span class="gizli">17 Kasım 2026 Salı</span><div class="ust-satir"><span class="no">1. ders</span><span class="bicim yuz"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Yüz yüze · AROM</span><span class="saat">17.30–20.00</span><span class="egitmen"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Arş. Gör. Seyit Metin Köroğlu</span><span class="rozet" hidden></span></div><h3>Biyoinformatiğe giriş</h3><p class="ozet">Açılış oturumu: biyolojik verinin nereden geldiği, biyoinformatiğin ne olduğu ve eğitim programının akışı.</p><ul class="icerik"><li>DNA, RNA, protein ve omik veri türleri</li><li>Biyoinformatik nedir, nasıl ortaya çıktı, neden gerekli</li><li>Bir dizileme deneyi: örnekten veriye</li><li>Uygulama alanları ve örnek bir analiz akışı</li><li>Yapay zekâ, makine öğrenmesi ve derin öğrenmeyle ilişkisi</li><li>Eğitim programının yedi modülü</li></ul><div class="materyaller"><h4>Materyaller</h4><ul><li><a class="mat" href="materyaller/01-biyoinformatige-giris.pdf"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg><span><small>Slaytlar · PDF</small>Biyoinformatiğe giriş</span></a><a class="ek" href="materyaller/01-biyoinformatige-giris.pptx" download>PPTX</a></li></ul></div></div></article>
+<article class="ders" id="d-2026-11-19" data-tarih="2026-11-19"><div class="tarih" aria-hidden="true"><b>19</b><span>Kas</span><span class="gun">Perşembe</span></div><div class="govde"><span class="gizli">19 Kasım 2026 Perşembe</span><div class="ust-satir"><span class="no">2. ders</span><span class="bicim yuz"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Yüz yüze · Temet Nosce</span><span class="saat">17.30–20.00</span><span class="egitmen"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Arş. Gör. Seyit Metin Köroğlu</span><span class="rozet" hidden></span></div><h3>Biyoinformatik ve moleküler evrim: mutasyonlardan doğal seçilime</h3><p class="ozet">DNA&#x27;daki tek bir değişikliğin proteine ve fenotipe nasıl yansıdığı, mutasyonların nasıl sınıflandırıldığı ve nasıl tespit edildiği.</p><ul class="icerik"><li>Replikasyon, transkripsiyon, translasyon ve genetik kod</li><li>Mutasyon türleri: spontan ve indüklenmiş, germ hattı ve somatik</li><li>Nokta mutasyonları: transisyon, transversiyon, eş anlamlı, missense, nonsense</li><li>Mutasyonun protein, gen ifadesi ve fenotip üzerindeki etkisi</li><li>Tespit yöntemleri: PCR, Sanger dizileme, yeni nesil dizileme</li><li>Dizi hizalama (global ve yerel) ve NCBI&#x27;da örnek dizi araması</li></ul><div class="materyaller"><h4>Materyaller</h4><ul><li><a class="mat" href="materyaller/02-mutasyonlardan-dogal-secilime.pdf"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg><span><small>Slaytlar · PDF</small>Mutasyonlardan doğal seçilime</span></a><a class="ek" href="materyaller/02-mutasyonlardan-dogal-secilime.pptx" download>PPTX</a></li><li><a class="mat" href="materyaller/02-ornek-dizi.txt"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><span><small>Dosya</small>Derste kullanılan örnek dizi (FASTA)</span></a></li></ul></div><div class="baglantilar"><h4>Derste kullanılan siteler</h4><ul><li><a href="https://www.ncbi.nlm.nih.gov/" target="_blank" rel="noopener">NCBI<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li></ul></div></div></article>
+<article class="ders" id="d-2026-11-24" data-tarih="2026-11-24"><div class="tarih" aria-hidden="true"><b>24</b><span>Kas</span><span class="gun">Salı</span></div><div class="govde"><span class="gizli">24 Kasım 2026 Salı</span><div class="ust-satir"><span class="no">3. ders</span><span class="bicim yuz"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Yüz yüze · AROM</span><span class="saat">17.30–20.00</span><span class="egitmen"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Arş. Gör. Seyit Metin Köroğlu</span><span class="rozet" hidden></span></div><h3>Biyolojik veri tabanları ve kanser genomiği verisi</h3><p class="ozet">Dizi, protein, yolak ve varyant veri tabanlarında gezinme; TCGA projesi ve GDC veri portalı üzerinde çalışma.</p><ul class="icerik"><li>Dizi ve genom veri tabanları: NCBI, Ensembl, UCSC Genome Browser</li><li>Protein, etkileşim ve yolak veri tabanları: UniProt, RCSB PDB, STRING, KEGG</li><li>Varyant ve kimyasal veri: ClinVar, PubChem</li><li>TCGA projesi ve GDC veri portalında analiz</li><li>Kanser verisi araçları: cBioPortal, UCSC Xena, GTEx, GEPIA, UALCAN, TIMER</li></ul><div class="baglantilar"><h4>Derste kullanılan siteler</h4><ul><li><a href="https://www.ncbi.nlm.nih.gov/" target="_blank" rel="noopener">NCBI<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://www.ensembl.org/" target="_blank" rel="noopener">Ensembl<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://genome.ucsc.edu/cgi-bin/hgTracks" target="_blank" rel="noopener">UCSC Genome Browser<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://www.uniprot.org/" target="_blank" rel="noopener">UniProt<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://www.rcsb.org/" target="_blank" rel="noopener">RCSB PDB<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://string-db.org/" target="_blank" rel="noopener">STRING<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://www.genome.jp/kegg/" target="_blank" rel="noopener">KEGG<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://www.ncbi.nlm.nih.gov/clinvar/" target="_blank" rel="noopener">ClinVar<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://pubchem.ncbi.nlm.nih.gov/" target="_blank" rel="noopener">PubChem<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://www.cancer.gov/about-nci/organization/dcb/research-programs/past-programs/tcga" target="_blank" rel="noopener">TCGA<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://portal.gdc.cancer.gov/" target="_blank" rel="noopener">GDC veri portalı<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://www.cbioportal.org/" target="_blank" rel="noopener">cBioPortal<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://xenabrowser.net/" target="_blank" rel="noopener">UCSC Xena<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://www.gtexportal.org/" target="_blank" rel="noopener">GTEx Portal<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://gepia3.bioinfoliu.com/" target="_blank" rel="noopener">GEPIA3<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://ualcan.path.uab.edu/" target="_blank" rel="noopener">UALCAN<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://compbio.cn/timer3/" target="_blank" rel="noopener">TIMER3<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://bio.tools/" target="_blank" rel="noopener">bio.tools<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li></ul></div></div></article>
+<article class="ders" id="d-2026-11-26" data-tarih="2026-11-26"><div class="tarih" aria-hidden="true"><b>26</b><span>Kas</span><span class="gun">Perşembe</span></div><div class="govde"><span class="gizli">26 Kasım 2026 Perşembe</span><div class="ust-satir"><span class="no">4. ders</span><span class="bicim online"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>Online · Google Meet</span><span class="saat">17.30–20.00</span><span class="egitmen"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Arş. Gör. Seyit Metin Köroğlu</span><span class="rozet" hidden></span></div><h3>Programlamaya ve Python&#x27;a giriş</h3><p class="ozet">Programlamanın ne olduğu, Python&#x27;ın biyoinformatikteki yeri ve kodun nerede yazılıp çalıştırıldığı; DNA dizisi üzerinde ilk kod örnekleri.</p><ul class="icerik"><li>Programlama nedir; derleyici ve yorumlayıcı farkı</li><li>Programlama dilleri ve Python&#x27;ın biyoinformatikteki ekosistemi</li><li>Python&#x27;ın temel yapı taşları ve yazım kuralları</li><li>IDE, ortam (environment), Jupyter defterleri ve Google Colab</li><li>Kod örnekleri: metinle DNA dizisi, koşullar, döngüler, sözlükle DNA&#x27;dan proteine çeviri, fonksiyonlar, hata mesajları, matplotlib ile grafik</li></ul><div class="materyaller"><h4>Materyaller</h4><ul><li><a class="mat" href="materyaller/04-programlamaya-ve-pythona-giris.pdf"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg><span><small>Slaytlar · PDF</small>Programlamaya ve Python&#x27;a giriş</span></a><a class="ek" href="materyaller/04-programlamaya-ve-pythona-giris.pptx" download>PPTX</a></li></ul></div></div></article>
+</section>
+<section class="ay" aria-label="Aralık 2026"><h2>Aralık 2026</h2>
+<article class="ders" id="d-2026-12-01" data-tarih="2026-12-01"><div class="tarih" aria-hidden="true"><b>1</b><span>Ara</span><span class="gun">Salı</span></div><div class="govde"><span class="gizli">1 Aralık 2026 Salı</span><div class="ust-satir"><span class="no">5. ders</span><span class="bicim online"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>Online · Google Meet</span><span class="saat">17.30–20.00</span><span class="egitmen"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Arş. Gör. Seyit Metin Köroğlu</span><span class="rozet" hidden></span></div><h3>Python temelleri ve Pandas ile veri analizi</h3><p class="ozet">Colab defterleri üzerinde uygulamalı Python ve Pandas. Ödev 1 bu dersin konularını kapsar.</p><ul class="icerik"><li>Python&#x27;a giriş defteri: print, değişkenler, input, koşullar, döngüler, liste ve demet</li><li>Pandas ile tablo verisi</li></ul><p class="not">Hava koşulları nedeniyle online yapıldı.</p><div class="materyaller"><h4>Materyaller</h4><ul><li><a class="mat" href="https://colab.research.google.com/drive/1RkGhCxFyx2Y-PGTpyzmM3RJIKVjI88Yb?usp=sharing" target="_blank" rel="noopener"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 9-3 3 3 3M16 9l3 3-3 3M13.5 6l-3 12"/></svg><span><small>Colab defteri</small>1. Python&#x27;a giriş</span></a><p class="mat-not">Yalnızca görüntüleme açık: Dosya → Drive&#x27;a bir kopya kaydet ile kendi kopyanda çalış</p></li><li><a class="mat" href="https://colab.research.google.com/drive/1ZOi6GU9pwKzMyuD9VSUYTvShFaKpFYsT?usp=sharing" target="_blank" rel="noopener"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 9-3 3 3 3M16 9l3 3-3 3M13.5 6l-3 12"/></svg><span><small>Colab defteri</small>2. Pandas</span></a><p class="mat-not">Yalnızca görüntüleme açık: Dosya → Drive&#x27;a bir kopya kaydet ile kendi kopyanda çalış</p></li><li><a class="mat" href="odevler/"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 13l2 2 4-4"/></svg><span><small>Ödev</small>Ödev 1 · Python temelleri</span></a><p class="mat-not">Son teslim 15 Aralık 23.59</p></li></ul></div></div></article>
+<article class="ders" id="d-2026-12-03" data-tarih="2026-12-03"><div class="tarih" aria-hidden="true"><b>3</b><span>Ara</span><span class="gun">Perşembe</span></div><div class="govde"><span class="gizli">3 Aralık 2026 Perşembe</span><div class="ust-satir"><span class="no">6. ders</span><span class="bicim yuz"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Yüz yüze · Genç Ofis</span><span class="saat">17.30–20.00</span><span class="egitmen"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Öğr. Gör. Dr. Umut Şahar</span><span class="rozet" hidden></span></div><h3>Protein yapısı ve yapı veri tabanları</h3><p class="ozet">Protein yapı dosyalarının okunması, 3B görselleştirme yazılımları ve yapı, dizi ve küçük molekül veri tabanları.</p><ul class="icerik"><li>.pdb dosyasında ATOM satırının anatomisi</li><li>3B yapı görselleştirme: PyMOL, UCSF ChimeraX, Mol* ve Jmol</li><li>Yapı, dizi ve küçük molekül veri tabanları</li><li>Örnek yapılar: BARD1 BRCT bölgesi (3FA2) ve 1PWL</li></ul><div class="baglantilar"><h4>Derste kullanılan siteler</h4><ul><li><a href="https://www.rcsb.org/" target="_blank" rel="noopener">RCSB PDB<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://www.ebi.ac.uk/pdbe/" target="_blank" rel="noopener">PDBe<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://alphafold.ebi.ac.uk/" target="_blank" rel="noopener">AlphaFold DB<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://www.uniprot.org/" target="_blank" rel="noopener">UniProt<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://www.ebi.ac.uk/jdispatcher/psa/emboss_water" target="_blank" rel="noopener">EMBOSS Water (ikili hizalama)<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://pubchem.ncbi.nlm.nih.gov/" target="_blank" rel="noopener">PubChem<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://www.bindingdb.org/" target="_blank" rel="noopener">BindingDB<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://pdbbind-plus.org.cn/browse" target="_blank" rel="noopener">PDBbind+<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://www.bv-brc.org/" target="_blank" rel="noopener">BV-BRC<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://www.rcsb.org/structure/3FA2" target="_blank" rel="noopener">3FA2 yapısı<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://www.rcsb.org/structure/1PWL" target="_blank" rel="noopener">1PWL yapısı<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://pubs.acs.org/bichaw/article-abstract/46/26/7706/3460363/Crystal-Structure-of-the-BARD1-BRCT-Domains" target="_blank" rel="noopener">BARD1 BRCT bölgesinin kristal yapısı (makale)<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li></ul></div></div></article>
+<article class="ders" id="d-2026-12-08" data-tarih="2026-12-08"><div class="tarih" aria-hidden="true"><b>8</b><span>Ara</span><span class="gun">Salı</span></div><div class="govde"><span class="gizli">8 Aralık 2026 Salı</span><div class="ust-satir"><span class="no">7. ders</span><span class="bicim yuz"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Yüz yüze · Genç Ofis</span><span class="saat">17.30–20.00</span><span class="egitmen"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Öğr. Gör. Dr. Umut Şahar</span><span class="rozet" hidden></span></div><h3>PyMOL ile yapı görselleştirme ve protein–ligand etkileşimleri</h3><p class="ozet">PyMOL&#x27;de yapı açıp inceleme, PLIP ile protein–ligand etkileşimlerini çıkarma ve moleküler modelleme araçlarını tanıma.</p><ul class="icerik"><li>PyMOL&#x27;de yapı açma: fetch 1bna, type=pdb, async=0</li><li>PLIP ile protein–ligand etkileşim profili</li><li>Moleküler modelleme ve docking araçları: AutoDock Vina, AutoDock4, Avogadro, Open Babel, Discovery Studio Visualizer</li></ul><p class="hazirlik"><b>Derse hazırlık:</b> PyMOL&#x27;ü kurup bilgisayarınla gel.</p><div class="baglantilar"><h4>Derste kullanılan siteler</h4><ul><li><a href="https://pymol.org/#download" target="_blank" rel="noopener">PyMOL<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://www.cgl.ucsf.edu/chimerax/download.html" target="_blank" rel="noopener">UCSF ChimeraX<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://vina.scripps.edu/downloads/" target="_blank" rel="noopener">AutoDock Vina<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://autodock.scripps.edu/download-autodock4/" target="_blank" rel="noopener">AutoDock4<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://avogadro.cc/install/index.html" target="_blank" rel="noopener">Avogadro<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://openbabel.org/docs/Installation/install.html" target="_blank" rel="noopener">Open Babel<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://discover.3ds.com/discovery-studio-visualizer-download" target="_blank" rel="noopener">Discovery Studio Visualizer<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://plip-tool.biotec.tu-dresden.de/plip-web/plip/index" target="_blank" rel="noopener">PLIP<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li></ul></div></div></article>
+<article class="ders" id="d-2026-12-10" data-tarih="2026-12-10"><div class="tarih" aria-hidden="true"><b>10</b><span>Ara</span><span class="gun">Perşembe</span></div><div class="govde"><span class="gizli">10 Aralık 2026 Perşembe</span><div class="ust-satir"><span class="no">8. ders</span><span class="bicim yuz"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Yüz yüze · Genç Ofis</span><span class="saat">17.30–20.00</span><span class="egitmen"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Arş. Gör. Seyit Metin Köroğlu</span><span class="rozet" hidden></span></div><h3>Anaconda ve VS Code ile bilgisayarında Python</h3><p class="ozet">Python&#x27;ı Colab dışında, kendi bilgisayarında Anaconda ve VS Code ile çalıştırmayı tanıma.</p><ul class="icerik"><li>Anaconda Distribution kurulumu ve kullanımı</li><li>VS Code ile Python</li></ul><p class="hazirlik"><b>Derse hazırlık:</b> Anaconda Distribution&#x27;ı (Miniconda değil) ve isteğe bağlı VS Code&#x27;u kurup gel.</p><div class="baglantilar"><h4>Derste kullanılan siteler</h4><ul><li><a href="https://www.anaconda.com/download/success?reg=skipped&amp;path=distribution" target="_blank" rel="noopener">Anaconda Distribution<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://code.visualstudio.com/download" target="_blank" rel="noopener">Visual Studio Code<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li></ul></div></div></article>
+<article class="ders ince" id="d-2026-12-15" data-tarih="2026-12-15"><div class="tarih" aria-hidden="true"><b>15</b><span>Ara</span><span class="gun">Salı</span></div><div class="govde"><span class="gizli">15 Aralık 2026 Salı</span><div class="ust-satir"><span class="no">9. ders</span><span class="bicim online"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>Online</span><span class="saat">17.30–20.00</span><span class="rozet" hidden></span></div><h3 class="bos">Konu duyurulacak</h3><p class="not">Ödev 1&#x27;in son teslim günü (23.59).</p></div></article>
+<article class="ders ince" id="d-2026-12-17" data-tarih="2026-12-17"><div class="tarih" aria-hidden="true"><b>17</b><span>Ara</span><span class="gun">Perşembe</span></div><div class="govde"><span class="gizli">17 Aralık 2026 Perşembe</span><div class="ust-satir"><span class="no">10. ders</span><span class="bicim belirsiz"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Yer ve biçim duyurulacak</span><span class="saat">17.30–20.00</span><span class="rozet" hidden></span></div><h3 class="bos">Konu duyurulacak</h3></div></article>
+<article class="ders ince" id="d-2026-12-22" data-tarih="2026-12-22"><div class="tarih" aria-hidden="true"><b>22</b><span>Ara</span><span class="gun">Salı</span></div><div class="govde"><span class="gizli">22 Aralık 2026 Salı</span><div class="ust-satir"><span class="no">11. ders</span><span class="bicim belirsiz"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Yer ve biçim duyurulacak</span><span class="saat">17.30–20.00</span><span class="rozet" hidden></span></div><h3 class="bos">Konu duyurulacak</h3></div></article>
+<article class="ders ince" id="d-2026-12-24" data-tarih="2026-12-24"><div class="tarih" aria-hidden="true"><b>24</b><span>Ara</span><span class="gun">Perşembe</span></div><div class="govde"><span class="gizli">24 Aralık 2026 Perşembe</span><div class="ust-satir"><span class="no">12. ders</span><span class="bicim belirsiz"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Yer ve biçim duyurulacak</span><span class="saat">17.30–20.00</span><span class="rozet" hidden></span></div><h3 class="bos">Konu duyurulacak</h3></div></article>
+<article class="ders ince" id="d-2026-12-29" data-tarih="2026-12-29"><div class="tarih" aria-hidden="true"><b>29</b><span>Ara</span><span class="gun">Salı</span></div><div class="govde"><span class="gizli">29 Aralık 2026 Salı</span><div class="ust-satir"><span class="no">13. ders</span><span class="bicim online"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>Online</span><span class="saat">17.30–20.00</span><span class="rozet" hidden></span></div><h3 class="bos">Konu duyurulacak</h3></div></article>
+</section>
+<section class="ay" aria-label="Şubat 2027"><h2>Şubat 2027</h2>
+<article class="ders ince" id="d-2027-02-16" data-tarih="2027-02-16"><div class="tarih" aria-hidden="true"><b>16</b><span>Şub</span><span class="gun">Salı</span></div><div class="govde"><span class="gizli">16 Şubat 2027 Salı</span><div class="ust-satir"><span class="no">14. ders</span><span class="bicim belirsiz"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Yer ve biçim duyurulacak</span><span class="saat">17.30–20.00</span><span class="rozet" hidden></span></div><h3 class="bos">Konu duyurulacak</h3></div></article>
+<article class="ders ince" id="d-2027-02-18" data-tarih="2027-02-18"><div class="tarih" aria-hidden="true"><b>18</b><span>Şub</span><span class="gun">Perşembe</span></div><div class="govde"><span class="gizli">18 Şubat 2027 Perşembe</span><div class="ust-satir"><span class="no">15. ders</span><span class="bicim belirsiz"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Yer ve biçim duyurulacak</span><span class="saat">17.30–20.00</span><span class="rozet" hidden></span></div><h3 class="bos">Konu duyurulacak</h3></div></article>
+<article class="ders ince" id="d-2027-02-23" data-tarih="2027-02-23"><div class="tarih" aria-hidden="true"><b>23</b><span>Şub</span><span class="gun">Salı</span></div><div class="govde"><span class="gizli">23 Şubat 2027 Salı</span><div class="ust-satir"><span class="no">16. ders</span><span class="bicim belirsiz"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Yer ve biçim duyurulacak</span><span class="saat">17.30–20.00</span><span class="rozet" hidden></span></div><h3 class="bos">Konu duyurulacak</h3></div></article>
+<article class="ders ince" id="d-2027-02-25" data-tarih="2027-02-25"><div class="tarih" aria-hidden="true"><b>25</b><span>Şub</span><span class="gun">Perşembe</span></div><div class="govde"><span class="gizli">25 Şubat 2027 Perşembe</span><div class="ust-satir"><span class="no">17. ders</span><span class="bicim belirsiz"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Yer ve biçim duyurulacak</span><span class="saat">17.30–20.00</span><span class="rozet" hidden></span></div><h3 class="bos">Konu duyurulacak</h3></div></article>
+</section>
+
+    <section class="panel" style="margin-bottom:40px">
+      <h3 style="margin-bottom:8px">Programın kalan başlıkları</h3>
+      <p class="dim kucuk" style="margin-bottom:8px">Açılış oturumunda tanıtılan yedi modülden henüz işlenmeyenler; ders tarihleri konular kesinleştikçe eklenir.</p>
+      <ul style="margin:0;padding-left:20px;display:grid;gap:4px">
+        <li>Laboratuvar verisinin analizi</li>
+        <li>Gen ekspresyon analizi</li>
+        <li>Makine öğrenmesi ve yapay zekâ</li>
+        <li>Derin öğrenme</li>
+      </ul>
+    </section>
   </div>
 </main>
 
@@ -233,754 +290,61 @@ details.calisma .kosu{font-size:13px;color:var(--dim);margin:8px 0 4px}
   </div>
 </footer>
 <div class="alt">
-  <span id="pyDurum"><i class="nokta"></i>Python hazırlanıyor</span>
-  <a href="https://github.com/melihcimen" target="_blank" rel="noopener">Made with <span role="img" aria-label="sevgi">❤️</span> in Izmir</a>
+  <span>Salı ve Perşembe · 17.30–20.00</span>
+  <a href="https://github.com/melihcimen" target="_blank" rel="noopener">Made by Melih in Izmir🌴</a>
 </div>
 
-<script type="text/plain" id="py-grader"># Ödev puanlayıcı çekirdeği. Tarayıcıda (Pyodide) ve normal Python'da aynı şekilde çalışır.
-# Bir ödevin testleri ayrı bir dosyada @alistirma(...) ile tanımlanır (bkz. odevler/).
-import ast
-import builtins
-import difflib
-import io
-import json
-import re
-import sys
-import time
-import traceback
-import types
-import unicodedata
-
-ODEV_ADI = "Ödev"
-BASLIK_DESENI = r"^\s*#{1,6}.*?al[ıi][şs]?t[ıi]rma\s*(\d+)"
-ISIM_DESENI = r"[İIiı]sim\s*Soy[İIiı]?s[İIiı]?m\w*\s*[:=]?(.*)"
-ALISTIRMALAR = []
-
-SATIR_SINIRI = 300_000     # bir koşuda öğrenci kodunun çalıştırabileceği en fazla satır
-SURE_SINIRI = 3.0          # saniye
-CIKTI_SINIRI = 20_000      # karakter
-OGRENCI_DOSYASI = "<öğrenci>"
-
-
-def alistirma(no, baslik, puan, verilen=()):
-    """Test fonksiyonunu bir alıştırmaya bağlar. verilen: şablonda hazır gelen kod satırları."""
-    def kaydet(f):
-        ALISTIRMALAR.append(dict(no=str(no), baslik=baslik, puan=puan,
-                                 verilen=[_sade(s) for s in verilen], f=f))
-        return f
-    return kaydet
-
-
-def sifirla():
-    ALISTIRMALAR.clear()
-
-
-def testleri_yukle(kaynak):
-    """Bir ödevin test dosyasını yükler; ödevin adını ve alıştırma listesini döndürür."""
-    global ODEV_ADI, BASLIK_DESENI
-    yedek = list(ALISTIRMALAR)
-    sifirla()
-    ns = {"__name__": "odev_testleri"}
-    try:
-        exec(compile(kaynak, "<testler>", "exec"), ns)
-        if not ALISTIRMALAR:
-            raise ValueError("Test dosyasında @alistirma ile tanımlanmış alıştırma yok")
-    except BaseException:
-        ALISTIRMALAR[:] = yedek
-        raise
-    ODEV_ADI = ns.get("ODEV_ADI", "Ödev")
-    BASLIK_DESENI = ns.get("BASLIK_DESENI", r"^\s*#{1,6}.*?al[ıi][şs]?t[ıi]rma\s*(\d+)")
-    return ozet()
-
-
-# ---------- metin yardımcıları ----------
-_TR = str.maketrans("ıçğöşüâîû", "icgosuaiu")
-
-
-def norm(s):
-    """Büyük/küçük harf, Türkçe karakter ve boşluk farklarını yok sayar."""
-    s = unicodedata.normalize("NFC", str(s)).replace("İ", "i").replace("I", "ı").lower()
-    s = unicodedata.normalize("NFD", s.translate(_TR))
-    s = "".join(ch for ch in s if not unicodedata.combining(ch))
-    return re.sub(r"\s+", " ", s).strip()
-
-
-def sayilar(metin):
-    return [float(x) for x in re.findall(r"-?\d+(?:[.,]\d+)?", str(metin).replace(",", "."))]
-
-
-def _sade(satir):
-    return re.sub(r"\s+", "", satir)
-
-
-# ---------- çalıştırma ----------
-class ZamanAsimi(Exception):
-    pass
-
-
-class GirdiBitti(Exception):
-    pass
-
-
-class _Yazici(io.TextIOBase):
-    def __init__(self, kosu):
-        self.kosu = kosu
-
-    def writable(self):
-        return True
-
-    def write(self, s):
-        self.kosu._yaz("out", s)
-        return len(s)
-
-
-_YOK = object()
-
-
-def _yalin(ad):
-    return norm(ad).replace("_", "").replace(" ", "")
-
-
-class EsnekAlan(dict):
-    """Öğrencinin değişkenleri. Testin aradığı ad yoksa büyük/küçük harf, Türkçe karakter ya da bir iki harf
-    farkıyla yazılmış değişkeni bulur ve bunu not eder (cevap yine de kabul edilir)."""
-
-    def __init__(self, *a):
-        super().__init__(*a)
-        self.notlar = []
-
-    def _bul(self, ad):
-        adaylar = [k for k, v in dict.items(self) if isinstance(k, str) and not k.startswith("__")
-                   and not isinstance(v, (types.ModuleType, types.FunctionType, types.BuiltinFunctionType, type))]
-        y = _yalin(ad)
-        for k in adaylar:
-            if _yalin(k) == y:
-                return k
-        # yazım hatası: ilk üç harf aynı ve benzerlik yüksek (g_sayisi / c_sayisi gibi farklı adları karıştırmaz)
-        uygun = [(difflib.SequenceMatcher(None, _yalin(k), y).ratio(), k) for k in adaylar
-                 if len(y) >= 4 and _yalin(k)[:3] == y[:3]]
-        uygun = [u for u in uygun if u[0] >= 0.8]
-        return max(uygun)[1] if uygun else None
-
-    def get(self, ad, varsayilan=None):
-        if dict.__contains__(self, ad):
-            return dict.__getitem__(self, ad)
-        k = self._bul(ad) if isinstance(ad, str) else None
-        if k is None:
-            return varsayilan
-        not_ = f"Değişkenin adı “{ad}” olmalıydı, kodda “{k}” yazılmış (yine de kabul edildi)."
-        if not_ not in self.notlar:
-            self.notlar.append(not_)
-        return dict.__getitem__(self, k)
-
-    def __missing__(self, ad):
-        v = self.get(ad, _YOK)
-        if v is _YOK:
-            raise KeyError(ad)
-        return v
-
-
-class Kosu:
-    """Öğrenci kodunun bir kez çalıştırılması: çıktı, değişkenler, hata."""
-
-    def __init__(self, etiket, girdiler):
-        self.etiket = etiket
-        self.girdiler = [g if isinstance(g, tuple) else ((), g) for g in girdiler]
-        self.kullanilan = [False] * len(self.girdiler)
-        self.transkript = []      # [tür, metin]: out | prompt | in | err
-        self.cikti = ""           # yalnızca print / görüntülenen değerler (input soruları hariç)
-        self.ns = EsnekAlan()
-        self.hata = None
-        self.girdi_sayisi = 0
-        self._boyut = 0
-
-    def _yaz(self, tur, s):
-        if not s:
-            return
-        self._boyut += len(s)
-        if self._boyut > CIKTI_SINIRI:
-            raise ZamanAsimi("Çıktı çok uzun (sonsuz döngü olabilir)")
-        if tur == "out":
-            self.cikti += s
-        if self.transkript and self.transkript[-1][0] == tur:
-            self.transkript[-1][1] += s
-        else:
-            self.transkript.append([tur, s])
-
-    def _input(self, soru=""):
-        soru = str(soru)
-        self._yaz("prompt", soru)
-        ns = norm(soru)
-        secilen = None
-        for i, (anahtarlar, _) in enumerate(self.girdiler):
-            if not self.kullanilan[i] and any(norm(a) in ns for a in anahtarlar):
-                secilen = i
-                break
-        if secilen is None:
-            secilen = next((i for i, k in enumerate(self.kullanilan) if not k), None)
-        if secilen is None:
-            raise GirdiBitti("Kod beklenenden fazla input() istedi")
-        self.kullanilan[secilen] = True
-        self.girdi_sayisi += 1
-        deger = str(self.girdiler[secilen][1])
-        self._yaz("in", deger + "\n")
-        return deger
-
-    def sozluk(self):
-        return dict(etiket=self.etiket,
-                    girdiler=[d for _, d in self.girdiler],
-                    transkript=self.transkript, hata=self.hata)
-
-
-def _hazirla(kod):
-    """Colab'a özgü satırları (!pip, %magic) etkisizleştirir."""
-    satirlar = []
-    for s in kod.splitlines():
-        if re.match(r"^\s*[!%]", s):
-            s = re.sub(r"^(\s*)", r"\1pass  # ", s, count=1)
-        satirlar.append(s)
-    return "\n".join(satirlar)
-
-
-def _calistir(kod, kosu):
-    kod = _hazirla(kod)
-    agac = ast.parse(kod, OGRENCI_DOSYASI)
-    son = None
-    if agac.body and isinstance(agac.body[-1], ast.Expr):   # Colab hücrenin son ifadesini gösterir
-        son = ast.Expression(agac.body.pop().value)
-    bloklar = [compile(agac, OGRENCI_DOSYASI, "exec")]
-    if son is not None:
-        bloklar.append(compile(son, OGRENCI_DOSYASI, "eval"))
-
-    gomulu = dict(builtins.__dict__)
-    gomulu["input"] = kosu._input
-    gomulu["exit"] = gomulu["quit"] = lambda *a: (_ for _ in ()).throw(SystemExit())
-    gomulu["display"] = lambda *a, **k: print(*a)
-    kosu.ns = {"__builtins__": gomulu, "__name__": "__main__"}
-
-    sayac = [0]
-    bitis = time.perf_counter() + SURE_SINIRI
-
-    def izci(cerceve, olay, arg):
-        if cerceve.f_code.co_filename != OGRENCI_DOSYASI:
-            return None
-        if olay == "line":
-            sayac[0] += 1
-            if sayac[0] > SATIR_SINIRI or (sayac[0] % 1000 == 0 and time.perf_counter() > bitis):
-                raise ZamanAsimi("Zaman aşımı (sonsuz döngü olabilir)")
-        return izci
-
-    eski = (sys.stdout, sys.stderr, time.sleep)
-    yazici = _Yazici(kosu)
-    sys.stdout = sys.stderr = yazici
-    time.sleep = lambda *a: None
-    sys.settrace(izci)
-    try:
-        for i, blok in enumerate(bloklar):
-            deger = eval(blok, kosu.ns) if i == 1 else exec(blok, kosu.ns)
-            if i == 1 and deger is not None:
-                kosu._yaz("out", repr(deger) + "\n")
-    finally:
-        sys.settrace(None)
-        sys.stdout, sys.stderr, time.sleep = eski
-        kosu.ns = EsnekAlan(kosu.ns)
-
-
-def _aciklama(e, ns):
-    """Sık yapılan hatalar için öğrenciye Türkçe açıklama."""
-    if isinstance(e, NameError) and not isinstance(e, UnboundLocalError):
-        m = re.search(r"'(.+?)'", str(e))
-        ad = getattr(e, "name", None) or (m.group(1) if m else "")
-        if not ad:
-            return ""
-        adaylar = [k for k in builtins.__dict__ if not k.startswith("_")] + \
-                  [k for k in (ns or {}) if isinstance(k, str) and not k.startswith("__")]
-        for k in adaylar:
-            if k != ad and _yalin(k) == _yalin(ad):
-                return f"“{ad}” diye bir şey tanımlı değil. Python büyük/küçük harfe duyarlıdır: “{k}” yazmalısın."
-        yakin = difflib.get_close_matches(ad, adaylar, n=1, cutoff=0.75)
-        if yakin:
-            return f"“{ad}” diye bir şey tanımlı değil. “{yakin[0]}” mi yazmak istedin?"
-        return (f"“{ad}” tanımlı değil: bu adı kullanmadan önce ona bir değer vermelisin "
-                f"(metin yazmak istediysen tırnak unutulmuş olabilir).")
-    if isinstance(e, AttributeError):
-        ad, nesne = getattr(e, "name", None), getattr(e, "obj", None)
-        if ad and nesne is not None:
-            yakin = [k for k in dir(nesne) if not k.startswith("_") and k.lower() == ad.lower()] or \
-                difflib.get_close_matches(ad, [k for k in dir(nesne) if not k.startswith("_")], n=1, cutoff=0.75)
-            if yakin:
-                return f"“.{ad}” diye bir işlem yok. “.{yakin[0]}” mi yazmak istedin? (büyük/küçük harfe dikkat)"
-        return ""
-    if isinstance(e, IndentationError):
-        return "Girinti hatası: if, for, while gibi “:” ile biten satırların altındaki satırlar içeriden (4 boşluk) başlamalı."
-    if isinstance(e, SyntaxError):
-        return "Yazım (sözdizimi) hatası: eksik ya da fazla parantez, tırnak veya “:” olabilir."
-    metin = str(e)
-    if isinstance(e, TypeError) and ("str" in metin and ("concatenate" in metin or "operand" in metin)):
-        return "Metin (str) ile sayıyı doğrudan birleştiremezsin: sayıyı str() ile metne ya da metni int()/float() ile sayıya çevir."
-    if isinstance(e, TypeError) and "not all arguments converted during string formatting" in metin:
-        return "Metin üzerinde % işlemi yapılıyor: input() metin verir, sayı gibi kullanmak için int() ile çevir."
-    if isinstance(e, TypeError) and "not supported between instances of 'str'" in metin:
-        return "Metni sayıyla karşılaştıramazsın: input() metin verir, int() ya da float() ile sayıya çevir."
-    if isinstance(e, ValueError) and "invalid literal for int()" in metin:
-        return "int() bu değeri tam sayıya çeviremedi (ondalıklı sayı için float() kullanılır)."
-    if isinstance(e, ZeroDivisionError):
-        return "Sıfıra bölme yapılıyor."
-    if isinstance(e, IndexError):
-        return "Listede olmayan bir sıraya erişilmeye çalışılıyor (sıra numaraları 0'dan başlar)."
-    return ""
-
-
-def _hata_metni(e, ns=None):
-    if isinstance(e, (ZamanAsimi, GirdiBitti)):
-        return str(e)
-    if isinstance(e, SystemExit):
-        return "Kod exit() ile durdu"
-    satir = None
-    tb = e.__traceback__
-    while tb is not None:
-        if tb.tb_frame.f_code.co_filename == OGRENCI_DOSYASI:
-            satir = tb.tb_lineno
-        tb = tb.tb_next
-    if isinstance(e, SyntaxError):
-        satir = e.lineno
-    metin = "".join(traceback.format_exception_only(type(e), e)).strip().splitlines()[-1]
-    metin = re.sub(r"\.? Did you mean: .*$", "", metin)
-    metin = f"{metin} ({satir}. satır)" if satir else metin
-    try:
-        ek = _aciklama(e, ns)
-    except Exception:
-        ek = ""
-    return f"{metin}. {ek}" if ek else metin
-
-
-# ---------- bir alıştırmanın kontrolü ----------
-class Kontrol:
-    def __init__(self, kod):
-        self.kod = kod
-        self.kontroller = []
-        self.bilgiler = []
-        self.kosular = []
-        try:
-            self.agac = ast.parse(_hazirla(kod))
-            self.sozdizimi_hatasi = None
-        except SyntaxError as e:
-            self.agac = None
-            self.sozdizimi_hatasi = _hata_metni(e)
-
-    def calistir(self, girdiler=(), etiket=None):
-        """girdiler: sırayla verilecek değerler; ("anahtar", ...) ile soru metnine göre de eşlenebilir:
-        [(("yaş",), "30"), (("kilo",), "70")]"""
-        kosu = Kosu(etiket or ("Girdi: " + ", ".join(
-            str(g[1] if isinstance(g, tuple) else g) for g in girdiler) if girdiler else "Çalıştırma"),
-            girdiler)
-        try:
-            _calistir(self.kod, kosu)
-        except BaseException as e:   # öğrencinin her türlü hatası yakalanır
-            kosu.hata = _hata_metni(e, kosu.ns)
-            kosu._boyut = 0
-            kosu._yaz("err", kosu.hata)
-        self.kosular.append(kosu)
-        return kosu
-
-    def kontrol(self, kosul, aciklama, agirlik=1, ipucu=None):
-        ok = bool(kosul)
-        self.kontroller.append(dict(ok=ok, aciklama=aciklama, agirlik=agirlik,
-                                    ipucu=None if ok else ipucu))
-        return ok
-
-    def bilgi(self, metin):
-        if metin not in self.bilgiler:
-            self.bilgiler.append(metin)
-
-    def metin_var(self, metin, aranan, esik=0.85):
-        """aranan ifade çıktıda var mı? Büyük/küçük harf, Türkçe karakter, noktalama ve küçük yazım
-        farklarını (ör. “Deny başladı”) kabul eder; yazım farkını not eder."""
-        sade = lambda x: re.sub(r"\s+", " ", re.sub(r"[^\w\s]", " ", norm(x))).strip()
-        m, a = sade(metin), sade(aranan)
-        if not a or re.search(r"(?<!\w)" + re.escape(a) + r"(?!\w)", m):
-            return True
-        kelimeler, n = m.split(), len(a.split())
-        en = (0, "")
-        for boy in {max(1, n - 1), n, n + 1}:
-            for i in range(len(kelimeler) - boy + 1):
-                parca = " ".join(kelimeler[i:i + boy])
-                en = max(en, (difflib.SequenceMatcher(None, parca, a).ratio(), parca))
-        if en[0] >= esik:
-            self.bilgi(f"“{aranan}” yazımında küçük bir fark var (“{en[1]}”), kabul edildi.")
-            return True
-        return False
-
-    def notlari_topla(self):
-        for kosu in self.kosular:
-            for n in getattr(kosu.ns, "notlar", ()):
-                self.bilgi(n)
-
-    # sık kullanılan sorular
-    def dugumler(self, tur):
-        return [d for d in ast.walk(self.agac) if isinstance(d, tur)] if self.agac else []
-
-    def cagri_sayisi(self, ad):
-        return sum(1 for d in self.dugumler(ast.Call)
-                   if isinstance(d.func, ast.Name) and d.func.id == ad)
-
-    def kullaniyor(self, tur):
-        return bool(self.dugumler(tur))
-
-
-def _durum(alinan, puan):
-    if alinan >= puan - 1e-9:
-        return "tam"
-    return "kismi" if alinan > 0 else "sifir"
-
-
-def _bos_mu(kod, verilen):
-    for s in kod.splitlines():
-        s2 = s.strip()
-        if s2 and not s2.startswith("#") and _sade(s2) not in verilen:
-            return False
-    return True
-
-
-# ---------- defteri okuma ----------
-def _kaynak(hucre):
-    k = hucre.get("source", "")
-    return "".join(k) if isinstance(k, list) else str(k)
-
-
-def _isim_bul(hucreler):
-    for kod in hucreler:
-        for satir in kod.splitlines():
-            m = re.search(ISIM_DESENI, satir, re.I)
-            if m:
-                ad = m.group(1).strip().strip("#").strip().strip("\"'").strip()
-                if ad:
-                    return ad
-        for satir in kod.splitlines():       # isim = "Ali Veli" ya da # Ali Veli
-            m = re.search(r"[\"']([^\"']{3,})[\"']", satir) or re.match(r"^\s*#\s*(.{3,})$", satir)
-            if m and not re.search(ISIM_DESENI, satir, re.I):
-                return m.group(1).strip()
-    return ""
-
-
-def _dosyadan_isim(dosya):
-    ad = re.sub(r"\.ipynb$", "", dosya.split("/")[-1], flags=re.I)
-    return ad.rsplit(" - ", 1)[1].strip() if " - " in ad else ""
-
-
-def puanla(dosya, metin):
-    sonuc = dict(dosya=dosya, isim="", alistirmalar=[], toplam=0, enfazla=0, uyarilar=[], hata=None)
-    try:
-        nb = json.loads(metin)
-        hucreler = nb["cells"]
-    except Exception:
-        sonuc["hata"] = "Dosya okunamadı: geçerli bir .ipynb değil"
-        sonuc["isim"] = _dosyadan_isim(dosya) or dosya
-        sonuc["enfazla"] = sum(a["puan"] for a in ALISTIRMALAR)
-        return json.dumps(sonuc, ensure_ascii=False)
-
-    gruplar, on_kod, simdiki = {}, [], None
-    for h in hucreler:
-        kaynak = _kaynak(h)
-        if h.get("cell_type") == "markdown":
-            m = re.search(BASLIK_DESENI, kaynak, re.I | re.M)
-            if m:
-                simdiki = m.group(1)
-                gruplar.setdefault(simdiki, [])
-        elif h.get("cell_type") == "code":
-            (gruplar[simdiki] if simdiki else on_kod).append(h)
-
-    defter_ismi = _isim_bul([_kaynak(h) for h in on_kod])
-    dosya_ismi = _dosyadan_isim(dosya)
-    sonuc["isim"] = defter_ismi or dosya_ismi or dosya
-    sonuc["dosya_ismi"] = dosya_ismi
-    if not defter_ismi:
-        sonuc["uyarilar"].append("Defterde isim yazılmamış")
-
-    calistirilmamis = 0
-    for a in ALISTIRMALAR:
-        hucre = gruplar.get(a["no"])
-        kayit = dict(no=a["no"], baslik=a["baslik"], puan=a["puan"], alinan=0,
-                     kod="", kontroller=[], bilgiler=[], kosular=[], cikti_kayitli=False)
-        sonuc["enfazla"] += a["puan"]
-        if hucre is None:
-            kayit["durum"] = "yok"
-            kayit["bilgiler"].append("Bu alıştırmanın başlığı defterde bulunamadı")
-            sonuc["alistirmalar"].append(kayit)
-            continue
-        kod = "\n\n".join(_kaynak(h) for h in hucre)
-        kayit["kod"] = kod
-        kayit["cikti_kayitli"] = any(h.get("outputs") for h in hucre)
-        if _bos_mu(kod, a["verilen"]):
-            kayit["durum"] = "bos"
-            sonuc["alistirmalar"].append(kayit)
-            continue
-        if not kayit["cikti_kayitli"]:
-            calistirilmamis += 1
-
-        k = Kontrol(kod)
-        if k.sozdizimi_hatasi:
-            k.kontrol(False, "Kod çalışabiliyor", ipucu="Sözdizimi hatası: " + k.sozdizimi_hatasi)
-        else:
-            try:
-                a["f"](k)
-                k.notlari_topla()
-            except Exception as e:
-                kayit["durum"] = "hata"
-                k.bilgi("Puanlayıcı bu cevabı değerlendiremedi, elle bakın: " + _hata_metni(e))
-        toplam_agirlik = sum(c["agirlik"] for c in k.kontroller) or 1
-        gecen = sum(c["agirlik"] for c in k.kontroller if c["ok"])
-        kayit["alinan"] = round(a["puan"] * gecen / toplam_agirlik, 1)
-        kayit["durum"] = kayit.get("durum") or _durum(kayit["alinan"], a["puan"])
-        kayit["kontroller"] = k.kontroller
-        kayit["bilgiler"] += k.bilgiler
-        kayit["kosular"] = [x.sozluk() for x in k.kosular]
-        sonuc["toplam"] += kayit["alinan"]
-        sonuc["alistirmalar"].append(kayit)
-
-    yok = sum(1 for a in sonuc["alistirmalar"] if a["durum"] == "yok")
-    if ALISTIRMALAR and yok * 2 >= len(ALISTIRMALAR):
-        sonuc["uyarilar"].insert(0, "Defter seçili ödevle eşleşmiyor olabilir (alıştırma başlıkları bulunamadı)")
-    if calistirilmamis:
-        sonuc["uyarilar"].append(f"{calistirilmamis} cevabın çıktısı kayıtlı değil (çalıştırılmadan kaydedilmiş)")
-    sonuc["toplam"] = round(sonuc["toplam"], 1)
-    return json.dumps(sonuc, ensure_ascii=False)
-
-
-def ozet():
-    return json.dumps(dict(odev=ODEV_ADI, alistirmalar=[
-        dict(no=a["no"], baslik=a["baslik"], puan=a["puan"]) for a in ALISTIRMALAR]), ensure_ascii=False)
-</script>
-<script type="application/json" id="veri">{"sunucu": "https://script.google.com/macros/s/AKfycbzgpBCVkK62h_FrnTuDgKSwbbH4FWcX6kVIj1kbE-5vnPLYbVN0EJLk06Id7qdLfuJd/exec", "odevler": [{"id": "odev01", "kisa": "Ödev 1", "ad": "Python temelleri", "aciklama": "print, değişkenler, input, koşullar, döngüler, liste ve demet", "alistirmalar": [{"no": "1", "baslik": "Kendinizi tanıtın"}, {"no": "2", "baslik": "Değişkenlerle hesaplama"}, {"no": "3", "baslik": "Sevdiğiniz gen"}, {"no": "4", "baslik": "Tek mi, çift mi?"}, {"no": "5", "baslik": "Kan bağışı uygunluğu"}, {"no": "6", "baslik": "Çarpım tablosu ve geri sayım"}, {"no": "7", "baslik": "Hasta ateş listesi"}, {"no": "8", "baslik": "Amino asit demeti"}], "kaynak": "# Ödev 1 (Colab: 1_Aralik_Odev.ipynb, Drive id 16mgAkn0EKJv8qb_yDycotOOVygUfi0uB) için testler.\n# Her alıştırma: k.calistir(...) ile öğrenci kodunu çalıştır, k.kontrol(koşul, açıklama) ile puanlanan\n# maddeleri ekle. Alıştırmanın puanı, geçen maddelerin ağırlığı oranında verilir.\nimport ast\nimport re\nfrom grader import alistirma, norm, sayilar\n\nODEV_KISA = \"Ödev 1\"\nODEV_ADI = \"Python temelleri\"\nODEV_ACIKLAMA = \"print, değişkenler, input, koşullar, döngüler, liste ve demet\"\nODEV_DOSYA = \"https://colab.research.google.com/drive/16mgAkn0EKJv8qb_yDycotOOVygUfi0uB?usp=sharing\"\nODEV_TESLIM = \"15 Aralık 2026 Salı, 23.59\"\nODEV_SON = \"2026-12-15T23:59:59+03:00\"   # bundan sonraki gönderimler panelde \"geç teslim\"\nODEV_DERS = \"1 Aralık Salı günü yaptığımız Biyoinformatikte Python Temelleri ve Veri Analizi dersinin ödevi\"\n\n\ndef hatasiz(k, r):\n    return k.kontrol(r.hata is None, \"Kod hatasız çalışıyor\", ipucu=r.hata)\n\n\n@alistirma(1, \"Kendinizi tanıtın\", puan=10)\ndef a1(k):\n    r = k.calistir()\n    hatasiz(k, r)\n    k.kontrol(k.cagri_sayisi(\"print\") >= 2, \"İki ayrı print satırı var\",\n              ipucu=f\"{k.cagri_sayisi('print')} print bulundu\")\n    satirlar = [s for s in r.cikti.splitlines() if s.strip()]\n    k.kontrol(len(satirlar) >= 2, \"Ekrana iki satır yazıyor\", ipucu=f\"{len(satirlar)} satır yazdı\")\n\n\n@alistirma(2, \"Değişkenlerle hesaplama\", puan=10)\ndef a2(k):\n    r = k.calistir()\n    hatasiz(k, r)\n    ns = r.ns\n    k.kontrol(ns.get(\"g_sayisi\") == 12 and ns.get(\"c_sayisi\") == 8,\n              \"g_sayisi = 12 ve c_sayisi = 8\",\n              ipucu=f\"g_sayisi={ns.get('g_sayisi', 'yok')!r}, c_sayisi={ns.get('c_sayisi', 'yok')!r}\")\n    k.kontrol(ns.get(\"gc_toplam\") == 20, \"gc_toplam = 20\",\n              ipucu=f\"gc_toplam={ns.get('gc_toplam', 'yok')!r}\")\n    k.kontrol(20 in sayilar(r.cikti), \"Toplam (20) ekrana yazdırılıyor\")\n\n\n@alistirma(3, \"Sevdiğiniz gen\", puan=10)\ndef a3(k):\n    for gen in (\"BRCA1\", \"TP53\"):\n        r = k.calistir([gen])\n        k.kontrol(r.girdi_sayisi >= 1 and r.hata is None,\n                  f\"{gen} girilince input() ile alıp hatasız çalışıyor\",\n                  ipucu=r.hata or \"input() çağrılmadı\")\n        k.kontrol(norm(gen) in norm(r.cikti) and k.metin_var(r.cikti, \"En sevdiğin gen\"),\n                  f\"“En sevdiğin gen: {gen}” yazıyor\", ipucu=f\"Yazdığı: {r.cikti.strip()[:80]!r}\")\n    if not k.kullaniyor(ast.JoinedStr):\n        k.bilgi(\"f-string kullanılmamış (sorun değil, ama f\\\"...{gen}\\\" yazımı daha pratik).\")\n\n\ndef tek_cift(cikti):\n    n = norm(cikti)\n    tek, cift = bool(re.search(r\"\\btek\\b\", n)), bool(re.search(r\"\\bcift\\b\", n))\n    return \"tek\" if tek and not cift else \"cift\" if cift and not tek else None\n\n\n@alistirma(4, \"Tek mi, çift mi?\", puan=10)\ndef a4(k):\n    for sayi, beklenen in ((\"7\", \"tek\"), (\"10\", \"cift\"), (\"0\", \"cift\"), (\"-3\", \"tek\")):\n        r = k.calistir([sayi])\n        yazi = \"Tek sayı\" if beklenen == \"tek\" else \"Çift sayı\"\n        k.kontrol(r.hata is None and tek_cift(r.cikti) == beklenen, f\"{sayi} → “{yazi}”\",\n                  ipucu=r.hata or f\"Yazdığı: {r.cikti.strip()[:80]!r}\")\n\n\ndef bagis(cikti):\n    n = norm(cikti)\n    evet, hayir = \"yapabilir\" in n, \"yapamaz\" in n\n    return True if evet and not hayir else False if hayir and not evet else None\n\n\n@alistirma(5, \"Kan bağışı uygunluğu\", puan=15)\ndef a5(k):\n    durumlar = [\n        (\"30\", \"70\", True, \"\"), (\"17\", \"70\", False, \"yaş küçük\"),\n        (\"18\", \"50\", True, \"alt sınırlar dahil\"), (\"65\", \"50\", True, \"üst yaş sınırı dahil\"),\n        (\"66\", \"80\", False, \"yaş büyük\"), (\"30\", \"49\", False, \"kilo az\"),\n    ]\n    for yas, kilo, beklenen, not_ in durumlar:\n        r = k.calistir([((\"yas\", \"yaş\"), yas), ((\"kilo\", \"agirlik\", \"ağırlık\", \"kg\"), kilo)],\n                       etiket=f\"Yaş {yas}, kilo {kilo}\")\n        yazi = \"Bağış yapabilirsiniz.\" if beklenen else \"Bağış yapamazsınız.\"\n        k.kontrol(r.hata is None and bagis(r.cikti) is beklenen,\n                  f\"Yaş {yas}, kilo {kilo} → “{yazi}”\" + (f\" ({not_})\" if not_ else \"\"),\n                  ipucu=r.hata or f\"Yazdığı: {r.cikti.strip()[:80]!r}\")\n\n\n@alistirma(6, \"Çarpım tablosu ve geri sayım\", puan=15)\ndef a6(k):\n    r = k.calistir()\n    hatasiz(k, r)\n    tablo = {int(a): int(b) for a, b in re.findall(r\"7\\s*[xX×*]\\s*(\\d+)\\s*=\\s*(\\d+)\", r.cikti)}\n    k.kontrol(all(tablo.get(i) == 7 * i for i in range(1, 11)),\n              \"a) 7 x 1 = 7 … 7 x 10 = 70 eksiksiz\", agirlik=2,\n              ipucu=f\"Bulunan satırlar: {sorted(tablo)}\" if tablo else \"“7 x 1 = 7” biçiminde satır yok\")\n    k.kontrol(any(isinstance(d.iter, ast.Call) and getattr(d.iter.func, \"id\", \"\") == \"range\"\n                  for d in k.dugumler(ast.For)), \"a) for ve range kullanılmış\")\n    # b) tablo satırları dışındaki sayılar 10, 9, …, 1 sırasıyla gelmeli\n    kalan = re.sub(r\"7\\s*[xX×*]\\s*\\d+\\s*=\\s*\\d+\", \" \", r.cikti)\n    sira = [int(x) for x in re.findall(r\"(?<![\\d.])\\d+(?![\\d.])\", kalan)]\n    geri = list(range(10, 0, -1))\n    k.kontrol(any(sira[i:i + 10] == geri for i in range(len(sira))), \"b) 10'dan 1'e geri sayıyor\",\n              agirlik=2, ipucu=f\"Bulunan sayılar: {sira[:15]}\")\n    k.kontrol(k.kullaniyor(ast.While), \"b) while kullanılmış\")\n    k.kontrol(k.metin_var(r.cikti, \"Deney başladı\"), \"b) Sonda “Deney başladı!” yazıyor\")\n\n\n@alistirma(7, \"Hasta ateş listesi\", puan=15,\n           verilen=[\"sicakliklar = [36.6, 38.2, 37.0, 39.1, 36.9]\"])\ndef a7(k):\n    r = k.calistir()\n    hatasiz(k, r)\n    s = r.ns.get(\"sicakliklar\")\n    k.kontrol(isinstance(s, list) and len(s) == 6 and s[-1] == 39.0, \"Listeye 39.0 eklenmiş\",\n              ipucu=f\"sicakliklar = {s!r}\")\n    sayi = sayilar(r.cikti)\n    k.kontrol(any(abs(x - 37.8) < 0.01 for x in sayi), \"Ortalama (37.8) yazdırılıyor\",\n              ipucu=\"37.56 yazıyor: ortalama 39.0 eklenmeden hesaplanmış\"\n              if any(abs(x - 37.56) < 0.01 for x in sayi) else \"37.8 çıktıda yok\")\n    at = r.ns.get(\"atesli_hastalar\")\n    k.kontrol(isinstance(at, list) and at == [38.2, 39.1, 39.0], \"atesli_hastalar = [38.2, 39.1, 39.0]\",\n              ipucu=f\"atesli_hastalar = {at!r}\" if at is not None else \"atesli_hastalar adlı liste yok\")\n    k.kontrol(all(any(abs(x - v) < 1e-9 for x in sayi) for v in (38.2, 39.1, 39.0)),\n              \"Ateşli hastalar listesi yazdırılıyor\")\n    k.kontrol(k.kullaniyor(ast.For) or k.kullaniyor(ast.comprehension), \"for döngüsü kullanılmış\")\n    if not k.kullaniyor(ast.For) and k.kullaniyor(ast.comprehension):\n        k.bilgi(\"for döngüsü yerine liste üreteci (list comprehension) kullanılmış, kabul edildi.\")\n\n\ndef aromatik(cikti):\n    n = norm(cikti)\n    if \"degil\" in n:\n        return False\n    return True if \"aromatik\" in n else None\n\n\n@alistirma(8, \"Amino asit demeti\", puan=15)\ndef a8(k):\n    ilk = None\n    for harf, beklenen in ((\"W\", True), (\"Y\", True), (\"A\", False), (\"K\", False)):\n        r = k.calistir([harf])\n        ilk = ilk or r\n        yazi = \"Aromatik bir amino asit.\" if beklenen else \"Aromatik değil.\"\n        k.kontrol(r.hata is None and aromatik(r.cikti) is beklenen, f\"{harf} → “{yazi}”\",\n                  ipucu=r.hata or f\"Yazdığı: {r.cikti.strip()[:80]!r}\")\n    d = ilk.ns.get(\"aromatikler\")\n    k.kontrol(isinstance(d, tuple) and sorted(d) == [\"F\", \"W\", \"Y\"], \"aromatikler = (\\\"F\\\", \\\"W\\\", \\\"Y\\\") demeti\",\n              ipucu=f\"aromatikler = {d!r}\" + (\" (liste, demet değil)\" if isinstance(d, list) else \"\"))\n", "dosya": "https://colab.research.google.com/drive/16mgAkn0EKJv8qb_yDycotOOVygUfi0uB?usp=sharing", "teslim": "15 Aralık 2026 Salı, 23.59", "son": "2026-12-15T23:59:59+03:00", "ders": "1 Aralık Salı günü yaptığımız Biyoinformatikte Python Temelleri ve Veri Analizi dersinin ödevi"}]}</script>
+<script type="application/json" id="veri">{"dersler": [{"tarih": "2026-11-17", "no": 1, "konu": "Biyoinformatiğe giriş", "bicim": "yüz yüze", "yer": "AROM", "egitmen": "Arş. Gör. Seyit Metin Köroğlu", "saat": "17.30–20.00"}, {"tarih": "2026-11-19", "no": 2, "konu": "Biyoinformatik ve moleküler evrim: mutasyonlardan doğal seçilime", "bicim": "yüz yüze", "yer": "Temet Nosce", "egitmen": "Arş. Gör. Seyit Metin Köroğlu", "saat": "17.30–20.00"}, {"tarih": "2026-11-24", "no": 3, "konu": "Biyolojik veri tabanları ve kanser genomiği verisi", "bicim": "yüz yüze", "yer": "AROM", "egitmen": "Arş. Gör. Seyit Metin Köroğlu", "saat": "17.30–20.00"}, {"tarih": "2026-11-26", "no": 4, "konu": "Programlamaya ve Python'a giriş", "bicim": "online", "yer": "Google Meet", "egitmen": "Arş. Gör. Seyit Metin Köroğlu", "saat": "17.30–20.00"}, {"tarih": "2026-12-01", "no": 5, "konu": "Python temelleri ve Pandas ile veri analizi", "bicim": "online", "yer": "Google Meet", "egitmen": "Arş. Gör. Seyit Metin Köroğlu", "saat": "17.30–20.00"}, {"tarih": "2026-12-03", "no": 6, "konu": "Protein yapısı ve yapı veri tabanları", "bicim": "yüz yüze", "yer": "Genç Ofis", "egitmen": "Öğr. Gör. Dr. Umut Şahar", "saat": "17.30–20.00"}, {"tarih": "2026-12-08", "no": 7, "konu": "PyMOL ile yapı görselleştirme ve protein–ligand etkileşimleri", "bicim": "yüz yüze", "yer": "Genç Ofis", "egitmen": "Öğr. Gör. Dr. Umut Şahar", "saat": "17.30–20.00"}, {"tarih": "2026-12-10", "no": 8, "konu": "Anaconda ve VS Code ile bilgisayarında Python", "bicim": "yüz yüze", "yer": "Genç Ofis", "egitmen": "Arş. Gör. Seyit Metin Köroğlu", "saat": "17.30–20.00"}, {"tarih": "2026-12-15", "no": 9, "konu": "", "bicim": "online", "yer": "", "egitmen": "", "saat": "17.30–20.00"}, {"tarih": "2026-12-17", "no": 10, "konu": "", "bicim": "", "yer": "", "egitmen": "", "saat": "17.30–20.00"}, {"tarih": "2026-12-22", "no": 11, "konu": "", "bicim": "", "yer": "", "egitmen": "", "saat": "17.30–20.00"}, {"tarih": "2026-12-24", "no": 12, "konu": "", "bicim": "", "yer": "", "egitmen": "", "saat": "17.30–20.00"}, {"tarih": "2026-12-29", "no": 13, "konu": "", "bicim": "online", "yer": "", "egitmen": "", "saat": "17.30–20.00"}, {"tarih": "2027-02-16", "no": 14, "konu": "", "bicim": "", "yer": "", "egitmen": "", "saat": "17.30–20.00"}, {"tarih": "2027-02-18", "no": 15, "konu": "", "bicim": "", "yer": "", "egitmen": "", "saat": "17.30–20.00"}, {"tarih": "2027-02-23", "no": 16, "konu": "", "bicim": "", "yer": "", "egitmen": "", "saat": "17.30–20.00"}, {"tarih": "2027-02-25", "no": 17, "konu": "", "bicim": "", "yer": "", "egitmen": "", "saat": "17.30–20.00"}], "odevler": [{"kisa": "Ödev 1", "ad": "Python temelleri", "teslim": "15 Aralık 2026 Salı, 23.59", "son": "2026-12-15T23:59:59+03:00"}]}</script>
 <script>
 {
+// Dersleri bugünün tarihine göre işaretler (Türkiye saati) ve "sıradaki ders" kutusunu doldurur.
+// Test için adres sonuna ?bugun=2026-12-15 eklenebilir.
 const $ = s => document.querySelector(s);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v0.28.3/full/';
-const SVG = d => `<svg class="ik" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
-const IKON = {tam: SVG('<path d="M20 6 9 17l-5-5"/>'), sifir: SVG('<path d="M18 6 6 18M6 6l12 12"/>'), kismi: SVG('<path d="M5 12h14"/>'),
-  hata: SVG('<circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/>'), bos: '', yok: ''};
-const ETIKET = {tam: 'Doğru', kismi: 'Kısmen doğru', sifir: 'Yanlış', bos: 'Boş', yok: 'Bulunamadı', hata: 'Kontrol edilemedi'};
-const depo = {al(k) { try { return localStorage.getItem('odev-teslim:' + k); } catch { return null; } },
-  koy(k, v) { try { localStorage.setItem('odev-teslim:' + k, v); } catch {} }};
-const VERI = JSON.parse($('#veri').textContent);
-const SUNUCU = VERI.sunucu, odevler = VERI.odevler;
-let secili = odevler.find(o => o.id === depo.al('odev')) || odevler[odevler.length - 1];
-let dosya = null, sonGonderim = null, yuklenenTest = null, mesgul = false;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const {dersler, odevler} = JSON.parse($('#veri').textContent);
+const AY = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+const GUN = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+const test = new URLSearchParams(location.search).get('bugun');
+const bugun = /^\d{4}-\d{2}-\d{2}$/.test(test || '') ? test
+  : new Intl.DateTimeFormat('sv-SE', {timeZone: 'Europe/Istanbul'}).format(new Date());
+const tarihYaz = t => { const [y, a, g] = t.split('-').map(Number); return `${g} ${AY[a - 1]} ${GUN[new Date(Date.UTC(y, a - 1, g)).getUTCDay()]}`; };
 
-// ---------- Python (Pyodide) çalışanı ----------
-const WORKER = `importScripts('${PYODIDE}pyodide.js');
-let g = null, py = null;
-// Defterin import ettiği paketleri (numpy, pandas…) çalıştırmadan önce yükler; yüklenemeyen paket öğrenci kodunda hata olarak görünür.
-async function paketler(metin) {
-  let nb; try { nb = JSON.parse(metin); } catch (x) { return; }
-  for (const h of (nb && Array.isArray(nb.cells) ? nb.cells : [])) {
-    if (h.cell_type !== 'code') continue;
-    const k = Array.isArray(h.source) ? h.source.join('') : String(h.source || '');
-    if (/^\\s*(import|from)\\s/m.test(k)) { try { await py.loadPackagesFromImports(k); } catch (x) {} }
-  }
-}
-onmessage = async e => { const m = e.data; try {
-  if (m.tur === 'baslat') { py = await loadPyodide({indexURL: '${PYODIDE}'});
-    py.FS.writeFile('/home/pyodide/grader.py', m.grader);
-    py.runPython('import sys\\nsys.path.insert(0, "/home/pyodide")'); g = py.pyimport('grader');
-    postMessage({id: m.id}); }
-  else if (m.tur === 'testler') postMessage({id: m.id, ozet: g.testleri_yukle(m.kaynak)});
-  else if (m.tur === 'puanla') { await paketler(m.metin); postMessage({id: m.id, json: g.puanla(m.ad, m.metin)}); }
-} catch (err) { postMessage({id: m.id, hata: String(err && err.message || err)}); } };`;
-let worker = null, hazir = null, sayac = 0;
-const bekleyen = new Map();
-
-function cagir(m, sure) {
-  return new Promise((ok, red) => {
-    const id = ++sayac;
-    const t = sure ? setTimeout(() => { bekleyen.delete(id); red(new Error('zaman')); }, sure) : null;
-    bekleyen.set(id, {ok, red, t});
-    worker.postMessage({...m, id});
-  });
-}
-
-function baslat() {
-  if (worker) worker.terminate();
-  for (const b of bekleyen.values()) { clearTimeout(b.t); b.red(new Error('yeniden başlatıldı')); }
-  bekleyen.clear(); yuklenenTest = null;
-  worker = new Worker(URL.createObjectURL(new Blob([WORKER], {type: 'text/javascript'})));
-  worker.onmessage = e => {
-    const m = e.data, b = bekleyen.get(m.id);
-    if (!b) return;
-    bekleyen.delete(m.id); clearTimeout(b.t);
-    m.hata ? b.red(new Error(m.hata)) : b.ok(m);
-  };
-  worker.onerror = e => { for (const b of bekleyen.values()) { clearTimeout(b.t); b.red(new Error(e.message || 'Python yüklenemedi')); } bekleyen.clear(); };
-  hazir = cagir({tur: 'baslat', grader: $('#py-grader').textContent}, 180000);
-  pyDurumYaz('Python hazırlanıyor');
-  hazir.then(() => pyDurumYaz('Python hazır · Pyodide 0.28', 'hazir'), () => pyDurumYaz('Python yüklenemedi, sayfayı yenile', 'hata'));
-  return hazir;
-}
-
-async function testleriHazirla() {
-  await hazir;
-  if (yuklenenTest !== secili.id) { await cagir({tur: 'testler', kaynak: secili.kaynak}, 30000); yuklenenTest = secili.id; }
-}
-
-function durum(html) { $('#durum').innerHTML = html; }
-
-// ---------- ödev seçimi ----------
-function odevCiz() {
-  $('#odevler').innerHTML = odevler.map(o => `<button type="button" class="odev" data-id="${esc(o.id)}" aria-pressed="${secili.id === o.id}">
-    <b>${esc(o.kisa)} · ${esc(o.ad)}</b><span class="ac">${esc(o.aciklama)}</span><span class="sayi">${o.alistirmalar.length} alıştırma</span></button>` +
-    (secili.id === o.id ? bilgi(o) : '')).join('');
-}
-const gecMi = (o, zaman = Date.now()) => !!o.son && new Date(zaman) > new Date(o.son);
-// Seçili ödevin kendi bilgileri (ders, dosya linki, son teslim), kartının hemen altında
-function bilgi(o) {
-  const h = [], dl = [];
-  if (o.ders) h.push(`<p>${esc(o.ders)}.</p>`);
-  if (o.dosya) dl.push(`<dt>Ödev dosyası</dt><dd><a href="${esc(o.dosya)}" target="_blank" rel="noopener">${esc(o.dosya)}</a></dd>`);
-  if (o.teslim) dl.push(`<dt>Son teslim</dt><dd>${esc(o.teslim)}</dd>`);
-  if (dl.length) h.push(`<dl>${dl.join('')}</dl>`);
-  if (gecMi(o)) h.push('<p class="dikkat">Teslim süresi doldu. Yine de gönderebilirsin; gönderimin geç teslim olarak işaretlenir.</p>');
-  else if (o.dosya) h.push('<p class="dikkat">Ödev dosyası için editör erişimi istemeyin. Dosya → Drive\'da bir kopya kaydet ile kendi kopyanızı oluşturup onun üzerinde çalışın.</p>');
-  return h.length ? `<div class="odev-bilgi">${h.join('')}</div>` : '';
-}
-$('#odevler').addEventListener('click', e => {
-  const b = e.target.closest('.odev'); if (!b || mesgul) return;
-  secili = odevler.find(o => o.id === b.dataset.id); depo.koy('odev', secili.id); odevCiz();
-  $('#sonuc').hidden = true;
-});
-
-// ---------- dosya ----------
-const kutu = $('#dosyaKutu');
-function dosyaAl(f) {
-  if (!f) return;
-  if (!/\.ipynb$/i.test(f.name)) {
-    dosya = null; $('#dosyaAd').className = ''; $('#dosyaAd').textContent = '.ipynb dosyasını buraya sürükle'; kutu.classList.remove('dolu');
-    durum(`<span class="uyari">Yalnızca .ipynb dosyası yükleyebilirsin (${esc(f.name)} değil). Colab'da Dosya → İndir → .ipynb indir.</span>`);
-    return;
-  }
-  if (f.size > 20 * 1024 * 1024) { durum('<span class="uyari">Dosya çok büyük (20 MB üstü).</span>'); return; }
-  dosya = f; $('#dosyaAd').className = 'secili'; $('#dosyaAd').textContent = f.name; kutu.classList.add('dolu'); durum('');
-}
-$('#dosya').onchange = e => { dosyaAl(e.target.files[0]); e.target.value = ''; };
-document.addEventListener('dragover', e => { e.preventDefault(); kutu.classList.add('ust'); });
-document.addEventListener('dragleave', e => { if (!e.relatedTarget) kutu.classList.remove('ust'); });
-document.addEventListener('drop', e => { e.preventDefault(); kutu.classList.remove('ust'); dosyaAl(e.dataTransfer.files[0]); });
-
-// ---------- kontrol ve gönderim ----------
-$('#isim').value = depo.al('isim') || '';
-$('#form').addEventListener('submit', async e => {
-  e.preventDefault();
-  if (mesgul) return;
-  const isim = $('#isim').value.trim().replace(/\s+/g, ' ');
-  if (isim.split(' ').length < 2) { durum('<span class="uyari">Adını ve soyadını birlikte yaz.</span>'); $('#isim').focus(); return; }
-  if (!dosya) { durum('<span class="uyari">Önce .ipynb dosyanı seç.</span>'); return; }
-  depo.koy('isim', isim);
-  mesgul = true; $('#gonder').disabled = true; sayacYaz('[*]', true); $('#sonuc').hidden = true;
-  try {
-    // aynı dosya ve ödev zaten kontrol edildiyse yalnızca yeniden kaydet (ör. ad düzeltildi)
-    if (!(sonGonderim && sonGonderim.dosyaNesne === dosya && sonGonderim.odev === secili)) {
-      let metin;
-      try { metin = await dosya.text(); JSON.parse(metin); }
-      catch { durum("<span class=\"uyari\">Bu dosya açılamadı. Colab'da Dosya → İndir → .ipynb indir ile indirdiğinden emin ol.</span>"); return; }
-      durum('Python hazırlanıyor… İlk seferde 10–20 saniye sürebilir.');
-      try { await testleriHazirla(); }
-      catch (err) { durum(`<span class="uyari">Python yüklenemedi (${esc(err.message)}). Sayfayı yenileyip tekrar dene.</span>`); baslat(); return; }
-      durum('Kodun çalıştırılıyor ve kontrol ediliyor…');
-      let s;
-      try { s = JSON.parse((await cagir({tur: 'puanla', ad: dosya.name, metin}, 60000)).json); }
-      catch (err) {
-        baslat();
-        durum(err.message === 'zaman'
-          ? '<span class="uyari">Kodun 60 saniyede bitmedi. Sonsuz döngü olabilir; kontrol edip tekrar dene.</span>'
-          : `<span class="uyari">Kontrol sırasında hata oldu: ${esc(err.message)}</span>`);
-        return;
-      }
-      if (s.hata) { durum(`<span class="uyari">${esc(s.hata)}</span>`); return; }
-      if (s.alistirmalar.every(a => a.durum === 'yok')) {
-        durum(`<span class="uyari">Bu defterde ${esc(secili.kisa)} alıştırmaları bulunamadı. Doğru ödevi seçtiğinden ve alıştırma başlıklarını silmediğinden emin ol.</span>`);
-        return;
-      }
-      ++kosuSayisi;
-      sonGonderim = {sonuc: s, dosya: dosya.name, dosyaNesne: dosya, odev: secili};
-    }
-    await gonder();
-  } finally { mesgul = false; $('#gonder').disabled = false; sayacYaz(); }
-});
-
-// Sonuç ancak kaydedildikten sonra gösterilir.
-async function gonder() {
-  const g = sonGonderim; if (!g) return;
-  const isim = $('#isim').value.trim().replace(/\s+/g, ' ');
-  durum('Sonucun kaydediliyor…');
-  const tekrar = ' Düzeltip “Kontrol et ve gönder”e tekrar bas; kodun yeniden çalıştırılmaz.';
-  try {
-    const r = await fetch(SUNUCU, {method: 'POST', body: JSON.stringify({islem: 'teslim', odev: g.odev.id, isim, dosya: g.dosya,
-      alistirmalar: g.sonuc.alistirmalar.map(a => ({no: a.no, baslik: a.baslik, durum: a.durum, kod: a.kod.slice(0, 4000),
-        kontroller: a.kontroller.map(c => ({ok: c.ok, aciklama: c.aciklama, ipucu: c.ipucu})), bilgiler: a.bilgiler}))})});
-    const j = await r.json();
-    if (j.ok) { durum(''); ciz(g.sonuc, g.odev, j.ogrenci, gecMi(g.odev)); odevCiz(); return; }
-    if (j.hata === 'isim') durum(`<span class="uyari">${esc(j.mesaj)}${tekrar}</span>`);
-    else if (j.hata === 'bekle') durum(`<span class="uyari">${esc(j.mesaj)}</span>`);
-    else durum(`<span class="uyari">Sonucun kaydedilemedi: ${esc(j.hata)}</span>`);
-  } catch (err) {
-    durum('<span class="uyari">Sonucun kaydedilemedi (bağlantı sorunu). İnternetini kontrol edip tekrar gönder.</span>');
+let siradaki = null;
+for (const d of dersler) {
+  const el = document.getElementById('d-' + d.tarih), rozet = el.querySelector('.rozet');
+  if (d.tarih < bugun) { el.classList.add('gecti'); continue; }
+  if (!siradaki) {
+    siradaki = d;
+    const ad = d.tarih === bugun ? 'Bugün' : 'Sıradaki ders';
+    el.classList.add(d.tarih === bugun ? 'bugun' : 'siradaki');
+    rozet.textContent = ad; rozet.className = 'rozet ' + (d.tarih === bugun ? 'bugun' : 'siradaki'); rozet.hidden = false;
   }
 }
 
-function transkript(t) {
-  return t.map(([tur, m]) => tur === 'out' ? esc(m) : `<span class="${{prompt: 'p', in: 'g', err: 'e'}[tur]}">${esc(m)}</span>`).join('') || '<span class="p">(çıktı yok)</span>';
+const kutu = $('#siradaki');
+if (siradaki) {
+  const d = siradaki;
+  const nerede = d.bicim === 'online' ? `Online${d.yer ? ' · ' + esc(d.yer) : ''}`
+    : d.bicim ? `Yüz yüze${d.yer ? ' · ' + esc(d.yer) : ''}` : 'Yer ve biçim duyurulacak';
+  kutu.innerHTML = `<p class="etk">${d.tarih === bugun ? 'Bugünkü ders' : 'Sıradaki ders'}</p>
+    <div class="satir"><div><h2>${tarihYaz(d.tarih)} · ${esc(d.saat)}</h2>
+    <p class="ne">${d.konu ? esc(d.konu) + ' · ' : ''}${nerede}${d.egitmen ? ' · ' + esc(d.egitmen) : ''}</p></div>
+    <a class="git" href="#d-${d.tarih}">Derse git</a></div>`;
+} else {
+  kutu.innerHTML = '<p class="etk">Program</p><h2>Tüm dersler tamamlandı</h2>';
 }
+kutu.hidden = false;
 
-const OK_SAG = SVG('<path d="m9 18 6-6-6-6"/>').replace('class="ik"', 'class="ik acik"');
-// kod: yorum satırlarını renklendir
-const kodHtml = k => k.split('\n').map(s => /^\s*#/.test(s) ? `<span class="yorum">${esc(s)}</span>` : esc(s)).join('\n');
+// Teslim süresi dolmamış ödevler (eski ana sayfa linkiyle gelen öğrenci ödevi bulabilsin)
+const simdi = test ? new Date(test + 'T12:00:00+03:00') : new Date();
+$('#acikOdevler').innerHTML = odevler.filter(o => simdi <= new Date(o.son)).map(o => `
+  <section class="panel acik-odev" aria-label="Açık ödev">
+    <p><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 13l2 2 4-4"/></svg>
+    <span><b>${esc(o.kisa)} · ${esc(o.ad)}</b><small>Son teslim ${esc(o.teslim)}</small></span></p>
+    <a class="ana" href="odevler/">Ödevi teslim et</a>
+  </section>`).join('');
 
-function alisKart(x, acik) {
-  const c = [];
-  if (x.durum === 'bos') c.push('<p class="not">Bu alıştırmaya cevap yazılmamış.</p>');
-  if (x.durum === 'yok') c.push('<p class="not">Bu alıştırmanın başlığı defterde bulunamadı. Başlık hücrelerini silmeden çöz.</p>');
-  if (x.durum === 'hata') c.push('<p class="not">Bu alıştırma otomatik kontrol edilemedi; ekip elle bakacak.</p>');
-  const ks = [...x.kontroller].sort((a, b) => a.ok - b.ok);   // önce yanlışlar
-  if (ks.length) c.push(`<ul class="kontroller">${ks.map(k => `<li class="${k.ok ? '' : 'x'}"><span class="i" role="img" aria-label="${k.ok ? 'doğru' : 'yanlış'}">${k.ok ? IKON.tam : IKON.sifir}</span><span>${esc(k.aciklama)}${k.ipucu ? `<small>${esc(k.ipucu)}</small>` : ''}</span></li>`).join('')}</ul>`);
-  if (x.bilgiler.length) c.push(`<div class="notlar-b">${x.bilgiler.map(b => `<p>${esc(b)}</p>`).join('')}</div>`);
-  if (x.kod && x.kod.trim()) c.push(`<p class="baslik-k">Kodun</p><pre class="kod">${kodHtml(x.kod)}</pre>`);
-  if (x.kosular.length) c.push(`<details class="calisma"><summary>Kodun çalışınca ne yazdı? (${x.kosular.length} deneme)</summary>${x.kosular.map(k => `<p class="kosu">${esc(k.etiket)}</p><pre class="tr kod">${transkript(k.transkript)}</pre>`).join('')}</details>`);
-  const notSay = x.durum === 'tam' && x.bilgiler.length ? `<span class="not-say">${x.bilgiler.length} not</span>` : '';
-  return `<details class="alis" id="a-${esc(x.no)}"${acik ? ' open' : ''}><summary><span class="et">[A${esc(x.no)}]</span><h3>${esc(x.baslik)}</h3>${notSay}<span class="d ${x.durum}">${IKON[x.durum]}${ETIKET[x.durum]}</span>${OK_SAG}</summary><div class="ic">${c.join('')}</div></details>`;
 }
-
-function ciz(s, odev, ogrenci, gec) {
-  const a = s.alistirmalar, n = a.length;
-  const say = d => a.filter(x => x.durum === d).length;
-  const dogru = say('tam');
-  const diger = [['kismi', 'kısmen doğru'], ['sifir', 'yanlış'], ['bos', 'boş'], ['yok', 'bulunamadı'], ['hata', 'kontrol edilemedi']]
-    .map(([d, y]) => say(d) ? `${say(d)} ${y}` : '').filter(Boolean).join(' · ');
-  const uyarilar = (s.uyarilar || []).filter(u => /eşleşmiyor/.test(u));
-  const duzelt = a.filter(x => x.durum !== 'tam'), tamam = a.filter(x => x.durum === 'tam');
-  const h = [`<div class="panel ozet" id="b-sonuc">
-    <div><p class="dim kucuk">${esc(odev.kisa)} · ${esc(odev.ad)}</p>
-    <div class="skor">${dogru} / ${n}<small>doğru</small></div>
-    <p class="dim">${diger || (dogru === n ? 'Hepsi doğru, tebrikler' : '')}</p></div>
-    <ol class="serit-a" aria-label="Alıştırmalar">${a.map(x => `<li><a class="${x.durum}" href="#a-${esc(x.no)}" title="${esc(x.baslik)}: ${ETIKET[x.durum]}"><span class="et">[A${esc(x.no)}]</span>${IKON[x.durum] || `<span class="y">${x.durum === 'bos' ? 'boş' : '–'}</span>`}</a></li>`).join('')}</ol>
-    ${uyarilar.length ? `<div class="uyarilar">${uyarilar.map(u => `<p>${esc(u)}</p>`).join('')}</div>` : ''}
-    ${gec ? `<p class="kayit gec">Kaydedildi: <b>${esc(ogrenci)}</b> · son tarihten sonra geldiği için geç teslim olarak işaretlendi.</p>`
-      : `<p class="kayit ok">Kaydedildi: <b>${esc(ogrenci)}</b></p>`}</div>`];
-  if (duzelt.length) h.push(`<div class="grup"><h2>Düzeltmen gerekenler</h2>${duzelt.map(x => alisKart(x, true)).join('')}</div>`);
-  if (tamam.length) h.push(`<div class="grup"><h2>Doğru olanlar</h2>${tamam.map(x => alisKart(x, false)).join('')}</div>`);
-  const sonuc = $('#sonuc');
-  sonuc.innerHTML = h.join(''); sonuc.hidden = false;
-  sonuc.onclick = e => { const l = e.target.closest('.serit-a a'); if (l) { const k = document.getElementById(l.hash.slice(1)); if (k) k.open = true; } };
-  $('#b-sonuc').scrollIntoView({behavior: 'smooth', block: 'start'});
-}
-
-function pyDurumYaz(t, sinif) { $('#pyDurum').innerHTML = `<i class="nokta ${sinif || ''}"></i>${t}`; }
-function sayacYaz(t, calisiyor) { $('#gonderYazi').textContent = calisiyor ? 'Kontrol ediliyor…' : 'Kontrol et ve gönder'; }
-let kosuSayisi = 0;
-
-odevCiz();
-baslat();
-}
-
 </script>
 </body>
 </html>

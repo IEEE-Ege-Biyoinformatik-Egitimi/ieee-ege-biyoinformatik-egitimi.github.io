@@ -42,7 +42,7 @@ p code,li code{font-size:.9em;background:var(--yuzey2);border-radius:4px;padding
 .ust{border-bottom:1px solid var(--cizgi)}
 .ust .kap{display:flex;align-items:center;gap:16px;min-height:64px}
 .marka{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;margin-right:auto}
-.marka img{width:40px;height:40px;border-radius:8px;background:#fff}
+.marka img{width:40px;height:40px;border-radius:50%;background:#fff}
 .marka .ad{display:grid;line-height:1.3}.marka .ad b{font-size:16px;font-weight:500}.marka .ad span{font-size:13px;color:var(--dim)}
 .gez{display:flex;align-items:center;gap:4px;flex:none}.gez .kisa{display:none}
 .gez a,.gez button{font:500 15px Roboto,sans-serif;color:var(--ink2);background:none;border:0;border-radius:8px;min-height:40px;padding:0 12px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .15s var(--egri),color .15s var(--egri)}
@@ -98,7 +98,10 @@ footer{border-top:1px solid var(--cizgi);padding:24px 0}
 footer .kap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
 footer img{width:min(280px,100%);border-radius:8px}
 footer p{font-size:15px;color:var(--dim)}
-.alt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;min-height:36px;padding:4px 20px;background:var(--yuzey);border-top:1px solid var(--cizgi);font-size:13px;color:var(--ink2)}
+/* alt çubuk ekrana sabit; body altında aynı yükseklikte boşluk bırakılır */
+body{padding-bottom:36px}
+.alt{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:16px;height:36px;padding:0 20px;background:var(--yuzey);border-top:1px solid var(--cizgi);font-size:13px;color:var(--ink2)}
+.alt>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.alt>a{flex:none;white-space:nowrap}
 .alt a{color:var(--ink2);text-decoration:none}.alt a:hover{color:var(--ink);text-decoration:underline}
 .nokta{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--dim);margin-right:8px;vertical-align:1px}
 .nokta.hazir{background:var(--ok)}.nokta.hata{background:var(--red)}
@@ -116,7 +119,7 @@ footer p{font-size:15px;color:var(--dim)}
 /* panel */
 #kapi{display:grid;place-items:center;min-height:calc(100vh - 220px);padding:16px 0}
 #kapi form{width:min(400px,100%);display:grid;gap:16px;justify-items:center;text-align:center}
-#kapi form>*{width:100%}#kapi img{width:96px;height:96px;border-radius:16px;background:#fff}
+#kapi form>*{width:100%}#kapi img{width:96px;height:96px;border-radius:50%;background:#fff}
 #kapiHata{color:var(--red);min-height:1.5em;font-size:15px}
 #odevler{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 8px}
 .odev{display:grid;gap:2px;text-align:left;border:1px solid var(--cizgi2);border-radius:8px;padding:12px 16px;min-width:240px;max-width:360px;cursor:pointer;background:var(--yuzey);font:inherit;color:var(--ink);white-space:normal;align-content:start;justify-content:stretch;min-height:0}
@@ -184,7 +187,7 @@ td.bos-durum{padding:24px 8px;color:var(--dim);cursor:default}
       <span class="ad"><b>Biyoinformatik Uygulamaları Eğitimi</b><span>Değerlendirme paneli · IEEE Ege Üniversitesi Öğrenci Topluluğu</span></span>
     </a>
     <nav class="gez" aria-label="Sayfa menüsü">
-      <a href="../"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span class="yazi">Öğrenci sayfası</span><span class="kisa" aria-hidden="true">Öğrenci</span></a>
+      <a href="../odevler/"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span class="yazi">Öğrenci sayfası</span><span class="kisa" aria-hidden="true">Öğrenci</span></a>
       <button type="button" id="cikis" hidden><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l4-4-4-4M14 12H4"/></svg><span class="yazi">Çıkış yap</span><span class="kisa" aria-hidden="true">Çıkış</span></button>
     </nav>
   </div>
@@ -206,7 +209,7 @@ td.bos-durum{padding:24px 8px;color:var(--dim);cursor:default}
 
     <div id="uygulama" hidden>
       <h1>Ödev teslimleri</h1>
-      <p class="dim">Öğrenciler defterlerini <a href="../">öğrenci sayfasından</a> yükler; sonuçları ve kodları ortak E-Tabloya kaydedilir. Her katılımcının son gönderimi sayılır.</p>
+      <p class="dim">Öğrenciler defterlerini <a href="../odevler/">öğrenci sayfasından</a> yükler; sonuçları ve kodları ortak E-Tabloya kaydedilir. Her katılımcının son gönderimi sayılır.</p>
       <div id="odevler" role="group" aria-label="Ödevler"></div>
       <p id="durum" class="dim kucuk" role="status" aria-live="polite"></p>
       <div id="sonuc" hidden>
@@ -244,7 +247,7 @@ td.bos-durum{padding:24px 8px;color:var(--dim);cursor:default}
 </footer>
 <div class="alt">
   <span>Değerlendirme paneli</span>
-  <a href="https://github.com/melihcimen" target="_blank" rel="noopener">Made with <span role="img" aria-label="sevgi">❤️</span> in Izmir</a>
+  <a href="https://github.com/melihcimen" target="_blank" rel="noopener">Made by Melih in Izmir🌴</a>
 </div>
 
 <div id="panel" aria-hidden="true">
