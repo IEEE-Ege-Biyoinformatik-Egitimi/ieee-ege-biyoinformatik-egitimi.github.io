@@ -50,6 +50,12 @@ p code,li code{font-size:.9em;background:var(--yuzey2);border-radius:4px;padding
 
 /* yerleşim */
 .kap{width:100%;max-width:880px;margin:0 auto;padding:0 24px}
+/* sayfa sekmeleri (Dersler / Ödevler) */
+.sekmeler{border-top:1px solid var(--cizgi)}
+.sekmeler .kap{display:flex;gap:24px}
+.sekmeler a{display:inline-flex;align-items:center;min-height:48px;color:var(--ink2);text-decoration:none;font-weight:500;border-bottom:2px solid transparent;margin-bottom:-1px}
+.sekmeler a:hover{color:var(--ink)}
+.sekmeler a[aria-current=page]{color:var(--ink);border-bottom-color:var(--mavi)}
 .genis .kap{max-width:1240px}
 main{flex:1;padding:40px 0 64px}
 .panel{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:16px;padding:24px}

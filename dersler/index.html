@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#141517">
+<title>Dersler ve materyaller · Biyoinformatik Uygulamaları Eğitimi</title>
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* Ortak görünüm: sakin, okunaklı, koyu; not defterinden esinli (kod blokları, hücre etiketi [A3]) */
+:root{
+  --bg:#141517;--yuzey:#1b1c1f;--yuzey2:#232428;--kod:#0f1012;
+  --cizgi:#2b2d31;--cizgi2:#3b3e43;
+  --ink:#eceef0;--ink2:#c9cdd2;--dim:#a4a9b0;
+  --ana:#00629b;--ana-ust:#0a72b3;--mavi:#5aa9dc;--mavi-bg:#00629b2e;
+  --ok:#7fd1a0;--ok-bg:#7fd1a014;--ok-cizgi:#7fd1a047;
+  --red:#f4a3a0;--red-bg:#f4a3a014;--red-cizgi:#f4a3a047;
+  --amb:#f2c76e;--amb-bg:#f2c76e14;--amb-cizgi:#f2c76e47;
+  --yorum:#8fbf7a;
+  --egri:cubic-bezier(.22,1,.36,1);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Roboto,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;min-height:100vh}
+img{display:block;max-width:100%;height:auto}
+h1{font-size:32px;line-height:1.2;margin:0 0 8px;font-weight:500}
+h2{font-size:20px;line-height:1.3;margin:0;font-weight:500}
+h3{font-size:16px;line-height:1.4;margin:0;font-weight:500}
+p{margin:0}b,strong{font-weight:500}
+a{color:var(--mavi);text-underline-offset:3px}
+.dim{color:var(--dim)}.kucuk{font-size:15px}
+code,.mono,pre{font-family:"Roboto Mono",ui-monospace,monospace;font-variant-ligatures:none}
+p code,li code{font-size:.9em;background:var(--yuzey2);border-radius:4px;padding:2px 4px;color:var(--ink)}
+:focus-visible{outline:2px solid var(--mavi);outline-offset:2px}
+.ik{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* üst çubuk */
+.ust{border-bottom:1px solid var(--cizgi)}
+.ust .kap{display:flex;align-items:center;gap:16px;min-height:64px}
+.marka{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;margin-right:auto}
+.marka img{width:40px;height:40px;border-radius:8px;background:#fff}
+.marka .ad{display:grid;line-height:1.3}.marka .ad b{font-size:16px;font-weight:500}.marka .ad span{font-size:13px;color:var(--dim)}
+.gez{display:flex;align-items:center;gap:4px;flex:none}.gez .kisa{display:none}
+.gez a,.gez button{font:500 15px Roboto,sans-serif;color:var(--ink2);background:none;border:0;border-radius:8px;min-height:40px;padding:0 12px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .15s var(--egri),color .15s var(--egri)}
+.gez a:hover,.gez button:hover{background:var(--yuzey2);color:var(--ink)}
+
+/* yerleşim */
+.kap{width:100%;max-width:880px;margin:0 auto;padding:0 24px}
+/* sayfa sekmeleri (Dersler / Ödevler) */
+.sekmeler{border-top:1px solid var(--cizgi)}
+.sekmeler .kap{display:flex;gap:24px}
+.sekmeler a{display:inline-flex;align-items:center;min-height:48px;color:var(--ink2);text-decoration:none;font-weight:500;border-bottom:2px solid transparent;margin-bottom:-1px}
+.sekmeler a:hover{color:var(--ink)}
+.sekmeler a[aria-current=page]{color:var(--ink);border-bottom-color:var(--mavi)}
+.genis .kap{max-width:1240px}
+main{flex:1;padding:40px 0 64px}
+.panel{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:16px;padding:24px}
+
+/* düğmeler ve girdiler */
+button,.btn{font:500 15px Roboto,sans-serif;color:var(--ink);background:var(--yuzey2);border:1px solid var(--cizgi2);border-radius:8px;min-height:40px;padding:0 16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;position:relative;white-space:nowrap;text-decoration:none;transition:background-color .15s var(--egri),border-color .15s var(--egri),color .15s var(--egri)}
+button:hover,.btn:hover{border-color:var(--dim)}
+button:active:not(:disabled),.btn:active{transform:scale(.98)}
+.ana{background:var(--ana);color:#fff;border-color:var(--ana);font-weight:500}.ana:hover{background:var(--ana-ust);border-color:var(--ana-ust)}
+button:disabled{opacity:.5;cursor:default}
+.btn input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+input[type=text],input[type=search],input[type=password]{font:16px Roboto,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--cizgi2);border-radius:8px;min-height:48px;padding:0 16px;width:100%;transition:border-color .15s var(--egri)}
+input[type=text]:hover,input[type=search]:hover,input[type=password]:hover{border-color:var(--dim)}
+input[type=text]:focus,input[type=search]:focus,input[type=password]:focus{border-color:var(--mavi);outline:none}
+input::placeholder{color:var(--dim)}
+.secim{display:inline-flex;align-items:center;gap:8px;min-height:40px;cursor:pointer;color:var(--ink2)}.secim input{width:16px;height:16px;accent-color:var(--mavi)}
+.satir{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.uyari{color:var(--red)}
+
+/* hücre etiketi, durum rozeti, kontrol listesi, kod */
+.et{font:500 15px/1 Roboto,sans-serif;color:var(--dim);white-space:nowrap;font-variant-numeric:tabular-nums}
+.d{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 12px;border-radius:8px;font-size:15px;font-weight:500;white-space:nowrap;border:1px solid transparent;flex:none}
+.d .ik{width:16px;height:16px;stroke-width:2}
+.d.tam{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-cizgi)}.d.kismi{background:var(--amb-bg);color:var(--amb);border-color:var(--amb-cizgi)}
+.d.sifir,.d.hata{background:var(--red-bg);color:var(--red);border-color:var(--red-cizgi)}
+.d.bos,.d.yok{border:1px dashed var(--cizgi2);color:var(--dim);font-weight:400}
+.kontroller{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.kontroller li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;line-height:1.5}
+.kontroller li .i{color:var(--ok);display:grid;place-items:center;height:24px}.kontroller li.x .i{color:var(--red)}
+.kontroller small{display:block;color:var(--ink2);font-size:15px;overflow-wrap:anywhere;margin-top:2px}
+.notlar-b{margin:12px 0 0;padding:8px 12px;border-radius:8px;background:var(--yuzey2)}.notlar-b p{font-size:15px;color:var(--ink2);margin:2px 0}
+.not{color:var(--ink2)}
+pre{font-size:15px;line-height:1.6;margin:0;overflow-x:auto;white-space:pre;color:var(--ink);tab-size:4}
+pre .yorum{color:var(--yorum)}
+.kod{background:var(--kod);border:1px solid var(--cizgi);border-radius:8px;padding:12px 16px}
+pre.tr{white-space:pre-wrap;overflow-wrap:anywhere}pre.tr .p{color:var(--dim)}pre.tr .g{color:var(--mavi)}pre.tr .e{color:var(--red)}
+
+/* alt bilgi ve durum çubuğu */
+footer{border-top:1px solid var(--cizgi);padding:24px 0}
+footer .kap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+footer img{width:min(280px,100%);border-radius:8px}
+footer p{font-size:15px;color:var(--dim)}
+.alt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;min-height:36px;padding:4px 20px;background:var(--yuzey);border-top:1px solid var(--cizgi);font-size:13px;color:var(--ink2)}
+.alt a{color:var(--ink2);text-decoration:none}.alt a:hover{color:var(--ink);text-decoration:underline}
+.nokta{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--dim);margin-right:8px;vertical-align:1px}
+.nokta.hazir{background:var(--ok)}.nokta.hata{background:var(--red)}
+
+@media(max-width:640px){
+  .kap{padding:0 16px}
+  main{padding:24px 0 48px}
+  h1{font-size:24px}
+  .panel{padding:16px;border-radius:12px}
+  .marka .ad span{display:none}.marka .ad b{font-size:15px}
+  .gez .yazi{display:none}.gez .kisa{display:inline}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* dersler sayfası */
+.gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.giris{display:grid;grid-template-columns:minmax(0,1fr) 136px;gap:32px;align-items:center;margin-bottom:32px}
+.giris .lead{color:var(--ink2);max-width:60ch}
+.giris .maskot{width:136px;height:136px;border-radius:16px;background:#fff;object-fit:cover}
+.ozet-satir{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:12px;color:var(--ink2);font-size:15px}
+.ozet-satir span{display:inline-flex;align-items:center;gap:8px}
+/* sıradaki ders */
+#siradaki{margin-bottom:32px}
+#siradaki .etk{font-size:13px;color:var(--dim);margin-bottom:8px}
+#siradaki .satir{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+#siradaki h2{font-size:24px;line-height:1.3;margin:0 0 4px}
+#siradaki .ne{color:var(--ink2)}
+#siradaki a.git{margin-left:auto}
+/* bilgi kutusu */
+.bilgiler{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:40px}
+.bilgiler .panel{padding:20px}
+.bilgiler h3{margin-bottom:8px}
+.bilgiler ul{margin:0;padding-left:20px;color:var(--ink2);font-size:15px;display:grid;gap:4px}
+/* ay ve dersler */
+.ay{margin-bottom:40px}
+.ay>h2{margin:0 0 16px;color:var(--ink2);font-size:16px}
+.ders{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;padding:24px 0;border-top:1px solid var(--cizgi);scroll-margin-top:16px}
+.ders .tarih{display:grid;justify-items:center;align-content:start;align-self:start;gap:0;padding:8px 0;border:1px solid var(--cizgi2);border-radius:12px;background:var(--yuzey);font-variant-numeric:tabular-nums;line-height:1.3}
+.ders .tarih b{font-size:24px;font-weight:500}
+.ders .tarih span{font-size:13px;color:var(--ink2)}
+.ders .tarih .gun{color:var(--dim)}
+.ust-satir{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;font-size:15px;color:var(--ink2);margin-bottom:4px}
+.ust-satir .no{color:var(--dim);font-variant-numeric:tabular-nums}
+.bicim{display:inline-flex;align-items:center;gap:8px}
+.bicim .ik{width:16px;height:16px}
+.bicim.online{color:var(--amb)}
+.bicim.belirsiz{color:var(--dim)}
+.rozet{font-size:13px;font-weight:500;padding:0 8px;border-radius:4px;line-height:22px;border:1px solid var(--cizgi2);color:var(--ink2)}
+.rozet.bugun,.rozet.siradaki{border-color:var(--mavi);color:var(--ink);background:var(--mavi-bg)}
+.ders h3{font-size:20px;line-height:1.35;margin:4px 0 8px}
+.ders h3.bos{color:var(--dim);font-size:16px;font-weight:400;margin-bottom:0}
+.ders .ozet{color:var(--ink2);margin-bottom:8px;max-width:68ch}
+.icerik{margin:0 0 12px;padding-left:20px;display:grid;gap:4px;max-width:68ch}
+.icerik li::marker{color:var(--dim)}
+.hazirlik,.not{font-size:15px;margin:0 0 12px;padding:8px 12px;border-radius:8px;border:1px solid var(--cizgi2);max-width:68ch}
+.hazirlik b{font-weight:500}
+.not{color:var(--amb);border-color:var(--amb-cizgi);background:var(--amb-bg)}
+.ders h4{font-size:13px;font-weight:500;color:var(--dim);margin:16px 0 8px}
+.materyaller ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.materyaller li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;border:1px solid var(--cizgi2);border-radius:12px;background:var(--yuzey)}
+.materyaller a.mat{display:flex;align-items:center;gap:12px;padding:12px 16px;color:var(--ink);text-decoration:none;min-width:0;border-radius:12px}
+.materyaller a.mat:hover{background:var(--yuzey2)}
+.materyaller a.mat .ik{color:var(--mavi)}
+.materyaller a.mat span{display:grid;line-height:1.35;min-width:0;overflow-wrap:anywhere}
+.materyaller a.mat small{font-size:13px;color:var(--dim)}
+.materyaller a.ek{font-size:13px;color:var(--ink2);padding:8px 12px;margin-right:8px;border-radius:8px;text-decoration:none;border:1px solid var(--cizgi2)}
+.materyaller a.ek:hover{color:var(--ink);background:var(--yuzey2)}
+.mat-not{grid-column:1/-1;margin:-4px 16px 12px 46px;font-size:13px;color:var(--dim)}
+.baglantilar ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.baglantilar a{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border:1px solid var(--cizgi2);border-radius:8px;font-size:15px;color:var(--ink2);text-decoration:none}
+.baglantilar a:hover{color:var(--ink);background:var(--yuzey2)}
+.baglantilar .ik{width:14px;height:14px;color:var(--dim)}
+/* konusu duyurulmamış ders: tek satır */
+.ders.ince{padding:16px 0}
+.ders.ince .tarih{padding:4px 0}
+.ders.ince .tarih b{font-size:20px}
+/* geçmiş / bugün */
+.ders.gecti .tarih{background:none}
+.ders.bugun .tarih,.ders.siradaki .tarih{border-color:var(--mavi);background:var(--mavi-bg)}
+@media(max-width:640px){
+  .giris{grid-template-columns:minmax(0,1fr) 72px;gap:16px}.giris .maskot{width:72px;height:72px;border-radius:12px}
+  .bilgiler{grid-template-columns:minmax(0,1fr)}
+  .ders{grid-template-columns:56px minmax(0,1fr);gap:12px}
+  .ders .tarih b{font-size:20px}
+  .ders h3{font-size:18px}
+  #siradaki a.git{margin-left:0}
+  .mat-not{margin-left:16px}
+}
+</style>
+</head>
+<body>
+<header class="ust">
+  <div class="kap">
+    <a class="marka" href="../">
+      <img src="../img/logo.webp" alt="" width="40" height="40">
+      <span class="ad"><b>Biyoinformatik Uygulamaları Eğitimi</b><span>IEEE Ege Üniversitesi Öğrenci Topluluğu · EMBS-CS</span></span>
+    </a>
+    <nav class="gez" aria-label="Sayfa menüsü">
+      <a href="../panel/"><span class="yazi">Yönetim paneli</span><span class="kisa" aria-hidden="true">Panel</span><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </nav>
+  </div>
+  <nav class="sekmeler" aria-label="Bölümler"><div class="kap">
+    <a href="./" aria-current="page">Dersler ve materyaller</a>
+    <a href="../">Ödevler</a>
+  </div></nav>
+</header>
+
+<main>
+  <div class="kap">
+    <section class="giris">
+      <div>
+        <h1>Dersler ve materyaller</h1>
+        <p class="lead">İşlenen derslerin konuları, slaytları ve kullanılan siteler; gelecek derslerin tarihleri.</p>
+        <div class="ozet-satir">
+          <span>17 Kasım 2026 – 25 Şubat 2027</span>
+          <span>17 ders · Salı ve Perşembe · 17.30–20.00</span>
+        </div>
+      </div>
+      <img class="maskot" src="../img/maskot.webp" alt="Programın maskotları: EMBS ve Computer Society kuşları" width="520" height="520">
+    </section>
+
+    <section id="siradaki" class="panel" hidden aria-live="polite"></section>
+
+    <div class="bilgiler">
+      <section class="panel">
+        <h3>Sertifika ve devam</h3>
+        <ul>
+          <li>Oturumların en az %80'ine katılan ve program sonundaki uygulamalı sınavdan 70 ve üzeri alan katılımcılara EGESEM onaylı e-Devlet sertifikası verilir</li>
+          <li>Toplam 3 devamsızlık hakkın var</li>
+          <li>Katılımını <a href="https://ieeeegesb.org/etkinlikler/bioinformatik-egitimi" target="_blank" rel="noopener">ieeeegesb.org</a>'da hesabına girip etkinlik sayfasından kontrol edebilirsin</li>
+        </ul>
+      </section>
+      <section class="panel">
+        <h3>Derslere katılım</h3>
+        <ul>
+          <li>Yüz yüze derslere bilgisayarınla gel</li>
+          <li>Online derslerin bağlantısı WhatsApp grubunda paylaşılır; toplantıya kendi adınla katıl ve yoklama için sohbete öğrenci numaranı yaz</li>
+          <li>Yer ve biçim değişiklikleri önce WhatsApp grubunda duyurulur</li>
+        </ul>
+      </section>
+    </div>
+
+<section class="ay" aria-label="Kasım 2026"><h2>Kasım 2026</h2>
+<article class="ders" id="d-2026-11-17" data-tarih="2026-11-17"><div class="tarih" aria-hidden="true"><b>17</b><span>Kas</span><span class="gun">Salı</span></div><div class="govde"><span class="gizli">17 Kasım 2026 Salı</span><div class="ust-satir"><span class="no">1. ders</span><span class="bicim yuz"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Yüz yüze · AROM</span><span class="saat">17.30–20.00</span><span class="rozet" hidden></span></div><h3>Biyoinformatiğe giriş</h3><p class="ozet">Açılış oturumu: biyolojik verinin nereden geldiği, biyoinformatiğin ne olduğu ve eğitim programının akışı.</p><ul class="icerik"><li>DNA, RNA, protein ve omik veri türleri</li><li>Biyoinformatik nedir, nasıl ortaya çıktı, neden gerekli</li><li>Bir dizileme deneyi: örnekten veriye</li><li>Uygulama alanları ve örnek bir analiz akışı</li><li>Yapay zekâ, makine öğrenmesi ve derin öğrenmeyle ilişkisi</li><li>Eğitim programının yedi modülü</li></ul><div class="materyaller"><h4>Materyaller</h4><ul><li><a class="mat" href="../materyaller/01-biyoinformatige-giris.pdf"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg><span><small>Slaytlar · PDF</small>Biyoinformatiğe giriş</span></a><a class="ek" href="../materyaller/01-biyoinformatige-giris.pptx" download>PPTX</a></li></ul></div></div></article>
+<article class="ders" id="d-2026-11-19" data-tarih="2026-11-19"><div class="tarih" aria-hidden="true"><b>19</b><span>Kas</span><span class="gun">Perşembe</span></div><div class="govde"><span class="gizli">19 Kasım 2026 Perşembe</span><div class="ust-satir"><span class="no">2. ders</span><span class="bicim yuz"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Yüz yüze · Temet Nosce</span><span class="saat">17.30–20.00</span><span class="rozet" hidden></span></div><h3>Biyoinformatik ve moleküler evrim: mutasyonlardan doğal seçilime</h3><p class="ozet">DNA&#x27;daki tek bir değişikliğin proteine ve fenotipe nasıl yansıdığı, mutasyonların nasıl sınıflandırıldığı ve nasıl tespit edildiği.</p><ul class="icerik"><li>Replikasyon, transkripsiyon, translasyon ve genetik kod</li><li>Mutasyon türleri: spontan ve indüklenmiş, germ hattı ve somatik</li><li>Nokta mutasyonları: transisyon, transversiyon, eş anlamlı, missense, nonsense</li><li>Mutasyonun protein, gen ifadesi ve fenotip üzerindeki etkisi</li><li>Tespit yöntemleri: PCR, Sanger dizileme, yeni nesil dizileme</li><li>Dizi hizalama (global ve yerel) ve NCBI&#x27;da örnek dizi araması</li></ul><div class="materyaller"><h4>Materyaller</h4><ul><li><a class="mat" href="../materyaller/02-mutasyonlardan-dogal-secilime.pdf"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg><span><small>Slaytlar · PDF</small>Mutasyonlardan doğal seçilime</span></a><a class="ek" href="../materyaller/02-mutasyonlardan-dogal-secilime.pptx" download>PPTX</a></li><li><a class="mat" href="../materyaller/02-ornek-dizi.txt"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><span><small>Dosya</small>Derste kullanılan örnek dizi (FASTA)</span></a></li></ul></div><div class="baglantilar"><h4>Derste kullanılan siteler</h4><ul><li><a href="https://www.ncbi.nlm.nih.gov/" target="_blank" rel="noopener">NCBI<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li></ul></div></div></article>
+<article class="ders" id="d-2026-11-24" data-tarih="2026-11-24"><div class="tarih" aria-hidden="true"><b>24</b><span>Kas</span><span class="gun">Salı</span></div><div class="govde"><span class="gizli">24 Kasım 2026 Salı</span><div class="ust-satir"><span class="no">3. ders</span><span class="bicim yuz"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Yüz yüze · AROM</span><span class="saat">17.30–20.00</span><span class="rozet" hidden></span></div><h3>Biyolojik veri tabanları ve kanser genomiği verisi</h3><p class="ozet">Dizi, protein, yolak ve varyant veri tabanlarında gezinme; TCGA projesi ve GDC veri portalı üzerinde çalışma.</p><ul class="icerik"><li>Dizi ve genom veri tabanları: NCBI, Ensembl, UCSC Genome Browser</li><li>Protein, etkileşim ve yolak veri tabanları: UniProt, RCSB PDB, STRING, KEGG</li><li>Varyant ve kimyasal veri: ClinVar, PubChem</li><li>TCGA projesi ve GDC veri portalında analiz</li><li>Kanser verisi araçları: cBioPortal, UCSC Xena, GTEx, GEPIA, UALCAN, TIMER</li></ul><div class="baglantilar"><h4>Derste kullanılan siteler</h4><ul><li><a href="https://www.ncbi.nlm.nih.gov/" target="_blank" rel="noopener">NCBI<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://www.ensembl.org/" target="_blank" rel="noopener">Ensembl<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://genome.ucsc.edu/cgi-bin/hgTracks" target="_blank" rel="noopener">UCSC Genome Browser<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://www.uniprot.org/" target="_blank" rel="noopener">UniProt<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://www.rcsb.org/" target="_blank" rel="noopener">RCSB PDB<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://string-db.org/" target="_blank" rel="noopener">STRING<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://www.genome.jp/kegg/" target="_blank" rel="noopener">KEGG<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://www.ncbi.nlm.nih.gov/clinvar/" target="_blank" rel="noopener">ClinVar<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://pubchem.ncbi.nlm.nih.gov/" target="_blank" rel="noopener">PubChem<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://www.cancer.gov/about-nci/organization/dcb/research-programs/past-programs/tcga" target="_blank" rel="noopener">TCGA<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://portal.gdc.cancer.gov/" target="_blank" rel="noopener">GDC veri portalı<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://www.cbioportal.org/" target="_blank" rel="noopener">cBioPortal<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://xenabrowser.net/" target="_blank" rel="noopener">UCSC Xena<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://www.gtexportal.org/" target="_blank" rel="noopener">GTEx Portal<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://gepia3.bioinfoliu.com/" target="_blank" rel="noopener">GEPIA3<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://ualcan.path.uab.edu/" target="_blank" rel="noopener">UALCAN<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://compbio.cn/timer3/" target="_blank" rel="noopener">TIMER3<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://bio.tools/" target="_blank" rel="noopener">bio.tools<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li></ul></div></div></article>
+<article class="ders" id="d-2026-11-26" data-tarih="2026-11-26"><div class="tarih" aria-hidden="true"><b>26</b><span>Kas</span><span class="gun">Perşembe</span></div><div class="govde"><span class="gizli">26 Kasım 2026 Perşembe</span><div class="ust-satir"><span class="no">4. ders</span><span class="bicim online"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>Online · Google Meet</span><span class="saat">17.30–20.00</span><span class="rozet" hidden></span></div><h3>Programlamaya ve Python&#x27;a giriş</h3><p class="ozet">Programlamanın ne olduğu, Python&#x27;ın biyoinformatikteki yeri ve kodun nerede yazılıp çalıştırıldığı; DNA dizisi üzerinde ilk kod örnekleri.</p><ul class="icerik"><li>Programlama nedir; derleyici ve yorumlayıcı farkı</li><li>Programlama dilleri ve Python&#x27;ın biyoinformatikteki ekosistemi</li><li>Python&#x27;ın temel yapı taşları ve yazım kuralları</li><li>IDE, ortam (environment), Jupyter defterleri ve Google Colab</li><li>Kod örnekleri: metinle DNA dizisi, koşullar, döngüler, sözlükle DNA&#x27;dan proteine çeviri, fonksiyonlar, hata mesajları, matplotlib ile grafik</li></ul><div class="materyaller"><h4>Materyaller</h4><ul><li><a class="mat" href="../materyaller/04-programlamaya-ve-pythona-giris.pdf"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg><span><small>Slaytlar · PDF</small>Programlamaya ve Python&#x27;a giriş</span></a><a class="ek" href="../materyaller/04-programlamaya-ve-pythona-giris.pptx" download>PPTX</a></li></ul></div></div></article>
+</section>
+<section class="ay" aria-label="Aralık 2026"><h2>Aralık 2026</h2>
+<article class="ders" id="d-2026-12-01" data-tarih="2026-12-01"><div class="tarih" aria-hidden="true"><b>1</b><span>Ara</span><span class="gun">Salı</span></div><div class="govde"><span class="gizli">1 Aralık 2026 Salı</span><div class="ust-satir"><span class="no">5. ders</span><span class="bicim online"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>Online · Google Meet</span><span class="saat">17.30–20.00</span><span class="rozet" hidden></span></div><h3>Python temelleri ve Pandas ile veri analizi</h3><p class="ozet">Colab defterleri üzerinde uygulamalı Python ve Pandas. Ödev 1 bu dersin konularını kapsar.</p><ul class="icerik"><li>Python&#x27;a giriş defteri: print, değişkenler, input, koşullar, döngüler, liste ve demet</li><li>Pandas ile tablo verisi</li></ul><p class="not">Hava koşulları nedeniyle online yapıldı.</p><div class="materyaller"><h4>Materyaller</h4><ul><li><a class="mat" href="https://colab.research.google.com/drive/1RkGhCxFyx2Y-PGTpyzmM3RJIKVjI88Yb?usp=sharing" target="_blank" rel="noopener"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 9-3 3 3 3M16 9l3 3-3 3M13.5 6l-3 12"/></svg><span><small>Colab defteri</small>1. Python&#x27;a giriş</span></a><p class="mat-not">Yalnızca görüntüleme açık: Dosya → Drive&#x27;a bir kopya kaydet ile kendi kopyanda çalış</p></li><li><a class="mat" href="https://colab.research.google.com/drive/1ZOi6GU9pwKzMyuD9VSUYTvShFaKpFYsT?usp=sharing" target="_blank" rel="noopener"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 9-3 3 3 3M16 9l3 3-3 3M13.5 6l-3 12"/></svg><span><small>Colab defteri</small>2. Pandas</span></a><p class="mat-not">Yalnızca görüntüleme açık: Dosya → Drive&#x27;a bir kopya kaydet ile kendi kopyanda çalış</p></li><li><a class="mat" href="../"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 13l2 2 4-4"/></svg><span><small>Ödev</small>Ödev 1 · Python temelleri</span></a><p class="mat-not">Son teslim 15 Aralık 23.59</p></li></ul></div></div></article>
+<article class="ders" id="d-2026-12-03" data-tarih="2026-12-03"><div class="tarih" aria-hidden="true"><b>3</b><span>Ara</span><span class="gun">Perşembe</span></div><div class="govde"><span class="gizli">3 Aralık 2026 Perşembe</span><div class="ust-satir"><span class="no">6. ders</span><span class="bicim yuz"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Yüz yüze · Genç Ofis</span><span class="saat">17.30–20.00</span><span class="rozet" hidden></span></div><h3>Protein yapısı ve yapı veri tabanları</h3><p class="ozet">Protein yapı dosyalarının okunması, 3B görselleştirme yazılımları ve yapı, dizi ve küçük molekül veri tabanları.</p><ul class="icerik"><li>.pdb dosyasında ATOM satırının anatomisi</li><li>3B yapı görselleştirme: PyMOL, UCSF ChimeraX, Mol* ve Jmol</li><li>Yapı, dizi ve küçük molekül veri tabanları</li><li>Örnek yapılar: BARD1 BRCT bölgesi (3FA2) ve 1PWL</li></ul><div class="baglantilar"><h4>Derste kullanılan siteler</h4><ul><li><a href="https://www.rcsb.org/" target="_blank" rel="noopener">RCSB PDB<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://www.ebi.ac.uk/pdbe/" target="_blank" rel="noopener">PDBe<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://alphafold.ebi.ac.uk/" target="_blank" rel="noopener">AlphaFold DB<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://www.uniprot.org/" target="_blank" rel="noopener">UniProt<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://www.ebi.ac.uk/jdispatcher/psa/emboss_water" target="_blank" rel="noopener">EMBOSS Water (ikili hizalama)<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://pubchem.ncbi.nlm.nih.gov/" target="_blank" rel="noopener">PubChem<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://www.bindingdb.org/" target="_blank" rel="noopener">BindingDB<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://pdbbind-plus.org.cn/browse" target="_blank" rel="noopener">PDBbind+<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://www.bv-brc.org/" target="_blank" rel="noopener">BV-BRC<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://www.rcsb.org/structure/3FA2" target="_blank" rel="noopener">3FA2 yapısı<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://www.rcsb.org/structure/1PWL" target="_blank" rel="noopener">1PWL yapısı<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://pubs.acs.org/bichaw/article-abstract/46/26/7706/3460363/Crystal-Structure-of-the-BARD1-BRCT-Domains" target="_blank" rel="noopener">BARD1 BRCT bölgesinin kristal yapısı (makale)<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li></ul></div></div></article>
+<article class="ders" id="d-2026-12-08" data-tarih="2026-12-08"><div class="tarih" aria-hidden="true"><b>8</b><span>Ara</span><span class="gun">Salı</span></div><div class="govde"><span class="gizli">8 Aralık 2026 Salı</span><div class="ust-satir"><span class="no">7. ders</span><span class="bicim yuz"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Yüz yüze · Genç Ofis</span><span class="saat">17.30–20.00</span><span class="rozet" hidden></span></div><h3>PyMOL ile yapı görselleştirme ve protein–ligand etkileşimleri</h3><p class="ozet">PyMOL&#x27;de yapı açıp inceleme, PLIP ile protein–ligand etkileşimlerini çıkarma ve moleküler modelleme araçlarını tanıma.</p><ul class="icerik"><li>PyMOL&#x27;de yapı açma: fetch 1bna, type=pdb, async=0</li><li>PLIP ile protein–ligand etkileşim profili</li><li>Moleküler modelleme ve docking araçları: AutoDock Vina, AutoDock4, Avogadro, Open Babel, Discovery Studio Visualizer</li></ul><p class="hazirlik"><b>Derse hazırlık:</b> PyMOL&#x27;ü kurup bilgisayarınla gel.</p><div class="baglantilar"><h4>Derste kullanılan siteler</h4><ul><li><a href="https://pymol.org/#download" target="_blank" rel="noopener">PyMOL<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://www.cgl.ucsf.edu/chimerax/download.html" target="_blank" rel="noopener">UCSF ChimeraX<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://vina.scripps.edu/downloads/" target="_blank" rel="noopener">AutoDock Vina<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://autodock.scripps.edu/download-autodock4/" target="_blank" rel="noopener">AutoDock4<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://avogadro.cc/install/index.html" target="_blank" rel="noopener">Avogadro<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://openbabel.org/docs/Installation/install.html" target="_blank" rel="noopener">Open Babel<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://discover.3ds.com/discovery-studio-visualizer-download" target="_blank" rel="noopener">Discovery Studio Visualizer<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://plip-tool.biotec.tu-dresden.de/plip-web/plip/index" target="_blank" rel="noopener">PLIP<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li></ul></div></div></article>
+<article class="ders" id="d-2026-12-10" data-tarih="2026-12-10"><div class="tarih" aria-hidden="true"><b>10</b><span>Ara</span><span class="gun">Perşembe</span></div><div class="govde"><span class="gizli">10 Aralık 2026 Perşembe</span><div class="ust-satir"><span class="no">8. ders</span><span class="bicim yuz"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Yüz yüze · Genç Ofis</span><span class="saat">17.30–20.00</span><span class="rozet" hidden></span></div><h3>Anaconda ve VS Code ile bilgisayarında Python</h3><p class="ozet">Python&#x27;ı Colab dışında, kendi bilgisayarında Anaconda ve VS Code ile çalıştırmayı tanıma.</p><ul class="icerik"><li>Anaconda Distribution kurulumu ve kullanımı</li><li>VS Code ile Python</li></ul><p class="hazirlik"><b>Derse hazırlık:</b> Anaconda Distribution&#x27;ı (Miniconda değil) ve isteğe bağlı VS Code&#x27;u kurup gel.</p><div class="baglantilar"><h4>Derste kullanılan siteler</h4><ul><li><a href="https://www.anaconda.com/download/success?reg=skipped&amp;path=distribution" target="_blank" rel="noopener">Anaconda Distribution<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li><li><a href="https://code.visualstudio.com/download" target="_blank" rel="noopener">Visual Studio Code<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li></ul></div></div></article>
+<article class="ders ince" id="d-2026-12-15" data-tarih="2026-12-15"><div class="tarih" aria-hidden="true"><b>15</b><span>Ara</span><span class="gun">Salı</span></div><div class="govde"><span class="gizli">15 Aralık 2026 Salı</span><div class="ust-satir"><span class="no">9. ders</span><span class="bicim belirsiz"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Yer ve biçim duyurulacak</span><span class="saat">17.30–20.00</span><span class="rozet" hidden></span></div><h3 class="bos">Konu duyurulacak</h3><p class="not">Ödev 1&#x27;in son teslim günü (23.59).</p></div></article>
+<article class="ders ince" id="d-2026-12-17" data-tarih="2026-12-17"><div class="tarih" aria-hidden="true"><b>17</b><span>Ara</span><span class="gun">Perşembe</span></div><div class="govde"><span class="gizli">17 Aralık 2026 Perşembe</span><div class="ust-satir"><span class="no">10. ders</span><span class="bicim belirsiz"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Yer ve biçim duyurulacak</span><span class="saat">17.30–20.00</span><span class="rozet" hidden></span></div><h3 class="bos">Konu duyurulacak</h3></div></article>
+<article class="ders ince" id="d-2026-12-22" data-tarih="2026-12-22"><div class="tarih" aria-hidden="true"><b>22</b><span>Ara</span><span class="gun">Salı</span></div><div class="govde"><span class="gizli">22 Aralık 2026 Salı</span><div class="ust-satir"><span class="no">11. ders</span><span class="bicim belirsiz"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Yer ve biçim duyurulacak</span><span class="saat">17.30–20.00</span><span class="rozet" hidden></span></div><h3 class="bos">Konu duyurulacak</h3></div></article>
+<article class="ders ince" id="d-2026-12-24" data-tarih="2026-12-24"><div class="tarih" aria-hidden="true"><b>24</b><span>Ara</span><span class="gun">Perşembe</span></div><div class="govde"><span class="gizli">24 Aralık 2026 Perşembe</span><div class="ust-satir"><span class="no">12. ders</span><span class="bicim belirsiz"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Yer ve biçim duyurulacak</span><span class="saat">17.30–20.00</span><span class="rozet" hidden></span></div><h3 class="bos">Konu duyurulacak</h3></div></article>
+<article class="ders ince" id="d-2026-12-29" data-tarih="2026-12-29"><div class="tarih" aria-hidden="true"><b>29</b><span>Ara</span><span class="gun">Salı</span></div><div class="govde"><span class="gizli">29 Aralık 2026 Salı</span><div class="ust-satir"><span class="no">13. ders</span><span class="bicim belirsiz"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Yer ve biçim duyurulacak</span><span class="saat">17.30–20.00</span><span class="rozet" hidden></span></div><h3 class="bos">Konu duyurulacak</h3></div></article>
+</section>
+<section class="ay" aria-label="Şubat 2027"><h2>Şubat 2027</h2>
+<article class="ders ince" id="d-2027-02-16" data-tarih="2027-02-16"><div class="tarih" aria-hidden="true"><b>16</b><span>Şub</span><span class="gun">Salı</span></div><div class="govde"><span class="gizli">16 Şubat 2027 Salı</span><div class="ust-satir"><span class="no">14. ders</span><span class="bicim belirsiz"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Yer ve biçim duyurulacak</span><span class="saat">17.30–20.00</span><span class="rozet" hidden></span></div><h3 class="bos">Konu duyurulacak</h3></div></article>
+<article class="ders ince" id="d-2027-02-18" data-tarih="2027-02-18"><div class="tarih" aria-hidden="true"><b>18</b><span>Şub</span><span class="gun">Perşembe</span></div><div class="govde"><span class="gizli">18 Şubat 2027 Perşembe</span><div class="ust-satir"><span class="no">15. ders</span><span class="bicim belirsiz"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Yer ve biçim duyurulacak</span><span class="saat">17.30–20.00</span><span class="rozet" hidden></span></div><h3 class="bos">Konu duyurulacak</h3></div></article>
+<article class="ders ince" id="d-2027-02-23" data-tarih="2027-02-23"><div class="tarih" aria-hidden="true"><b>23</b><span>Şub</span><span class="gun">Salı</span></div><div class="govde"><span class="gizli">23 Şubat 2027 Salı</span><div class="ust-satir"><span class="no">16. ders</span><span class="bicim belirsiz"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Yer ve biçim duyurulacak</span><span class="saat">17.30–20.00</span><span class="rozet" hidden></span></div><h3 class="bos">Konu duyurulacak</h3></div></article>
+<article class="ders ince" id="d-2027-02-25" data-tarih="2027-02-25"><div class="tarih" aria-hidden="true"><b>25</b><span>Şub</span><span class="gun">Perşembe</span></div><div class="govde"><span class="gizli">25 Şubat 2027 Perşembe</span><div class="ust-satir"><span class="no">17. ders</span><span class="bicim belirsiz"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Yer ve biçim duyurulacak</span><span class="saat">17.30–20.00</span><span class="rozet" hidden></span></div><h3 class="bos">Konu duyurulacak</h3></div></article>
+</section>
+
+    <section class="panel" style="margin-bottom:40px">
+      <h3 style="margin-bottom:8px">Programın kalan başlıkları</h3>
+      <p class="dim kucuk" style="margin-bottom:8px">Açılış oturumunda tanıtılan yedi modülden henüz işlenmeyenler; ders tarihleri konular kesinleştikçe eklenir.</p>
+      <ul style="margin:0;padding-left:20px;display:grid;gap:4px">
+        <li>Laboratuvar verisinin analizi</li>
+        <li>Gen ekspresyon analizi</li>
+        <li>Makine öğrenmesi ve yapay zekâ</li>
+        <li>Derin öğrenme</li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="kap">
+    <p>IEEE Ege Üniversitesi Öğrenci Topluluğu · EMBS-CS</p>
+    <img src="../img/banner.webp" alt="IEEE, Ege University IEEE Student Branch, IEEE EMBS ve IEEE Computer Society" width="1200" height="302" loading="lazy">
+  </div>
+</footer>
+<div class="alt">
+  <span>Dersler Salı ve Perşembe, 17.30–20.00</span>
+  <a href="https://github.com/melihcimen" target="_blank" rel="noopener">Made with <span role="img" aria-label="sevgi">❤️</span> in Izmir</a>
+</div>
+
+<script type="application/json" id="veri">[{"tarih": "2026-11-17", "no": 1, "konu": "Biyoinformatiğe giriş", "bicim": "yüz yüze", "yer": "AROM", "saat": "17.30–20.00"}, {"tarih": "2026-11-19", "no": 2, "konu": "Biyoinformatik ve moleküler evrim: mutasyonlardan doğal seçilime", "bicim": "yüz yüze", "yer": "Temet Nosce", "saat": "17.30–20.00"}, {"tarih": "2026-11-24", "no": 3, "konu": "Biyolojik veri tabanları ve kanser genomiği verisi", "bicim": "yüz yüze", "yer": "AROM", "saat": "17.30–20.00"}, {"tarih": "2026-11-26", "no": 4, "konu": "Programlamaya ve Python'a giriş", "bicim": "online", "yer": "Google Meet", "saat": "17.30–20.00"}, {"tarih": "2026-12-01", "no": 5, "konu": "Python temelleri ve Pandas ile veri analizi", "bicim": "online", "yer": "Google Meet", "saat": "17.30–20.00"}, {"tarih": "2026-12-03", "no": 6, "konu": "Protein yapısı ve yapı veri tabanları", "bicim": "yüz yüze", "yer": "Genç Ofis", "saat": "17.30–20.00"}, {"tarih": "2026-12-08", "no": 7, "konu": "PyMOL ile yapı görselleştirme ve protein–ligand etkileşimleri", "bicim": "yüz yüze", "yer": "Genç Ofis", "saat": "17.30–20.00"}, {"tarih": "2026-12-10", "no": 8, "konu": "Anaconda ve VS Code ile bilgisayarında Python", "bicim": "yüz yüze", "yer": "Genç Ofis", "saat": "17.30–20.00"}, {"tarih": "2026-12-15", "no": 9, "konu": "", "bicim": "", "yer": "", "saat": "17.30–20.00"}, {"tarih": "2026-12-17", "no": 10, "konu": "", "bicim": "", "yer": "", "saat": "17.30–20.00"}, {"tarih": "2026-12-22", "no": 11, "konu": "", "bicim": "", "yer": "", "saat": "17.30–20.00"}, {"tarih": "2026-12-24", "no": 12, "konu": "", "bicim": "", "yer": "", "saat": "17.30–20.00"}, {"tarih": "2026-12-29", "no": 13, "konu": "", "bicim": "", "yer": "", "saat": "17.30–20.00"}, {"tarih": "2027-02-16", "no": 14, "konu": "", "bicim": "", "yer": "", "saat": "17.30–20.00"}, {"tarih": "2027-02-18", "no": 15, "konu": "", "bicim": "", "yer": "", "saat": "17.30–20.00"}, {"tarih": "2027-02-23", "no": 16, "konu": "", "bicim": "", "yer": "", "saat": "17.30–20.00"}, {"tarih": "2027-02-25", "no": 17, "konu": "", "bicim": "", "yer": "", "saat": "17.30–20.00"}]</script>
+<script>
+{
+// Dersleri bugünün tarihine göre işaretler (Türkiye saati) ve "sıradaki ders" kutusunu doldurur.
+// Test için adres sonuna ?bugun=2026-12-15 eklenebilir.
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const dersler = JSON.parse($('#veri').textContent);
+const AY = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+const GUN = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+const test = new URLSearchParams(location.search).get('bugun');
+const bugun = /^\d{4}-\d{2}-\d{2}$/.test(test || '') ? test
+  : new Intl.DateTimeFormat('sv-SE', {timeZone: 'Europe/Istanbul'}).format(new Date());
+const tarihYaz = t => { const [y, a, g] = t.split('-').map(Number); return `${g} ${AY[a - 1]} ${GUN[new Date(Date.UTC(y, a - 1, g)).getUTCDay()]}`; };
+
+let siradaki = null;
+for (const d of dersler) {
+  const el = document.getElementById('d-' + d.tarih), rozet = el.querySelector('.rozet');
+  if (d.tarih < bugun) { el.classList.add('gecti'); continue; }
+  if (!siradaki) {
+    siradaki = d;
+    const ad = d.tarih === bugun ? 'Bugün' : 'Sıradaki ders';
+    el.classList.add(d.tarih === bugun ? 'bugun' : 'siradaki');
+    rozet.textContent = ad; rozet.className = 'rozet ' + (d.tarih === bugun ? 'bugun' : 'siradaki'); rozet.hidden = false;
+  }
+}
+
+const kutu = $('#siradaki');
+if (siradaki) {
+  const d = siradaki;
+  const nerede = d.bicim === 'online' ? `Online${d.yer ? ' · ' + esc(d.yer) : ''}`
+    : d.bicim ? `Yüz yüze${d.yer ? ' · ' + esc(d.yer) : ''}` : 'Yer ve biçim duyurulacak';
+  kutu.innerHTML = `<p class="etk">${d.tarih === bugun ? 'Bugünkü ders' : 'Sıradaki ders'}</p>
+    <div class="satir"><div><h2>${tarihYaz(d.tarih)} · ${esc(d.saat)}</h2>
+    <p class="ne">${d.konu ? esc(d.konu) + ' · ' : ''}${nerede}</p></div>
+    <a class="git" href="#d-${d.tarih}">Derse git</a></div>`;
+} else {
+  kutu.innerHTML = '<p class="etk">Program</p><h2>Tüm dersler tamamlandı</h2>';
+}
+kutu.hidden = false;
+
+}
+</script>
+</body>
+</html>
