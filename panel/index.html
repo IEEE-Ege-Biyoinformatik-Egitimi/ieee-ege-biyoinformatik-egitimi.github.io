@@ -158,9 +158,9 @@ td.bos-durum{padding:24px 8px;color:var(--dim);cursor:default}
 .gec{display:inline-block;margin-left:8px;padding:0 8px;border:1px solid var(--amb-cizgi);border-radius:4px;background:var(--amb-bg);color:var(--amb);font-size:13px;line-height:20px}
 .lejant{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--dim);margin-top:12px}.lejant>span{display:inline-flex;gap:8px;align-items:center}
 /* ayrıntı paneli */
-#panel{position:fixed;inset:0;display:none;z-index:10}#panel.acik{display:block}
-#panel .perde{position:absolute;inset:0;background:#000a}
-#panel .kutu{position:absolute;top:8px;right:8px;bottom:8px;width:min(860px,calc(100% - 16px));background:var(--yuzey);border:1px solid var(--cizgi2);border-radius:16px;overflow-y:auto}
+#panel,#dersCekmece{position:fixed;inset:0;display:none;z-index:10}#panel.acik,#dersCekmece.acik{display:block}
+#panel .perde,#dersCekmece .perde{position:absolute;inset:0;background:#000a}
+#panel .kutu,#dersCekmece .kutu{position:absolute;top:8px;right:8px;bottom:8px;width:min(860px,calc(100% - 16px));background:var(--yuzey);border:1px solid var(--cizgi2);border-radius:16px;overflow-y:auto}
 .kutu .bas{position:sticky;top:0;background:var(--yuzey);z-index:1;border-bottom:1px solid var(--cizgi);padding:16px 24px;display:flex;justify-content:space-between;gap:16px;align-items:start;flex-wrap:wrap}
 .kutu .bas h2{font-size:24px}.kutu .toplam{font-size:32px;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
 .kutu .ic{padding:4px 24px 48px}
@@ -174,6 +174,40 @@ td.bos-durum{padding:24px 8px;color:var(--dim);cursor:default}
 @media(max-width:960px){#ozet{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.cubuk{grid-template-columns:3.2em minmax(0,1fr) 3em}.cubuk .bas{display:none}.rakam{padding:8px}.odev{min-width:0;width:100%;max-width:none}}
 .blok{margin-top:24px}.blok>h2{margin-bottom:16px}
+/* bölüm sekmeleri */
+.bolumler{display:flex;gap:24px;border-bottom:1px solid var(--cizgi);margin-bottom:24px}
+.bolumler button{all:unset;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;font-weight:500;color:var(--ink2);border-bottom:2px solid transparent;margin-bottom:-1px}
+.bolumler button:hover{color:var(--ink)}.bolumler button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--mavi)}
+.bolumler button:focus-visible{outline:2px solid var(--mavi);outline-offset:2px}
+/* dersler */
+.ders-ust{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:end;justify-content:space-between;margin-bottom:8px}
+.ders-ust .satir a{display:inline-flex;align-items:center;min-height:40px;padding:0 4px}
+#dersTablo td small{display:block;color:var(--dim);font-size:13px}
+#dersTablo td b{font-weight:500}
+#dersTablo tr.gecti td{color:var(--ink2)}#dersTablo tr.gecti td b{color:var(--ink2)}
+#dersTablo tr.siradaki td:first-child{box-shadow:inset 2px 0 0 var(--mavi)}
+#dersForm{display:block}
+#dersForm .ic{padding:16px 24px 48px}
+.form-hata{color:var(--red);font-size:15px;margin:0}.form-hata:empty{display:none}.form-hata{margin-bottom:16px}
+.alanlar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.alan{display:grid;gap:4px;align-content:start}.alan.tam{grid-column:1/-1}
+.alan>span{font-size:13px;font-weight:500;color:var(--ink2)}.alan>span small{font-weight:400;color:var(--dim);margin-left:4px}
+.alan-secim{align-self:end;flex-wrap:wrap;min-height:48px}.alan-secim small{flex-basis:100%;font-size:13px;color:var(--dim);margin-left:24px;margin-top:-8px}
+#dersForm input[type=date],#dersForm select,#dersForm textarea{font:16px Roboto,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--cizgi2);border-radius:8px;min-height:48px;padding:0 16px;width:100%;color-scheme:dark}
+#dersForm textarea{padding:12px 16px;line-height:1.5;resize:vertical;min-height:0}
+#dersForm select{padding:0 12px}
+#dersForm input:focus,#dersForm select:focus,#dersForm textarea:focus{border-color:var(--mavi);outline:none}
+#dersForm input[type=text]{min-height:44px}
+.form-bolum{margin:32px 0 12px;font-size:16px}
+#matListe{display:grid;gap:8px}
+.mat-satir{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1.3fr) auto;gap:8px;padding:12px;border:1px solid var(--cizgi2);border-radius:12px;background:var(--yuzey2)}
+.mat-satir .ac{grid-column:1/3}.mat-satir .ek{grid-column:3/5}
+.mat-satir input[type=text],.mat-satir select{min-height:40px!important;font-size:15px!important}
+.mat-dugme{display:flex;gap:4px}.mat-dugme button{min-height:40px;width:40px;padding:0}
+label.btn{position:relative}
+.tehlike{margin-top:40px;padding-top:16px;border-top:1px solid var(--cizgi)}
+.tehlike button.tehlikeli{background:var(--red-bg);color:var(--red);border-color:var(--red-cizgi)}
+@media(max-width:600px){.alanlar{grid-template-columns:minmax(0,1fr)}.mat-satir{grid-template-columns:minmax(0,1fr) auto}.mat-satir select{grid-column:1/-1}.mat-satir .ac,.mat-satir .ek{grid-column:1/-1}#dersForm .ic{padding:16px 16px 48px}}
 .k.yok{border:0}
 </style>
 <script>try { if (localStorage.getItem('odev-panel:parola')) document.documentElement.classList.add('kayitli'); } catch (e) {}</script>
@@ -208,6 +242,11 @@ td.bos-durum{padding:24px 8px;color:var(--dim);cursor:default}
     </section>
 
     <div id="uygulama" hidden>
+      <div class="bolumler" role="tablist" aria-label="Panel bölümleri">
+        <button type="button" role="tab" id="sekTeslim" aria-selected="true" aria-controls="teslimBolumu">Ödev teslimleri</button>
+        <button type="button" role="tab" id="sekDers" aria-selected="false" aria-controls="dersBolumu">Dersler</button>
+      </div>
+      <div id="teslimBolumu" role="tabpanel" aria-labelledby="sekTeslim">
       <h1>Ödev teslimleri</h1>
       <p class="dim">Öğrenciler defterlerini <a href="../odevler/">öğrenci sayfasından</a> yükler; sonuçları ve kodları ortak E-Tabloya kaydedilir. Her katılımcının son gönderimi sayılır.</p>
       <div id="odevler" role="group" aria-label="Ödevler"></div>
@@ -235,6 +274,16 @@ td.bos-durum{padding:24px 8px;color:var(--dim);cursor:default}
           </div>
         </section>
       </div>
+      </div>
+
+      <div id="dersBolumu" role="tabpanel" aria-labelledby="sekDers" hidden>
+        <div class="ders-ust">
+          <div><h1>Dersler</h1><p class="dim">Sitenin ana sayfasındaki ders listesi. Kaydettiğin değişiklik ana sayfada hemen görünür.</p></div>
+          <div class="satir"><a href="../" target="_blank" rel="noopener">Ana sayfayı aç</a><button type="button" class="ana" id="dersEkle" disabled>Ders ekle</button></div>
+        </div>
+        <p id="dersDurum" class="dim kucuk" role="status" aria-live="polite"></p>
+        <div class="scroll" style="margin-top:12px"><table id="dersTablo"></table></div>
+      </div>
     </div>
   </div>
 </main>
@@ -255,8 +304,35 @@ td.bos-durum{padding:24px 8px;color:var(--dim);cursor:default}
   <div class="kutu" role="dialog" aria-modal="true" aria-labelledby="pBaslik" tabindex="-1"></div>
 </div>
 
-<script type="application/json" id="veri">{"sunucu": "https://script.google.com/macros/s/AKfycbzgpBCVkK62h_FrnTuDgKSwbbH4FWcX6kVIj1kbE-5vnPLYbVN0EJLk06Id7qdLfuJd/exec", "odevler": [{"id": "odev01", "kisa": "Ödev 1", "ad": "Python temelleri", "aciklama": "print, değişkenler, input, koşullar, döngüler, liste ve demet", "alistirmalar": [{"no": "1", "baslik": "Kendinizi tanıtın"}, {"no": "2", "baslik": "Değişkenlerle hesaplama"}, {"no": "3", "baslik": "Sevdiğiniz gen"}, {"no": "4", "baslik": "Tek mi, çift mi?"}, {"no": "5", "baslik": "Kan bağışı uygunluğu"}, {"no": "6", "baslik": "Çarpım tablosu ve geri sayım"}, {"no": "7", "baslik": "Hasta ateş listesi"}, {"no": "8", "baslik": "Amino asit demeti"}], "dosya": "https://colab.research.google.com/drive/16mgAkn0EKJv8qb_yDycotOOVygUfi0uB?usp=sharing", "teslim": "15 Aralık 2026 Salı, 23.59", "son": "2026-12-15T23:59:59+03:00", "ders": "1 Aralık Salı günü yaptığımız Biyoinformatikte Python Temelleri ve Veri Analizi dersinin ödevi"}]}</script>
+<div id="dersCekmece" aria-hidden="true">
+  <div class="perde"></div>
+  <form class="kutu" id="dersForm" role="dialog" aria-modal="true" aria-labelledby="dBaslik" tabindex="-1" novalidate></form>
+</div>
+
+<script type="application/json" id="veri">{"sunucu": "https://script.google.com/macros/s/AKfycbzgpBCVkK62h_FrnTuDgKSwbbH4FWcX6kVIj1kbE-5vnPLYbVN0EJLk06Id7qdLfuJd/exec", "odevler": [{"id": "odev01", "kisa": "Ödev 1", "ad": "Python temelleri", "aciklama": "print, değişkenler, input, koşullar, döngüler, liste ve demet", "alistirmalar": [{"no": "1", "baslik": "Kendinizi tanıtın"}, {"no": "2", "baslik": "Değişkenlerle hesaplama"}, {"no": "3", "baslik": "Sevdiğiniz gen"}, {"no": "4", "baslik": "Tek mi, çift mi?"}, {"no": "5", "baslik": "Kan bağışı uygunluğu"}, {"no": "6", "baslik": "Çarpım tablosu ve geri sayım"}, {"no": "7", "baslik": "Hasta ateş listesi"}, {"no": "8", "baslik": "Amino asit demeti"}], "dosya": "https://colab.research.google.com/drive/16mgAkn0EKJv8qb_yDycotOOVygUfi0uB?usp=sharing", "teslim": "15 Aralık 2026 Salı, 23.59", "son": "2026-12-15T23:59:59+03:00", "ders": "1 Aralık Salı günü yaptığımız Biyoinformatikte Python Temelleri ve Veri Analizi dersinin ödevi"}], "dersler": [{"tarih": "2026-11-17", "egitmen": "Arş. Gör. Seyit Metin Köroğlu", "bicim": "yüz yüze", "yer": "AROM", "konu": "Biyoinformatiğe giriş", "ozet": "Açılış oturumu: biyolojik verinin nereden geldiği, biyoinformatiğin ne olduğu ve eğitim programının akışı.", "icerik": ["DNA, RNA, protein ve omik veri türleri", "Biyoinformatik nedir, nasıl ortaya çıktı, neden gerekli", "Bir dizileme deneyi: örnekten veriye", "Uygulama alanları ve örnek bir analiz akışı", "Yapay zekâ, makine öğrenmesi ve derin öğrenmeyle ilişkisi", "Eğitim programının yedi modülü"], "materyal": [{"ad": "Biyoinformatiğe giriş", "tur": "slayt", "adres": "materyaller/01-biyoinformatige-giris.pdf", "ek": "materyaller/01-biyoinformatige-giris.pptx"}]}, {"tarih": "2026-11-19", "egitmen": "Arş. Gör. Seyit Metin Köroğlu", "bicim": "yüz yüze", "yer": "Temet Nosce", "konu": "Biyoinformatik ve moleküler evrim: mutasyonlardan doğal seçilime", "ozet": "DNA'daki tek bir değişikliğin proteine ve fenotipe nasıl yansıdığı, mutasyonların nasıl sınıflandırıldığı ve nasıl tespit edildiği.", "icerik": ["Replikasyon, transkripsiyon, translasyon ve genetik kod", "Mutasyon türleri: spontan ve indüklenmiş, germ hattı ve somatik", "Nokta mutasyonları: transisyon, transversiyon, eş anlamlı, missense, nonsense", "Mutasyonun protein, gen ifadesi ve fenotip üzerindeki etkisi", "Tespit yöntemleri: PCR, Sanger dizileme, yeni nesil dizileme", "Dizi hizalama (global ve yerel) ve NCBI'da örnek dizi araması"], "materyal": [{"ad": "Mutasyonlardan doğal seçilime", "tur": "slayt", "adres": "materyaller/02-mutasyonlardan-dogal-secilime.pdf", "ek": "materyaller/02-mutasyonlardan-dogal-secilime.pptx"}, {"ad": "Derste kullanılan örnek dizi (FASTA)", "tur": "dosya", "adres": "materyaller/02-ornek-dizi.txt"}, {"ad": "NCBI", "tur": "baglanti", "adres": "https://www.ncbi.nlm.nih.gov/"}]}, {"tarih": "2026-11-24", "egitmen": "Arş. Gör. Seyit Metin Köroğlu", "bicim": "yüz yüze", "yer": "AROM", "konu": "Biyolojik veri tabanları ve kanser genomiği verisi", "ozet": "Dizi, protein, yolak ve varyant veri tabanlarında gezinme; TCGA projesi ve GDC veri portalı üzerinde çalışma.", "icerik": ["Dizi ve genom veri tabanları: NCBI, Ensembl, UCSC Genome Browser", "Protein, etkileşim ve yolak veri tabanları: UniProt, RCSB PDB, STRING, KEGG", "Varyant ve kimyasal veri: ClinVar, PubChem", "TCGA projesi ve GDC veri portalında analiz", "Kanser verisi araçları: cBioPortal, UCSC Xena, GTEx, GEPIA, UALCAN, TIMER"], "materyal": [{"ad": "NCBI", "tur": "baglanti", "adres": "https://www.ncbi.nlm.nih.gov/"}, {"ad": "Ensembl", "tur": "baglanti", "adres": "https://www.ensembl.org/"}, {"ad": "UCSC Genome Browser", "tur": "baglanti", "adres": "https://genome.ucsc.edu/cgi-bin/hgTracks"}, {"ad": "UniProt", "tur": "baglanti", "adres": "https://www.uniprot.org/"}, {"ad": "RCSB PDB", "tur": "baglanti", "adres": "https://www.rcsb.org/"}, {"ad": "STRING", "tur": "baglanti", "adres": "https://string-db.org/"}, {"ad": "KEGG", "tur": "baglanti", "adres": "https://www.genome.jp/kegg/"}, {"ad": "ClinVar", "tur": "baglanti", "adres": "https://www.ncbi.nlm.nih.gov/clinvar/"}, {"ad": "PubChem", "tur": "baglanti", "adres": "https://pubchem.ncbi.nlm.nih.gov/"}, {"ad": "TCGA", "tur": "baglanti", "adres": "https://www.cancer.gov/about-nci/organization/dcb/research-programs/past-programs/tcga"}, {"ad": "GDC veri portalı", "tur": "baglanti", "adres": "https://portal.gdc.cancer.gov/"}, {"ad": "cBioPortal", "tur": "baglanti", "adres": "https://www.cbioportal.org/"}, {"ad": "UCSC Xena", "tur": "baglanti", "adres": "https://xenabrowser.net/"}, {"ad": "GTEx Portal", "tur": "baglanti", "adres": "https://www.gtexportal.org/"}, {"ad": "GEPIA3", "tur": "baglanti", "adres": "https://gepia3.bioinfoliu.com/"}, {"ad": "UALCAN", "tur": "baglanti", "adres": "https://ualcan.path.uab.edu/"}, {"ad": "TIMER3", "tur": "baglanti", "adres": "https://compbio.cn/timer3/"}, {"ad": "bio.tools", "tur": "baglanti", "adres": "https://bio.tools/"}]}, {"tarih": "2026-11-26", "egitmen": "Arş. Gör. Seyit Metin Köroğlu", "bicim": "online", "yer": "Google Meet", "konu": "Programlamaya ve Python'a giriş", "ozet": "Programlamanın ne olduğu, Python'ın biyoinformatikteki yeri ve kodun nerede yazılıp çalıştırıldığı; DNA dizisi üzerinde ilk kod örnekleri.", "icerik": ["Programlama nedir; derleyici ve yorumlayıcı farkı", "Programlama dilleri ve Python'ın biyoinformatikteki ekosistemi", "Python'ın temel yapı taşları ve yazım kuralları", "IDE, ortam (environment), Jupyter defterleri ve Google Colab", "Kod örnekleri: metinle DNA dizisi, koşullar, döngüler, sözlükle DNA'dan proteine çeviri, fonksiyonlar, hata mesajları, matplotlib ile grafik"], "materyal": [{"ad": "Programlamaya ve Python'a giriş", "tur": "slayt", "adres": "materyaller/04-programlamaya-ve-pythona-giris.pdf", "ek": "materyaller/04-programlamaya-ve-pythona-giris.pptx"}]}, {"tarih": "2026-12-01", "egitmen": "Arş. Gör. Seyit Metin Köroğlu", "bicim": "online", "yer": "Google Meet", "konu": "Python temelleri ve Pandas ile veri analizi", "ozet": "Colab defterleri üzerinde uygulamalı Python ve Pandas. Ödev 1 bu dersin konularını kapsar.", "icerik": ["Python'a giriş defteri: print, değişkenler, input, koşullar, döngüler, liste ve demet", "Pandas ile tablo verisi"], "not": "Hava koşulları nedeniyle online yapıldı.", "materyal": [{"ad": "1. Python'a giriş", "tur": "defter", "adres": "https://colab.research.google.com/drive/1RkGhCxFyx2Y-PGTpyzmM3RJIKVjI88Yb?usp=sharing", "aciklama": "Yalnızca görüntüleme açık: Dosya → Drive'a bir kopya kaydet ile kendi kopyanda çalış"}, {"ad": "2. Pandas", "tur": "defter", "adres": "https://colab.research.google.com/drive/1ZOi6GU9pwKzMyuD9VSUYTvShFaKpFYsT?usp=sharing", "aciklama": "Yalnızca görüntüleme açık: Dosya → Drive'a bir kopya kaydet ile kendi kopyanda çalış"}, {"ad": "Ödev 1 · Python temelleri", "tur": "odev", "adres": "odevler/", "aciklama": "Son teslim 15 Aralık 23.59"}]}, {"tarih": "2026-12-03", "egitmen": "Öğr. Gör. Dr. Umut Şahar", "bicim": "yüz yüze", "yer": "Genç Ofis", "konu": "Protein yapısı ve yapı veri tabanları", "ozet": "Protein yapı dosyalarının okunması, 3B görselleştirme yazılımları ve yapı, dizi ve küçük molekül veri tabanları.", "icerik": [".pdb dosyasında ATOM satırının anatomisi", "3B yapı görselleştirme: PyMOL, UCSF ChimeraX, Mol* ve Jmol", "Yapı, dizi ve küçük molekül veri tabanları", "Örnek yapılar: BARD1 BRCT bölgesi (3FA2) ve 1PWL"], "materyal": [{"ad": "RCSB PDB", "tur": "baglanti", "adres": "https://www.rcsb.org/"}, {"ad": "PDBe", "tur": "baglanti", "adres": "https://www.ebi.ac.uk/pdbe/"}, {"ad": "AlphaFold DB", "tur": "baglanti", "adres": "https://alphafold.ebi.ac.uk/"}, {"ad": "UniProt", "tur": "baglanti", "adres": "https://www.uniprot.org/"}, {"ad": "EMBOSS Water (ikili hizalama)", "tur": "baglanti", "adres": "https://www.ebi.ac.uk/jdispatcher/psa/emboss_water"}, {"ad": "PubChem", "tur": "baglanti", "adres": "https://pubchem.ncbi.nlm.nih.gov/"}, {"ad": "BindingDB", "tur": "baglanti", "adres": "https://www.bindingdb.org/"}, {"ad": "PDBbind+", "tur": "baglanti", "adres": "https://pdbbind-plus.org.cn/browse"}, {"ad": "BV-BRC", "tur": "baglanti", "adres": "https://www.bv-brc.org/"}, {"ad": "3FA2 yapısı", "tur": "baglanti", "adres": "https://www.rcsb.org/structure/3FA2"}, {"ad": "1PWL yapısı", "tur": "baglanti", "adres": "https://www.rcsb.org/structure/1PWL"}, {"ad": "BARD1 BRCT bölgesinin kristal yapısı (makale)", "tur": "baglanti", "adres": "https://pubs.acs.org/bichaw/article-abstract/46/26/7706/3460363/Crystal-Structure-of-the-BARD1-BRCT-Domains"}]}, {"tarih": "2026-12-08", "egitmen": "Öğr. Gör. Dr. Umut Şahar", "bicim": "yüz yüze", "yer": "Genç Ofis", "konu": "PyMOL ile yapı görselleştirme ve protein–ligand etkileşimleri", "ozet": "PyMOL'de yapı açıp inceleme, PLIP ile protein–ligand etkileşimlerini çıkarma ve moleküler modelleme araçlarını tanıma.", "icerik": ["PyMOL'de yapı açma: fetch 1bna, type=pdb, async=0", "PLIP ile protein–ligand etkileşim profili", "Moleküler modelleme ve docking araçları: AutoDock Vina, AutoDock4, Avogadro, Open Babel, Discovery Studio Visualizer"], "hazirlik": "PyMOL'ü kurup bilgisayarınla gel.", "materyal": [{"ad": "PyMOL", "tur": "baglanti", "adres": "https://pymol.org/#download"}, {"ad": "UCSF ChimeraX", "tur": "baglanti", "adres": "https://www.cgl.ucsf.edu/chimerax/download.html"}, {"ad": "AutoDock Vina", "tur": "baglanti", "adres": "https://vina.scripps.edu/downloads/"}, {"ad": "AutoDock4", "tur": "baglanti", "adres": "https://autodock.scripps.edu/download-autodock4/"}, {"ad": "Avogadro", "tur": "baglanti", "adres": "https://avogadro.cc/install/index.html"}, {"ad": "Open Babel", "tur": "baglanti", "adres": "https://openbabel.org/docs/Installation/install.html"}, {"ad": "Discovery Studio Visualizer", "tur": "baglanti", "adres": "https://discover.3ds.com/discovery-studio-visualizer-download"}, {"ad": "PLIP", "tur": "baglanti", "adres": "https://plip-tool.biotec.tu-dresden.de/plip-web/plip/index"}]}, {"tarih": "2026-12-10", "egitmen": "Arş. Gör. Seyit Metin Köroğlu", "bicim": "yüz yüze", "yer": "Genç Ofis", "konu": "Anaconda ve VS Code ile bilgisayarında Python", "ozet": "Python'ı Colab dışında, kendi bilgisayarında Anaconda ve VS Code ile çalıştırmayı tanıma.", "icerik": ["Anaconda Distribution kurulumu ve kullanımı", "VS Code ile Python"], "hazirlik": "Anaconda Distribution'ı (Miniconda değil) ve isteğe bağlı VS Code'u kurup gel.", "materyal": [{"ad": "Anaconda Distribution", "tur": "baglanti", "adres": "https://www.anaconda.com/download/success?reg=skipped&path=distribution"}, {"ad": "Visual Studio Code", "tur": "baglanti", "adres": "https://code.visualstudio.com/download"}]}, {"tarih": "2026-12-15", "bicim": "online", "not": "Ödev 1'in son teslim günü (23.59)."}, {"tarih": "2026-12-17"}, {"tarih": "2026-12-18", "zorunlu": false, "egitmen": "Musa Buğra Demir", "konu": "Git ve GitHub"}, {"tarih": "2026-12-22"}, {"tarih": "2026-12-24"}, {"tarih": "2026-12-29", "bicim": "online"}, {"tarih": "2027-02-16"}, {"tarih": "2027-02-18"}, {"tarih": "2027-02-23"}, {"tarih": "2027-02-25"}], "surum": "", "saat": "17.30–20.00"}</script>
 <script>
+// Ders sayfası ve yönetim panelinin ortak yardımcıları (derle.py her iki sayfanın betiğinin başına ekler).
+const DERS = (() => {
+  const AY = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+  const GUN = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+  const parca = t => t.split('-').map(Number);
+  const tarihGecerli = t => typeof t === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(t)
+    && !isNaN(new Date(t + 'T00:00:00Z')) && new Date(t + 'T00:00:00Z').toISOString().slice(0, 10) === t;
+  const gunNo = t => { const [y, a, g] = parca(t); return new Date(Date.UTC(y, a - 1, g)).getUTCDay(); };
+  const tarihYaz = t => { const [, a, g] = parca(t); return `${g} ${AY[a - 1]} ${GUN[gunNo(t)]}`; };
+  // Apps Script'teki adresTemiz ile aynı kural: http(s) ya da sitedeki materyaller/ ve odevler/ yolları
+  const adresGecerli = a => typeof a === 'string' && (/^https?:\/\/[^\s<>"']+$/i.test(a)
+    || (/^(materyaller|odevler)\/[A-Za-z0-9._\-\/]*$/.test(a) && !a.includes('..')));
+  // Tarihe göre sıralı kopya; zorunlu olmayan ek oturumlar ders numarası almaz
+  function numarala(liste) {
+    let n = 0;
+    return (Array.isArray(liste) ? liste : []).filter(d => d && tarihGecerli(d.tarih))
+      .sort((a, b) => a.tarih < b.tarih ? -1 : a.tarih > b.tarih ? 1 : 0)
+      .map(d => ({...d, no: d.zorunlu === false ? null : ++n}));
+  }
+  const bugun = () => new Intl.DateTimeFormat('sv-SE', {timeZone: 'Europe/Istanbul'}).format(new Date());
+  return {AY, GUN, tarihGecerli, gunNo, tarihYaz, adresGecerli, numarala, bugun};
+})();
 {
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -283,7 +359,10 @@ async function api(islem, veri = {}) {
 }
 
 // Kayıtlı parolayla panel beklemeden açılır; parola, teslimleri getiren istekle birlikte doğrulanır (tek istek).
-function goster() { $('#kapi').hidden = true; $('#uygulama').hidden = false; $('#cikis').hidden = false; odevCiz(); }
+function goster() {
+  $('#kapi').hidden = true; $('#uygulama').hidden = false; $('#cikis').hidden = false; odevCiz();
+  bolumSec(location.hash === '#dersler' || depo.al('bolum') === 'dersler' ? 'dersler' : 'teslimler', false);
+}
 async function giris(parola, kayitli) {
   PAROLA = parola;
   if (kayitli) { goster(); yukle(); return; }
@@ -299,6 +378,7 @@ function kapiyaDon(mesaj) {
   document.documentElement.classList.remove('kayitli');
   depo.koy('parola', null); PAROLA = ''; satirlar = [];
   if ($('#panel').classList.contains('acik')) panelKapat();
+  if (form) cekmeceKapat();
   $('#uygulama').hidden = true; $('#cikis').hidden = true; $('#kapi').hidden = false; $('#sonuc').hidden = true;
   $('#parola').value = ''; $('#kapiHata').textContent = mesaj || ''; $('#parola').focus();
 }
@@ -445,6 +525,233 @@ $('#csv').onclick = () => {
   a.download = `${secili.kisa.replace(/\s+/g, '_')}_teslimler.csv`; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };
+
+
+// ---------- dersler (sitenin ana sayfasındaki liste) ----------
+// Liste tablodaki "Dersler" sekmesinde durur (Apps Script dersler / dersKaydet). Her kayıt tüm listeyi yazar;
+// surum, okunan sürümdür: araya başka bir kayıt girdiyse sunucu "cakisma" der, güncel liste alınır, form korunur.
+const BICIM_ADI = {'': 'Duyurulacak', 'yüz yüze': 'Yüz yüze', 'online': 'Online'};
+const TURLER = [['slayt', 'Slayt'], ['defter', 'Colab defteri'], ['dosya', 'Dosya'], ['baglanti', 'Site / bağlantı'], ['odev', 'Ödev']];
+const DOSYA_SINIRI = 25 * 1024 * 1024;
+const MB = n => (n / 1048576).toLocaleString('tr-TR', {maximumFractionDigits: 1}) + ' MB';
+let ders = {liste: VERI.dersler, surum: VERI.surum || '', tablodan: !!VERI.surum, yuklendi: false};
+let form = null;   // açık düzenleme formu: {asil: düzenlenen dersin kayıtlı tarihi (yeni derste null), materyal, kirli, ...}
+
+function bolumSec(ad, kaydet = true) {
+  const d = ad === 'dersler';
+  $('#teslimBolumu').hidden = d; $('#dersBolumu').hidden = !d;
+  $('#sekTeslim').setAttribute('aria-selected', String(!d)); $('#sekDers').setAttribute('aria-selected', String(d));
+  if (kaydet) { depo.koy('bolum', d ? 'dersler' : null); history.replaceState(null, '', d ? '#dersler' : location.pathname + location.search); }
+  if (d && !ders.yuklendi) dersYukle();
+}
+$('#sekTeslim').onclick = () => bolumSec('teslimler');
+$('#sekDers').onclick = () => bolumSec('dersler');
+
+async function dersYukle() {
+  $('#dersDurum').textContent = 'Dersler yükleniyor…';
+  try {
+    const j = await api('dersler');
+    ders = Array.isArray(j.dersler) ? {liste: j.dersler, surum: j.surum || '', tablodan: true, yuklendi: true}
+      : {liste: VERI.dersler, surum: j.surum || '', tablodan: false, yuklendi: true};
+    dersCiz(); dersDurumYaz(); $('#dersEkle').disabled = false;
+    return true;
+  } catch (e) {
+    $('#dersDurum').innerHTML = `<span class="uyari">Dersler alınamadı: ${esc(e.message)}</span> <button type="button" id="dersTekrar">Tekrar dene</button>`;
+    $('#dersTekrar').onclick = dersYukle;
+    return false;
+  }
+}
+function dersDurumYaz(mesaj) {
+  $('#dersDurum').textContent = mesaj || (ders.tablodan ? `Son kayıt: ${tarih(ders.surum)}`
+    : 'Liste henüz tabloya kaydedilmedi; gösterilen, sitenin son yayınlandığı andaki liste. İlk kayıtta tabloya aktarılır.');
+}
+function dersCiz() {
+  const liste = DERS.numarala(ders.liste), bugun = DERS.bugun(), sira = liste.find(d => d.tarih >= bugun)?.tarih;
+  $('#dersTablo').innerHTML = `<thead><tr><th>Tarih</th><th>Konu</th><th>Biçim ve yer</th><th>Eğitmen</th><th class="n">Materyal</th></tr></thead><tbody>${
+    liste.map(d => `<tr tabindex="0" data-tarih="${d.tarih}" class="${d.tarih < bugun ? 'gecti' : d.tarih === sira ? 'siradaki' : ''}">
+      <td style="white-space:nowrap"><b>${esc(DERS.tarihYaz(d.tarih))}</b><small>${d.no ? d.no + '. ders' : 'Ek oturum · zorunlu değil'}${d.tarih === sira ? ' · sıradaki' : ''}</small></td>
+      <td>${d.konu ? esc(d.konu) : '<span class="dim">Konu duyurulacak</span>'}</td>
+      <td>${esc(BICIM_ADI[d.bicim || ''] || d.bicim)}${d.yer ? ' · ' + esc(d.yer) : ''}</td>
+      <td>${esc(d.egitmen || '')}</td>
+      <td class="n">${(d.materyal || []).length || ''}</td></tr>`).join('') || '<tr><td colspan="5" class="bos-durum">Henüz ders yok</td></tr>'}</tbody>`;
+}
+$('#dersTablo').addEventListener('click', e => { const tr = e.target.closest('tr[data-tarih]'); if (tr) dersAc(tr.dataset.tarih); });
+$('#dersTablo').addEventListener('keydown', e => {
+  const tr = e.target.closest('tr[data-tarih]');
+  if (tr && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); dersAc(tr.dataset.tarih); }
+});
+$('#dersEkle').onclick = () => dersAc(null);
+
+function dersAc(t) {
+  const x = t ? ders.liste.find(d => d.tarih === t) : {};
+  if (!x) return;
+  form = {asil: t, materyal: (x.materyal || []).map(m => ({...m})), kirli: false, silOnay: false, kapatOnay: false, yukleniyor: 0};
+  const v = k => esc(x[k] || '');
+  $('#dersForm').innerHTML = `
+  <div class="bas"><div><h2 id="dBaslik">${t ? esc(DERS.tarihYaz(t)) : 'Yeni ders'}</h2><p class="dim kucuk">Kaydedince ana sayfada hemen görünür</p></div>
+    <div class="satir"><button type="button" data-kapat>Vazgeç</button><button type="submit" class="ana" id="dKaydet">Kaydet</button></div></div>
+  <div class="ic">
+    <p id="dHata" class="form-hata" role="alert"></p>
+    <div class="alanlar">
+      <label class="alan"><span>Tarih</span><input type="date" name="tarih" value="${v('tarih')}" required></label>
+      <label class="alan"><span>Saat</span><input type="text" name="saat" value="${v('saat')}" placeholder="${esc(VERI.saat)}"></label>
+      <label class="alan"><span>Biçim</span><select name="bicim">${Object.entries(BICIM_ADI).map(([k, a]) =>
+        `<option value="${esc(k)}"${(x.bicim || '') === k ? ' selected' : ''}>${a}</option>`).join('')}</select></label>
+      <label class="alan"><span>Yer</span><input type="text" name="yer" value="${v('yer')}" placeholder="AROM, Genç Ofis, Google Meet…"></label>
+      <label class="alan"><span>Eğitmen</span><input type="text" name="egitmen" value="${v('egitmen')}" placeholder="Unvan Ad Soyad"></label>
+      <label class="secim alan-secim"><input type="checkbox" name="zorunlu"${x.zorunlu === false ? '' : ' checked'}> Katılım zorunlu<small>İşaretsizse “Ek oturum · zorunlu değil” yazar, ders numarası almaz</small></label>
+      <label class="alan tam"><span>Konu</span><input type="text" name="konu" value="${v('konu')}" placeholder="Boş bırakılırsa “Konu duyurulacak” yazar"></label>
+      <label class="alan tam"><span>Özet</span><textarea name="ozet" rows="2">${v('ozet')}</textarea></label>
+      <label class="alan tam"><span>İşlenen başlıklar<small>her satır bir madde</small></span><textarea name="icerik" rows="5">${esc((x.icerik || []).join('\n'))}</textarea></label>
+      <label class="alan tam"><span>Derse hazırlık</span><input type="text" name="hazirlik" value="${v('hazirlik')}" placeholder="Ör. PyMOL'ü kurup bilgisayarınla gel"></label>
+      <label class="alan tam"><span>Not</span><input type="text" name="not" value="${v('not')}" placeholder="Ör. Hava koşulları nedeniyle online yapıldı"></label>
+    </div>
+    <h3 class="form-bolum">Materyaller</h3>
+    <div id="matListe"></div>
+    <div class="satir" style="margin-top:12px">
+      <label class="btn">Dosya yükle<input type="file" id="dDosya" multiple></label>
+      <button type="button" id="dBaglanti">Bağlantı ekle</button>
+      <span id="dYukleme" class="dim kucuk" role="status" aria-live="polite"></span>
+    </div>
+    <p class="dim kucuk" style="margin-top:8px">Yüklenen dosyalar Drive'daki “Ders materyalleri” klasörüne gider; bağlantıya sahip herkes görüntüleyebilir. Dosya başına en fazla 25 MB. “Site / bağlantı” türündekiler ana sayfada “Derste kullanılan siteler” altında görünür.</p>
+    ${t ? '<div class="tehlike"><button type="button" id="dSil">Dersi sil</button></div>' : ''}
+  </div>`;
+  matCiz();
+  const c = $('#dersCekmece'); c.classList.add('acik'); c.setAttribute('aria-hidden', 'false');
+  $('#dersForm').scrollTop = 0; $('#dersForm [name=tarih]').focus();
+}
+
+function matCiz() {
+  const n = form.materyal.length, ok = d => SVG(`<path d="${d}"/>`);
+  $('#matListe').innerHTML = form.materyal.map((m, i) => `<div class="mat-satir" data-i="${i}">
+    <select data-alan="tur" aria-label="Tür">${TURLER.map(([k, a]) => `<option value="${k}"${m.tur === k ? ' selected' : ''}>${a}</option>`).join('')}</select>
+    <input type="text" data-alan="ad" value="${esc(m.ad || '')}" placeholder="Görünen ad" aria-label="Görünen ad">
+    <input type="text" data-alan="adres" value="${esc(m.adres || '')}" placeholder="https://…" aria-label="Bağlantı" inputmode="url">
+    <div class="mat-dugme"><button type="button" data-is="yukari" aria-label="Yukarı taşı"${i ? '' : ' disabled'}>${ok('m6 15 6-6 6 6')}</button><button type="button" data-is="asagi" aria-label="Aşağı taşı"${i < n - 1 ? '' : ' disabled'}>${ok('m6 9 6 6 6-6')}</button><button type="button" data-is="sil" aria-label="Materyali kaldır">${ok('M18 6 6 18M6 6l12 12')}</button></div>
+    <input type="text" class="ac" data-alan="aciklama" value="${esc(m.aciklama || '')}" placeholder="Açıklama (isteğe bağlı)" aria-label="Açıklama">
+    <input type="text" class="ek" data-alan="ek" value="${esc(m.ek || '')}" placeholder="İkinci biçim bağlantısı, ör. PPTX (isteğe bağlı)" aria-label="İkinci biçim bağlantısı" inputmode="url">
+  </div>`).join('') || '<p class="dim kucuk">Materyal yok</p>';
+}
+
+function formOku() {
+  const f = $('#dersForm').elements, v = ad => f[ad].value.trim(), d = {tarih: v('tarih')};
+  for (const k of ['saat', 'bicim', 'yer', 'egitmen']) if (v(k)) d[k] = v(k);
+  if (!f.zorunlu.checked) d.zorunlu = false;
+  for (const k of ['konu', 'ozet']) if (v(k)) d[k] = v(k);
+  const icerik = f.icerik.value.split('\n').map(s => s.trim().replace(/^[-•*]\s+/, '')).filter(Boolean);
+  if (icerik.length) d.icerik = icerik;
+  for (const k of ['hazirlik', 'not']) if (v(k)) d[k] = v(k);
+  const mat = form.materyal.map(m => {
+    const y = {ad: (m.ad || '').trim(), tur: m.tur || 'baglanti', adres: (m.adres || '').trim()};
+    for (const k of ['ek', 'aciklama', 'dosyaTuru']) if ((m[k] || '').trim()) y[k] = m[k].trim();
+    return y;
+  }).filter(m => m.ad || m.adres || m.ek || m.aciklama);
+  if (mat.length) d.materyal = mat;
+  return d;
+}
+function dogrula(d) {
+  if (!DERS.tarihGecerli(d.tarih)) return 'Tarih seç.';
+  if (ders.liste.some(x => x.tarih === d.tarih && x.tarih !== form.asil)) return `${DERS.tarihYaz(d.tarih)} tarihinde zaten bir ders var; onu düzenle ya da başka bir tarih seç.`;
+  for (const m of d.materyal || []) {
+    if (!m.ad) return 'Her materyalin bir görünen adı olmalı.';
+    if (!DERS.adresGecerli(m.adres)) return `“${m.ad}” için bağlantı https:// ile başlamalı.`;
+    if (m.ek && !DERS.adresGecerli(m.ek)) return `“${m.ad}” için ikinci biçim bağlantısı https:// ile başlamalı.`;
+  }
+  if (form.yukleniyor) return 'Dosya yüklemesi bitmeden kaydedilemez.';
+  return '';
+}
+function formHata(m) { $('#dHata').textContent = m; if (m) $('#dersForm').scrollTop = 0; }
+
+async function listeKaydet(liste, dugme) {
+  const yazi = dugme.textContent;
+  dugme.disabled = true; dugme.textContent = 'Kaydediliyor…'; formHata('');
+  try {
+    const j = await api('dersKaydet', {dersler: liste, surum: ders.surum});
+    ders = {liste: j.dersler, surum: j.surum, tablodan: true, yuklendi: true};
+    dersCiz();
+    return true;
+  } catch (e) {
+    if (e.message === 'parola') { cekmeceKapat(); kapiyaDon('Kayıtlı parola artık geçerli değil; yeniden giriş yap.'); return false; }
+    if (e.message === 'cakisma') {
+      await dersYukle();
+      formHata('Bu sırada başka biri dersleri değiştirdi; güncel liste alındı. Değişikliğin formda duruyor: kontrol edip yeniden Kaydet\'e bas.');
+    } else formHata('Kaydedilemedi: ' + e.message);
+    return false;
+  } finally { if (dugme.isConnected) { dugme.disabled = false; dugme.textContent = yazi; } }
+}
+
+function cekmeceKapat() {
+  const c = $('#dersCekmece'), t = form?.asil;
+  c.classList.remove('acik'); c.setAttribute('aria-hidden', 'true'); form = null;
+  if (t) document.querySelector(`#dersTablo tr[data-tarih="${t}"]`)?.focus();
+}
+function kapatIste() {
+  if (form.yukleniyor) return formHata('Dosya yükleniyor; bitmesini bekle.');
+  if (form.kirli && !form.kapatOnay) { form.kapatOnay = true; return formHata('Kaydedilmemiş değişiklik var. Kaydetmeden kapatmak için yeniden Vazgeç\'e bas.'); }
+  cekmeceKapat();
+}
+
+async function dosyalariYukle(dosyalar) {
+  for (const f of dosyalar) {
+    if (!form) return;
+    if (f.size > DOSYA_SINIRI) { formHata(`“${f.name}” ${MB(f.size)}; panelden en fazla 25 MB yüklenebilir. Drive'a kendin yükleyip bağlantısını ekle.`); continue; }
+    form.yukleniyor++; $('#dYukleme').textContent = `Yükleniyor: ${f.name} (${MB(f.size)})…`;
+    try {
+      const veri = await new Promise((ok, red) => { const r = new FileReader();
+        r.onload = () => ok(String(r.result).split(',')[1] || ''); r.onerror = () => red(new Error('dosya okunamadı')); r.readAsDataURL(f); });
+      if (!veri) throw new Error('dosya boş');
+      const j = await api('dosyaYukle', {ad: f.name, tur: f.type, veri});
+      const uz = ((f.name.match(/\.([a-z0-9]{2,5})$/i) || [])[1] || '').toUpperCase();
+      form.materyal.push({tur: /^(PDF|PPTX?|KEY|ODP)$/.test(uz) ? 'slayt' : 'dosya', ad: f.name.replace(/\.[^.]+$/, ''), adres: j.adres, dosyaTuru: uz});
+      form.kirli = true; matCiz();
+      $('#dYukleme').textContent = `${f.name} yüklendi; derse eklenmesi için Kaydet'e bas`;
+    } catch (e) {
+      if (e.message === 'parola') { form.yukleniyor = 0; cekmeceKapat(); kapiyaDon('Kayıtlı parola artık geçerli değil; yeniden giriş yap.'); return; }
+      formHata(`“${f.name}” yüklenemedi: ${e.message}`); $('#dYukleme').textContent = '';
+    } finally { if (form) form.yukleniyor = Math.max(0, form.yukleniyor - 1); }
+  }
+}
+
+const dForm = $('#dersForm');
+dForm.addEventListener('input', e => {
+  if (!form) return;
+  form.kirli = true; form.kapatOnay = false;
+  const a = e.target.dataset.alan;
+  if (a) { const m = form.materyal[+e.target.closest('.mat-satir').dataset.i]; m[a] = e.target.value; if (a === 'adres') delete m.dosyaTuru; }
+});
+dForm.addEventListener('change', e => { if (e.target.id === 'dDosya') { dosyalariYukle([...e.target.files]); e.target.value = ''; } });
+dForm.addEventListener('click', async e => {
+  if (!form) return;
+  if (e.target.closest('[data-kapat]')) return kapatIste();
+  const is = e.target.closest('[data-is]');
+  if (is) {
+    const i = +is.closest('.mat-satir').dataset.i, M = form.materyal;
+    if (is.dataset.is === 'sil') M.splice(i, 1);
+    else { const j = is.dataset.is === 'yukari' ? i - 1 : i + 1; [M[i], M[j]] = [M[j], M[i]]; }
+    form.kirli = true; matCiz(); return;
+  }
+  if (e.target.id === 'dBaglanti') {
+    form.materyal.push({tur: 'baglanti', ad: '', adres: ''}); form.kirli = true; matCiz();
+    document.querySelector('#matListe .mat-satir:last-child [data-alan=ad]').focus(); return;
+  }
+  if (e.target.id === 'dSil') {
+    if (!form.silOnay) { form.silOnay = true; e.target.textContent = 'Silmek için tekrar bas'; e.target.classList.add('tehlikeli'); return; }
+    const t = form.asil;
+    if (await listeKaydet(ders.liste.filter(x => x.tarih !== t), e.target)) { cekmeceKapat(); dersDurumYaz(`${DERS.tarihYaz(t)} dersi silindi (${tarih(ders.surum)})`); }
+  }
+});
+dForm.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!form) return;
+  const d = formOku(), hata = dogrula(d);
+  if (hata) return formHata(hata);
+  if (await listeKaydet(ders.liste.filter(x => x.tarih !== form.asil).concat([d]), $('#dKaydet'))) {
+    cekmeceKapat(); dersDurumYaz(`Kaydedildi (${tarih(ders.surum)}); ana sayfada görünüyor`);
+    document.querySelector(`#dersTablo tr[data-tarih="${d.tarih}"]`)?.focus();
+  }
+});
+$('#dersCekmece .perde').addEventListener('click', () => form && kapatIste());
+document.addEventListener('keydown', e => { if (form && e.key === 'Escape') { e.preventDefault(); kapatIste(); } });
 
 const kayitli = depo.al('parola');
 if (kayitli) giris(kayitli, true);
